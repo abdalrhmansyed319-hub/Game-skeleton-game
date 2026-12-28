@@ -33,6 +33,10 @@ func _ready() -> void:
 	Game.died.connect(_on_death)
 	Settings.changed.connect(_on_settings)
 	to_title()
+	if "--benchmark" in OS.get_cmdline_user_args():
+		var bench = load("res://scripts/perf/Benchmark.gd").new()
+		bench.main = self
+		add_child(bench)
 
 func playing() -> bool:
 	return _playing
