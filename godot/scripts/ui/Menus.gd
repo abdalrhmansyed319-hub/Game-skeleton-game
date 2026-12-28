@@ -2,6 +2,7 @@ extends Node
 ## Menu flow: title, shift selection, saves, pause, station, journal and puzzle panels.
 ## Layout lives in scripts/ui/screens/; this file decides what each choice does.
 const T := preload("res://scripts/ui/style/Tokens.gd")
+const RelayRules := preload("res://scripts/levels/RelayRules.gd")
 const TitleScreen := preload("res://scripts/ui/screens/TitleScreen.gd")
 const SettingsScreen := preload("res://scripts/ui/screens/SettingsScreen.gd")
 const JournalScreen := preload("res://scripts/ui/screens/JournalScreen.gd")
@@ -14,7 +15,7 @@ var _journal_depth := -1
 const CHARACTERS := [
 	["Morrow", "Sanitation skeleton. Patient, practical, one chipped front tooth. Woke in the municipal morgue twelve years ago.", ""],
 	["Dot Wren", "Radio dispatcher and closest friend. Sharp, affectionate, impatient with bureaucracy.", ""],
-	["Pip", "A small brass rat with one blue eye. Squeaks when something lost is nearby.", "pip_rescued"],
+	["Pip", "A small brass rat with one blue eye. Scurries toward lost things nearby and waits by them. Pet him to make him look further.", "pip_rescued"],
 	["Superintendent Vale", "Immaculate coat, white gloves, and a sincere fear of what the city might remember.", "met_vale"],
 	["The Undertone", "Millions of discarded echoes. It listens. It wants to be heard.", "heard_voice"],
 ]
@@ -26,7 +27,7 @@ const TUTORIALS := [
 	["Moving", "Mouse or right stick looks around. Walking and crouching are quiet. Running is noticeable. There is no jump button: Morrow steps over low obstacles by himself.", ""],
 	["Noise", "Enemies investigate where they HEARD you, not where you are. The sound-wave icon warns when you are noticeable or loud.", ""],
 	["Repair", "Repair tape restores one bone segment. Maintenance stations restore everything, refill sealant and save.", ""],
-	["Pipe wrench", "Turns valves and opens panels. Use to swing: a second hit on a staggered Ragpicker disperses it. Hold aim to guard; guard just as a blow lands to parry. Dodge steps clear.", "wrench"],
+	["Pipe wrench", "Turns valves and opens panels. Use to swing. A Ragpicker with its coats up swallows the blow; hit while they hang open (it has not noticed you, or it missed, or you blocked). A second hit on a staggered one disperses it. Hold aim to guard; guard just as a blow lands to parry. Dodge steps clear.", "wrench"],
 	["Helmet lamp", "Never runs out. Holds Knucklers back when pointed at them. Ragpickers can see it.", ""],
 	["Detachable hand", "Use a marked opening. The hand crawls through low ducts, pulls switches and carries one small key. Press the hand button to return.", "hand"],
 	["Pressure hose", "Connect at a blue outlet, then aim and use. Reaches 12 metres. Clears sludge, turns wheels, pushes small enemies.", "hose"],
@@ -250,44 +251,63 @@ func journal() -> void:
 
 # ---------------------------------------------------------------- puzzle panels
 ## Signal relay: match the target waveform with three labelled settings.
-func relay_panel(target: Array, on_solved: Callable) -> void:
+## `relay` keeps the coil positions and wrong sends between visits: {"state": [..], "wrong": n}.
+func relay_panel(relay: Dictionary, on_solved: Callable) -> void:
 	var box: VBoxContainer = ui.open_modal("Signal Relay", 720, "PANEL R-5")
-	ui.text_line(box, "Match the TARGET wave (yellow) with your settings (turquoise). Every setting is also written out. The sweep is held while this panel is open; stepping away lets it resume.")
-	var state := [0, 0, 0]
-	var names := [["Round", "Square", "Saw"], ["Slow", "Medium", "Fast"], ["Small", "Medium", "Tall"]]
-	var labels := ["Shape", "Speed", "Height"]
+	ui.text_line(box, "Send the true municipal signal, the one the inspection office taught you to trust. Coils step each band they reach: silent, steady, pulsing. A true carrier also slows the sweep. The sweep is held while this panel is open.")
+	var state: Array = relay["state"]
 	var wave := Control.new()
-	wave.custom_minimum_size = Vector2(660, 170)
+	wave.custom_minimum_size = Vector2(660, 126)
 	wave.draw.connect(func():
 		wave.draw_rect(Rect2(Vector2.ZERO, wave.size), Color(0.02, 0.04, 0.04))
-		for pass_i in 2:
-			var s: Array = target if pass_i == 0 else state
+		for band in 3:
+			var mid := 21.0 + band * 42.0
 			var pts := PackedVector2Array()
 			for x in 331:
-				var ph: float = x / 330.0 * [2.0, 4.0, 7.0][s[1]]
 				var y := 0.0
-				match int(s[0]):
-					0: y = sin(ph * TAU)
-					1: y = 1.0 if fmod(ph, 1.0) < 0.5 else -1.0
-					2: y = fmod(ph, 1.0) * 2.0 - 1.0
-				pts.append(Vector2(x * 2.0, 85 - y * [25.0, 45.0, 70.0][s[2]]))
-			wave.draw_polyline(pts, T.AMBER if pass_i == 0 else T.TEAL, 7.0 if pass_i == 0 else 3.0))
+				if state[band] == 1:
+					y = sin(x * 0.19)
+				elif state[band] == 2 and fmod(x / 55.0, 1.0) < 0.5:
+					y = sin(x * 0.57)
+				pts.append(Vector2(90.0 + x * 1.7, mid - y * 15.0))
+			wave.draw_polyline(pts, T.TEAL, 2.5)
+			wave.draw_string(T.MONO, Vector2(10, mid + 5), RelayRules.BANDS[band], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, T.BONE))
 	box.add_child(wave)
-	ui.text_line(box, "Target: %s / %s / %s" % [names[0][target[0]], names[1][target[1]], names[2][target[2]]], 20, ui.YELLOW)
+	var readout: Label = ui.text_line(box, "Sending:  " + RelayRules.signal_text(state), 20, ui.YELLOW)
+	var card: Label = ui.text_line(box, "Training card:  " + RelayRules.signal_text(RelayRules.TARGET) + ".  Only coil A reaches LOW.", 18)
+	card.visible = Game.difficulty == 0 or relay["wrong"] >= 2
+	var refresh := func():
+		readout.text = "Sending:  " + RelayRules.signal_text(state)
+		wave.queue_redraw()
+	var coils := HBoxContainer.new()
+	var actions := HBoxContainer.new()
+	for row in [coils, actions]:
+		row.add_theme_constant_override("separation", 9)
+		box.add_child(row)
 	for i in 3:
-		var holder := {}
-		holder["b"] = ui.button(box, "%s: %s" % [labels[i], names[i][0]], func():
-			state[i] = (state[i] + 1) % 3
-			holder["b"].text = "%s: %s" % [labels[i], names[i][state[i]]]
-			wave.queue_redraw(), i == 0)
-	ui.button(box, "Transmit", func():
-		if state == target:
+		ui.button(coils, "Coil %s\n%s" % [RelayRules.COILS[i], RelayRules.wiring_text(i)], func():
+			RelayRules.turn(state, i)
+			Sfx.play("valve", -10.0, 1.0 + i * 0.15)
+			refresh.call(), i == 0).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ui.button(actions, "Transmit", func():
+		if RelayRules.solved(state):
 			ui.close_modal()
 			on_solved.call()
+			return
+		relay["wrong"] += 1
+		Sfx.play("wrong")
+		var voice := RelayRules.false_voice(state)
+		if voice != "":
+			ui.toast("That is the voice from speaker %s. Something on the line answers in it." % voice)
+		elif relay["wrong"] == 1:
+			ui.toast("Dot: \"Trust the pattern, not the voice. You learned it at the inspection office.\"", 5.0)
 		else:
-			Sfx.play("wrong")
-			ui.toast("The relay buzzes. Not a match yet."), false, "Primary")
-	ui.button(box, "Step away", func(): ui.close_modal())
+			ui.toast("The relay buzzes. The training card is up.")
+		card.visible = card.visible or relay["wrong"] >= 2, false, "Primary").size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ui.button(actions, "Reset coils", func():
+		state.assign(RelayRules.START)
+		refresh.call()).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ui.button(actions, "Step away", func(): ui.close_modal()).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 ## Timeline: place three labelled maintenance tags in order.
 func timeline_panel(on_solved: Callable) -> void:

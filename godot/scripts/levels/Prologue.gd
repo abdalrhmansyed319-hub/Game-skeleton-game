@@ -106,7 +106,7 @@ func _take_gear() -> void:
 	UI.say([["", "Hard hat equipped. Pipe wrench equipped."], ["Morrow", "Hat on. Skull officially protected from the skull up."],
 		["", "Press [%s] to toggle the helmet lamp." % Settings.key_label("lamp")],
 		["", "Mouse or right stick looks around; [%s] opens your journal." % Settings.key_label("journal")],
-		["", "If something comes at him: hold [%s] to guard with the wrench, [%s] to dodge. An alerted creature takes a plain blow on its coats: catch it unaware, or make it miss first. Running is usually better." % [Settings.key_label("aim"), Settings.key_label("dodge")]]])
+		["", "If something comes at him: hold [%s] to guard with the wrench, [%s] to dodge. A ragpicker that means trouble pulls its coats up and swallows a blow: strike while they hang open. Running is usually better." % [Settings.key_label("aim"), Settings.key_label("dodge")]]])
 	stage("has_hat", false)
 
 func _read_order() -> void:

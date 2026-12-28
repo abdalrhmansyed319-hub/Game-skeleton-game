@@ -11,6 +11,7 @@ extends CharacterBody3D
 const Rig := preload("res://scripts/actors/Rig.gd")
 const Senses := preload("res://scripts/actors/ai/Senses.gd")
 const Impact := preload("res://scripts/world/Impact.gd")
+const Coats := preload("res://scripts/actors/Coats.gd")
 
 ## A close dodge through a strike leaves the creature off balance this much longer.
 const OVERREACH := 1.6
@@ -69,6 +70,9 @@ var _open := true            # false once a strike has landed: it recovers with 
 var _overreach := false      # Morrow slipped the strike at the last moment
 var _flinch := 0.0
 var _hitstop := 0.0
+var coats: Node3D            # ragpickers only: shows whether a blow would fold it
+var _coats_said := 0.0
+var _deflections := 0        # blows swallowed in a row
 
 func _ready() -> void:
 	collision_layer = 8
@@ -83,6 +87,9 @@ func _ready() -> void:
 	add_child(shape)
 	rig = Rig.make("ragpicker" if kind == "lurker" else kind)
 	add_child(rig)
+	if kind == "ragpicker":
+		coats = Coats.new()
+		rig.parts.get("body", rig).add_child(coats)
 	if kind == "ragpicker" or kind == "knuckler":
 		# A faint beam shows where its eyes are pointing.
 		_cone = SpotLight3D.new()
@@ -113,6 +120,22 @@ func _set_state(s: String) -> void:
 	if s in ["patrol", "lurk"]:
 		rig.head_tilt = 0.0
 		rig.stop()
+
+## Keeps the coats matching the combat rule, and says so when it changes mid-fight.
+func _process(delta: float) -> void:
+	if coats == null:
+		return
+	_coats_said = maxf(0.0, _coats_said - delta)
+	var up := braced()
+	if up == coats.raised:
+		return
+	coats.raised = up
+	if level == null or level.player == null or state == "dispersed" or global_position.distance_to(level.player.global_position) > 14.0:
+		return
+	Sfx.play_at(level, global_position + Vector3.UP, "creak" if up else "scuff", 2.0 if up else 6.0, 18.0)
+	if _coats_said <= 0.0 and state != "windup":
+		_coats_said = 4.0
+		UI.caption("its coats close up" if up else "its coats hang open")
 
 # ------------------------------------------------------------------ hearing
 func _on_noise(p: Vector3, radius: float) -> void:
@@ -202,6 +225,7 @@ func hit() -> bool:
 	if braced():
 		_deflect()
 		return false
+	_deflections = 0
 	Sfx.play("hit", -2.0)
 	Sfx.play("clank", -12.0, 1.35)
 	UI.hud.hit_marker = 0.25
@@ -249,6 +273,9 @@ func _deflect() -> void:
 		_flinch = FLINCH
 		_shove(0.55)
 		rig.play("stagger", FLINCH)
+	_deflections += 1
+	if _deflections % 3 == 0:
+		UI.toast("Not while the coats are up. Wait for them to drop.")
 	if not Game.has("openings_taught"):
 		Game.set_flag("openings_taught")
 		UI.toast("Its coats are up. Make an opening: [%s] clear as it strikes, or guard with [%s] - then hit." % [Settings.key_label("dodge"), Settings.key_label("aim")], 6.0)
