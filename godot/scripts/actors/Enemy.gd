@@ -531,7 +531,15 @@ func _windup(player) -> void:
 	rig.head_tilt = 0.3
 	rig.speed = 0.0
 	Sfx.play_at(level, global_position + Vector3.UP, {"knuckler": "clicks", "listener": "whisper"}.get(kind, "groan"), 6.0, 20.0)
-	UI.caption({"knuckler": "clicking stops - it crouches", "listener": "every voice draws breath"}.get(kind, "coats heave up to strike"))
+	if not Game.has("combat_reminded"):
+		# Guard/dodge are taught in the prologue but first needed much later; re-teach once, here.
+		Game.set_flag("combat_reminded")
+		if kind == "listener":
+			UI.toast("It draws breath — [%s] clear of the line. A guard won't stop it." % [Settings.key_label("dodge")], 4.5)
+		else:
+			UI.toast("It rears back — [%s] sideways, or hold [%s] to guard." % [Settings.key_label("dodge"), Settings.key_label("aim")], 4.5)
+	else:
+		UI.caption({"knuckler": "clicking stops - it crouches", "listener": "every voice draws breath"}.get(kind, "coats heave up to strike"))
 	_turn(player.global_position - global_position, 1.0)
 
 func _combat(delta: float, player, d: float, s: Dictionary, safe: bool) -> void:

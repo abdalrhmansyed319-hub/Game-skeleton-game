@@ -240,7 +240,7 @@ func refresh() -> void:
 		goal = "Set the channel selector to Turbine 1."
 		target = "selector"
 	elif not Game.has("has_coupling") and not Game.has("t2_fixed"):
-		goal = "Turbine 2 needs a coupling. Check stores, north of the spillway."
+		goal = "Turbine 2 needs a coupling. Check stores, north of the spillway.%s" % (" Preset the selector to 2 first." if ch != 2 else "")
 		target = "cabinet"
 	elif not Game.has("t2_fixed"):
 		goal = "Install the coupling on Turbine 2."
@@ -249,7 +249,7 @@ func refresh() -> void:
 		goal = "Set the channel selector to Turbine 2."
 		target = "selector"
 	elif not Game.has("breaker_off"):
-		goal = "Shut off power at the Turbine 3 breaker."
+		goal = "Shut off power at the Turbine 3 breaker.%s" % (" Preset the selector to 3 first, and Turbine 3 primes on reset." if ch != 3 else "")
 		target = "breaker"
 	elif not Game.has("t3_reset"):
 		goal = "Cross the puddle and reset Turbine 3."

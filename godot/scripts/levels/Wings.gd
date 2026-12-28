@@ -169,7 +169,7 @@ static func _salvage(level, i: int) -> void:
 
 static func _reward(level) -> void:
 	Game.add_parts(4)
-	UI.toast("Wing secured. +4 brass fittings.")
+	UI.toast("Wing secured. +4 brass fittings. The route onward is released.")
 	level.stage("wing_" + level.id)
 
 # ---------------------------------------------------------------- pressure manifold

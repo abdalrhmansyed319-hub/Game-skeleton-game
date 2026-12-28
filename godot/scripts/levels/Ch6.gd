@@ -94,7 +94,8 @@ func build() -> void:
 	interact("relay", rp + Vector3(-0.3, 0, 0), "Tune the signal relay", func():
 		UI.menus.relay_panel([1, 2, 1], func():
 			stage("relay")
-			UI.toast("Signal matched. (%d/3)" % _count())),
+			UI.toast("Signal matched. (%d/3)" % _count())
+			UI.caption("the relay steadies under the sweep light")),
 		{"cond": func(): return Game.has("vale_safe") and not Game.has("relay")})
 	for i in 2:
 		var cp := pos("crack%d" % (i + 1), 0.6)

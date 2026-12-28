@@ -21,6 +21,7 @@ func _ready() -> void:
 	await pressline_overhaul()
 	await relay_overhaul()
 	await boss_cords()
+	await refinement_checks()
 	print("%d checks, %d failures" % [checks, fails])
 	Sfx.quit_game(1 if fails else 0)
 
@@ -287,3 +288,36 @@ func boss_cords() -> void:
 	l._cord_rings["nw"] = 9
 	check(l.cord_radius("nw") == 9.0, "later rings barely lure")
 	check(l.cord_radius("dais") == 34.0, "the clapper chain is exempt from learning")
+
+func refinement_checks() -> void:
+	print("== refinement cues")
+	var e = await rag_setup()
+	Game.flags.erase("combat_reminded")
+	e._windup(main.level.player)
+	check(Game.has("combat_reminded") and e.state == "windup", "first windup re-teaches dodge/guard once")
+	await enter("ch2")
+	Game.give_tool("hose")
+	Game.set_flag("t1_clear")
+	Game.set_flag("p1")
+	Game.flags["channel"] = 1
+	main.level.refresh()
+	check("Preset the selector to 2" in main.level.objective_text, "Ch2 coupling objective offers the selector preset")
+	Game.set_flag("has_coupling")
+	Game.set_flag("t2_fixed")
+	Game.set_flag("p2")
+	Game.flags["channel"] = 2
+	main.level.refresh()
+	check("Preset the selector to 3" in main.level.objective_text, "Ch2 breaker objective offers the selector preset")
+	await enter("ch4")
+	Game.set_flag("orient_done")
+	Game.give_tool("sealant")
+	main.level.refresh()
+	check("west water channel" in main.level.objective_text, "Ch4 white objective surfaces the water-channel choice")
+	await enter("i2")
+	UI.director.finish()
+	await frames(3)
+	var c = main.level
+	Game.flags.erase("i2_low_seen")
+	c.water_y = 0.8
+	c.set_level(0)
+	check(await until(func(): return Game.has("i2_low_seen"), 240), "draining to LOW registers the bottom cue once")

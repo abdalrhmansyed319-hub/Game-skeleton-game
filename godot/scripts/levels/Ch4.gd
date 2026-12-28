@@ -248,7 +248,7 @@ func refresh() -> void:
 	elif not Game.has_tool("sealant"):
 		objective("Take the sealant gun from the breach kit at the east end.", "locker")
 	elif not Game.has("white_sealed"):
-		objective("Seal the crack in the white echo-flow pipe.", "white")
+		objective("Seal the crack in the white echo-flow pipe. If the Listener crowds you, the west water channel drives it off for 30 s.", "white")
 	elif not Game.has("red_off"):
 		objective("Disable the red power feed.", "red")
 	elif not Game.has("blue_closed"):

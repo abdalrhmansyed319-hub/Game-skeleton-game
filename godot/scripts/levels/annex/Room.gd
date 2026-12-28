@@ -67,7 +67,7 @@ func winch(c: Vector2i, prompt: String, cond: Callable, lines: Array) -> void:
 func finish(lines: Array) -> void:
 	Game.add_parts(4)
 	Sfx.play("solve")
-	UI.toast("Wing secured. +4 brass fittings.")
+	UI.toast("Wing secured. +4 brass fittings. The route onward is released.")
 	level.stage(flag())
 	UI.say(lines)
 
