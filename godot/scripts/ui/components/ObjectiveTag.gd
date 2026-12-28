@@ -1,0 +1,38 @@
+extends Control
+## Current work order, top left. Bright when it changes, then recedes so it does not crowd the view.
+const T := preload("res://scripts/ui/style/Tokens.gd")
+
+var text := ""
+var _age := 0.0
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+func set_order(value: String) -> void:
+	var v := value.trim_prefix("WORK ORDER: ").trim_prefix("MANIFOLD:  ")
+	var head := value.begins_with("MANIFOLD")
+	if v != text:
+		_age = 3.0 if head else 0.0
+		text = v
+	queue_redraw()
+
+func wake() -> void:
+	_age = 0.0
+
+func _process(delta: float) -> void:
+	_age += delta
+	queue_redraw()
+
+func _draw() -> void:
+	if text == "":
+		return
+	var a := clampf(1.0 - (_age - 9.0) / 2.0, 0.55, 1.0)
+	var w := 420.0
+	var sz := T.MEDIUM.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, w, 18)
+	var h := sz.y + 40.0
+	var fill := 0.82 if Settings.get_v("high_contrast") else 0.62 * a
+	draw_rect(Rect2(0, 0, w + 34, h), Color(T.INK, fill))
+	draw_rect(Rect2(0, 0, 3, h), Color(T.AMBER, a))
+	draw_string(T.MONO_BOLD, Vector2(18, 22), "WORK ORDER", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(T.AMBER, a))
+	draw_line(Vector2(122, 18), Vector2(w + 18, 18), Color(T.BRASS, 0.5 * a), 1.0)
+	draw_multiline_string(T.MEDIUM, Vector2(18, 32 + T.MEDIUM.get_ascent(18)), text, HORIZONTAL_ALIGNMENT_LEFT, w, 18, -1, Color(T.BONE, maxf(a, 0.72)))

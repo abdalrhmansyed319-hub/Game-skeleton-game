@@ -1,0 +1,22 @@
+# Downloaded archives (extracted into the repo — do not commit the .zip again)
+google_drive/
+*.zip
+
+# Node / Vite (web skeleton in the repo root)
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Godot generated folders (also covered by godot/.gitignore)
+.godot/
+godot/build/
+build/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
