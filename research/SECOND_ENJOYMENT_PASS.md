@@ -153,7 +153,7 @@ The sweep is still held while the panel is open. Chapter-select players never he
 
 | Suite | Baseline `f3b6879` | This branch |
 |---|---|---|
-| Playthrough | 501 steps, 0 failures | 503, 0 |
+| Playthrough | 501-502 steps, 0 failures | 502-503, 0 |
 | Systems | 43, 0 | 43, 0 |
 | Expansion | 105, 0 | 105, 0 |
 | SetPieces | 208, 0 | 208, 0 |
@@ -164,9 +164,9 @@ The sweep is still held while the panel is open. Chapter-select players never he
 | UICheck | 213, **1 failure** | 213, **the same 1** (mouse click at UI scale 1.2) |
 | Pass2 (new) | - | 68, 0 (three consecutive runs) |
 
-No `SCRIPT ERROR` in any log. `Cine` and the screenshot tools were not run.
+No `SCRIPT ERROR` in any log. The suites were also run on a clean clone of the code commit. The Playthrough step count varies by one between runs on both builds. `Cine` and the screenshot tools were not run.
 
-One existing test was edited: `Playthrough` pressed the old relay buttons and now presses the coils (the two extra steps). Its assertion that the relay is solved is unchanged. No test was removed.
+One existing test was edited: `Playthrough` pressed the old relay buttons and now presses the coils (one extra step). Its assertion that the relay is solved is unchanged. No test was removed.
 
 **Save compatibility:** format and `LAYOUT_VERSION` unchanged. One new optional flag (`pip_led`). A save file written without the new flags loads and Pip appears; a file produced by an actual older build was not tried.
 
