@@ -16,6 +16,7 @@ func _ready() -> void:
 	Game.died.connect(func(): _died = true)
 	await frames(5)
 	await openings()
+	await noise_and_guard()
 	await bots()
 	await learning_and_rewards()
 	print("%d checks, %d failures" % [checks, fails])
@@ -105,6 +106,30 @@ func openings() -> void:
 	check(e.rig.is_processing() and main.level.player.rig.is_processing(), "animation resumes after the hold")
 	# The camera widens only when motion comfort allows it.
 	check(is_equal_approx(main.level.player.FOV, 68.0), "base field of view unchanged")
+
+func noise_and_guard() -> void:
+	print("== noise and guard")
+	var e = await arena(1, 4.0)
+	var p = main.level.player
+	Game.make_noise(p.global_position, 8.0)
+	check(e.state == "chase", "his own swing or footfall does not break a chase (%s)" % e.state)
+	Game.make_noise(p.global_position + Vector3(0, 0, 3.0), 16.0)
+	check(e.state == "investigate", "a clatter elsewhere still lures it away (%s)" % e.state)
+	# The second route: take the blow on the wrench, then answer it.
+	e = await arena(1, 2.0)
+	p = main.level.player
+	p.yaw = -PI / 2.0
+	Input.action_press("aim")
+	var blocked := false
+	for i in 400:
+		await get_tree().physics_frame
+		if e.state == "recover":
+			blocked = true
+			break
+	Input.action_release("aim")
+	await frames(3)
+	check(blocked and Game.health == Game.max_health() and not e.braced(), "a blocked strike leaves it open (%s, hp %d)" % [e.state, Game.health])
+	check(e.hit() and e.state == "stagger", "and the answer folds it")
 
 ## Plays one fight. `reads` = dodge the strike and hit only openings; otherwise swing on sight.
 func fight(diff: int, reads: bool, gap: float) -> Array:
