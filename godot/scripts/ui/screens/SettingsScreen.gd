@@ -2,6 +2,8 @@ extends ColorRect
 ## Settings: a section rail on the left, the chosen page on the right. Every control writes to `Settings`.
 const T := preload("res://scripts/ui/style/Tokens.gd")
 const Plate := preload("res://scripts/ui/components/Plate.gd")
+const Presets := preload("res://scripts/perf/GraphicsPresets.gd")
+const CONFIRM_SECONDS := 15.0
 
 const PAGES := ["Display", "Graphics", "Audio", "Controls", "Subtitles", "Accessibility", "Gameplay"]
 
@@ -12,6 +14,10 @@ var _body: VBoxContainer
 var _scroll: ScrollContainer
 var _tabs := {}
 var _help: Label
+var _pending := {}          # graphics choices not yet applied
+var _confirm: Control       # "keep these settings?" overlay while a change is on trial
+var _confirm_left := 0.0
+var _confirm_label: Label
 
 func _init(u, m, start := "Display") -> void:
 	ui = u
@@ -54,7 +60,7 @@ func _ready() -> void:
 	_scroll.add_child(_body)
 	var foot := HBoxContainer.new()
 	outer.add_child(foot)
-	_help = T.label(foot, "Changes apply immediately and are saved.   Esc  back", T.MONO, 13, T.MUTED)
+	_help = T.label(foot, "Graphics changes need Apply; everything else saves at once.   Esc  back", T.MONO, 13, T.MUTED)
 	_help.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var done: Button = ui.button(foot, "Done", ui.close_modal, false, "Primary")
 	done.custom_minimum_size.x = 210
@@ -145,34 +151,202 @@ func _options(text: String, names: Array, current: int, on_pick: Callable) -> Op
 
 # ---------------------------------------------------------------- pages
 func _page_display() -> void:
-	_section("Window")
-	_check("Fullscreen", "fullscreen")
-	var sizes := Settings.resolutions()
-	_options("Window resolution (windowed mode)", sizes, maxi(0, sizes.find(Settings.get_v("resolution"))),
-		func(i): Settings.set_v("resolution", sizes[i]))
-	_check("Vertical sync", "vsync")
 	_section("Picture")
 	_slider("Brightness", "brightness", 0.6, 1.8, 0.05, "x")
+	_check("Performance overlay (F3)", "show_fps")
+	_note("Window size, vertical sync and frame rate are on the Graphics page.")
+
+# ------------------------------------------------------------ graphics (Apply / Revert)
+func _g(key: String):
+	return _pending.get(key, Settings.values[key])
+
+## Records a choice without applying it. Changing a detail setting leaves the named preset.
+func choose(key: String, v) -> void:
+	_pending[key] = v
+	if not key in ["gfx_mode", "vsync_mode", "fps_limit", "fullscreen", "resolution"]:
+		_pending["gfx_mode"] = "custom"
+	_refresh_graphics()
+
+func choose_mode(id: String) -> void:
+	_pending["gfx_mode"] = id
+	var i := Presets.IDS.find(id)
+	if i >= 0:
+		for k in Presets.LIST[i]:
+			_pending[k] = Presets.LIST[i][k]
+	else:
+		# Automatic and Custom keep whatever detail values are in force.
+		for k in Presets.LIST[0]:
+			_pending.erase(k)
+	_refresh_graphics()
+
+func has_changes() -> bool:
+	return _pending.keys().any(func(k): return _pending[k] != Settings.values[k])
+
+func _refresh_graphics() -> void:
+	if not has_changes():
+		_pending.clear()
+	var keep := _scroll.scroll_vertical
+	var focus := get_viewport().gui_get_focus_owner()
+	var focus_name := str(focus.get_meta("row", "")) if focus else ""
+	show_page.call_deferred("Graphics")
+	(func():
+		_scroll.scroll_vertical = keep
+		for c in _body.find_children("*", "Control", true, false):
+			if focus_name != "" and str(c.get_meta("row", "")) == focus_name:
+				c.grab_focus()).call_deferred()
+
+func apply_pending() -> void:
+	if not has_changes():
+		return
+	var changed := _pending.duplicate()
+	_pending.clear()
+	Settings.try_graphics(changed)
+	# Frame limits and sync cannot leave the screen unreadable; the rest gets a countdown.
+	if changed.keys().any(func(k): return not k in ["fps_limit", "vsync_mode"]):
+		_ask_keep()
+	else:
+		Settings.keep_graphics()
+	show_page("Graphics")
+
+func revert_pending() -> void:
+	_pending.clear()
+	show_page("Graphics")
+
+func restore_graphics_defaults() -> void:
+	Perf.reset_auto()
+	choose_mode("auto")
+	_pending.merge({"vsync_mode": 1, "fps_limit": 0, "fullscreen": false, "resolution": "1600 × 900"}, true)
+	_refresh_graphics()
+
+func _ask_keep() -> void:
+	_confirm_left = CONFIRM_SECONDS
+	_confirm = ColorRect.new()
+	_confirm.color = Color(T.INK, 0.9)
+	_confirm.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_confirm)
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_confirm.add_child(center)
+	var plate := Plate.new()
+	plate.custom_minimum_size = Vector2(560, 200)
+	center.add_child(plate)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 14)
+	plate.add_child(box)
+	T.label(box, "KEEP THESE SETTINGS?", T.HEADING, 26, T.AMBER)
+	_confirm_label = T.label(box, "", T.MEDIUM, 18, T.BONE)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	box.add_child(row)
+	var back: Button = ui.button(row, "Revert now", end_trial.bind(false), false)
+	back.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var keep: Button = ui.button(row, "Keep", end_trial.bind(true), false, "Primary")
+	keep.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ui.grab_later(keep)
+	_process(0.0)
+
+func on_trial() -> bool:
+	return _confirm != null
+
+func end_trial(keep: bool) -> void:
+	if _confirm == null:
+		return
+	_confirm.queue_free()
+	_confirm = null
+	if keep:
+		Settings.keep_graphics()
+	else:
+		Settings.revert_graphics()
+		show_page("Graphics")
+
+func _process(delta: float) -> void:
+	if _confirm == null:
+		return
+	_confirm_left -= delta
+	_confirm_label.text = "The previous settings return in %d seconds." % ceili(maxf(0.0, _confirm_left))
+	if _confirm_left <= 0.0:
+		end_trial(false)
+
+func _exit_tree() -> void:
+	# Closing the screen without answering counts as "no".
+	if _confirm != null:
+		_confirm = null
+		Settings.revert_graphics()
+
+func _pick(text: String, key: String, names: Array, vals: Array) -> OptionButton:
+	var o := _options(text, names, maxi(0, vals.find(_g(key))), func(i): choose(key, vals[i]))
+	o.set_meta("row", key)
+	return o
+
+func _toggle(text: String, key: String) -> void:
+	_pick(text, key, ["Off", "On"], [false, true])
 
 func _page_graphics() -> void:
+	var full := Perf.forward_plus()
+	var gl := Perf.compatibility()
 	_section("Quality")
-	var names := ["Low", "Medium", "High"]
-	var cur := Settings.preset_index()
-	_options("Preset", names + (["Custom"] if cur == 3 else []), cur, func(i):
-		if i < 3:
-			Settings.apply_preset(i)
-			show_page.call_deferred("Graphics"))
-	_section("Effects")
-	_check("Lamp shadows and water reflections", "high_quality")
-	_check("Volumetric haze", "fog")
-	_check("Ambient occlusion", "ssao")
-	_check("Screen-space reflections", "ssr")
-	_section("Image")
-	_options("Anti-aliasing (MSAA)", ["Off", "2×", "4×"], int(Settings.get_v("msaa")), func(i): Settings.set_v("msaa", i))
-	_slider("3D render scale", "render_scale", 0.5, 1.0, 0.05)
-	_options("Shadow resolution", ["Low (1024)", "Medium (2048)", "High (4096)"], [1024, 2048, 4096].find(int(Settings.get_v("shadow_size"))),
-		func(i): Settings.set_v("shadow_size", [1024, 2048, 4096][i]))
-	_note("Some shadow and reflection changes take full effect at the next area.")
+	var ids := ["auto"] + Presets.IDS
+	var names := ["Automatic"] + Presets.NAMES
+	var mode := str(_g("gfx_mode"))
+	if mode == "custom":
+		ids.append("custom")
+		names.append("Custom")
+	var m := _options("Preset", names, maxi(0, ids.find(mode)), func(i): choose_mode(ids[i]))
+	m.set_meta("row", "gfx_mode")
+	_note("Detected: " + Perf.hardware_summary())
+	if mode == "auto":
+		_note("Automatic starts from your hardware, then watches real frame times. If play stays slow it lowers the 3D render scale first, then the preset; it raises them again only after a long steady spell, and saves bigger upgrades for the next area. Text and menus always stay sharp.")
+		if Settings.values["gfx_mode"] == "auto":
+			_note("Now: %s at %d%% render scale, aiming for %d fps. %s" % [Presets.NAMES[Perf.controller.preset],
+				roundi(float(Settings.values["render_scale"]) * 100), roundi(Perf.target_fps()), Perf.last_change])
+	_section("Screen")
+	_toggle("Fullscreen", "fullscreen")
+	var sizes := Settings.resolutions()
+	if not sizes.is_empty():
+		_pick("Window resolution (windowed mode)", "resolution", sizes, sizes)
+	var vs := ["Off", "On", "Adaptive"]
+	var vv := [0, 1, 2]
+	if not gl:
+		vs.append("Mailbox")
+		vv.append(3)
+	_pick("Vertical sync", "vsync_mode", vs, vv)
+	var caps := Perf.fps_choices()
+	_pick("Frame rate limit", "fps_limit", caps.map(func(f): return "Unlimited" if f == 0 else "%d fps" % f), caps)
+	_section("Detail")
+	var scales := [0.5, 0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 1.0]
+	var sc := float(_g("render_scale"))
+	if not scales.any(func(v): return is_equal_approx(v, sc)):
+		scales.append(sc)
+		scales.sort()
+	_pick("3D render scale", "render_scale", scales.map(func(v): return "%d%%" % roundi(v * 100)), scales)
+	_pick("Shadow quality", "shadow_quality", ["Off", "Low", "Medium", "High", "Ultra"], [0, 1, 2, 3, 4])
+	_pick("Shadow resolution", "shadow_size", ["512", "1024", "2048", "4096", "8192"], [512, 1024, 2048, 4096, 8192])
+	_pick("Texture filtering", "texture_quality", ["Low", "Medium", "High", "Ultra"], [0, 1, 2, 3])
+	_pick("Effects (particles, glow, lamp range)", "effects", ["Low", "Medium", "High", "Very high"], [0, 1, 2, 3])
+	_pick("Anti-aliasing (MSAA)", "msaa", ["Off", "2×", "4×"], [0, 1, 2])
+	if not gl:
+		_toggle("Edge smoothing (FXAA)", "fxaa")
+	if full:
+		_toggle("Volumetric haze", "fog")
+		_toggle("Ambient occlusion", "ssao")
+		_toggle("Screen-space reflections", "ssr")
+		_toggle("Indirect light (SSIL)", "ssil")
+	else:
+		_note("Volumetric haze, ambient occlusion, screen-space reflections and indirect light need the Forward+ renderer, so they are not offered here.")
+	_toggle("Water reflections", "high_quality")
+	_toggle("Simple water (fastest)", "water_lite")
+	_section("Apply")
+	if has_changes():
+		_note("You have changes that are not applied yet.")
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	_body.add_child(row)
+	for spec in [["Apply", apply_pending, "Primary"], ["Revert", revert_pending, ""], ["Restore defaults", restore_graphics_defaults, ""]]:
+		var b: Button = ui.button(row, spec[0], spec[1], false, spec[2]) if spec[2] != "" else ui.button(row, spec[0], spec[1])
+		b.set_meta("row", spec[0])
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		if spec[0] != "Restore defaults":
+			b.disabled = not has_changes()
 
 func _page_audio() -> void:
 	_section("Volume")

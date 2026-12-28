@@ -4,6 +4,13 @@ extends Node
 signal changed
 
 const PATH := "user://settings.cfg"
+const Presets := preload("res://scripts/perf/GraphicsPresets.gd")
+## Keys the graphics page edits and Apply commits together.
+const GRAPHICS_KEYS := ["gfx_mode", "render_scale", "msaa", "fxaa", "shadow_quality", "shadow_size", "texture_quality",
+	"ssao", "ssr", "ssil", "fog", "high_quality", "water_lite", "effects", "vsync_mode", "fps_limit", "fullscreen", "resolution"]
+const WINDOW_KEYS := ["fullscreen", "resolution"]
+
+var recovered_note := ""      # set when a broken or unconfirmed configuration was rolled back
 
 const ACTIONS := [
 	["move_forward", "Move forward"], ["move_back", "Move back"], ["move_left", "Move left"], ["move_right", "Move right"],
@@ -49,14 +56,13 @@ var values := {
 	"fog": true, "ssao": true, "ssr": true, "msaa": 1, "render_scale": 1.0, "shadow_size": 4096,
 	"vsync": true, "resolution": "1600 × 900", "sfx": 1.0, "ui_scale": 1.0,
 	"high_contrast": false, "reduce_motion": false, "flash_strength": 1.0,
+	"gfx_mode": "auto", "shadow_quality": 3, "texture_quality": 2, "fxaa": false, "ssil": false,
+	"water_lite": false, "effects": 2, "vsync_mode": 1, "fps_limit": 0, "show_fps": false,
+	"auto_preset": -1, "auto_scale": 1.0, "auto_device": "",
 }
 
 const RESOLUTIONS := ["1280 × 720", "1366 × 768", "1600 × 900", "1920 × 1080", "2560 × 1440", "3840 × 2160"]
-const PRESETS := [
-	{"high_quality": false, "fog": false, "ssao": false, "ssr": false, "msaa": 0, "render_scale": 0.75, "shadow_size": 1024},
-	{"high_quality": true, "fog": true, "ssao": false, "ssr": false, "msaa": 0, "render_scale": 1.0, "shadow_size": 2048},
-	{"high_quality": true, "fog": true, "ssao": true, "ssr": true, "msaa": 1, "render_scale": 1.0, "shadow_size": 4096},
-]
+const PRESETS := Presets.LIST
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -71,27 +77,69 @@ func _ready() -> void:
 
 func get_v(key: String):
 	# LSB_FX lets testers disable effects on machines that cannot run them.
-	if key in ["high_quality", "fog", "ssao", "ssr"] and OS.has_environment("LSB_FX"):
+	if key in ["high_quality", "fog", "ssao", "ssr", "ssil"] and OS.has_environment("LSB_FX"):
 		return false
 	return values[key]
 
 func set_v(key: String, v) -> void:
 	values[key] = v
-	if key in ["fullscreen", "resolution"]:
+	if key == "vsync":
+		values["vsync_mode"] = 1 if v else 0
+	elif key == "vsync_mode":
+		values["vsync"] = int(v) != 0
+	if key in WINDOW_KEYS:
 		apply_window()
-	if key in ["vsync", "msaa", "render_scale", "shadow_size", "ui_scale"]:
+	if key in GRAPHICS_KEYS or key in ["vsync", "ui_scale"]:
 		apply_video()
+	Perf.settings_changed(key)
 	save_settings()
 	changed.emit()
 
 func apply_video() -> void:
-	var root := get_tree().root
-	root.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][clampi(int(values["msaa"]), 0, 2)]
-	root.scaling_3d_scale = clampf(float(values["render_scale"]), 0.5, 1.0)
-	root.positional_shadow_atlas_size = int(values["shadow_size"])
-	root.content_scale_factor = clampf(float(values["ui_scale"]), 0.8, 1.25)
-	if DisplayServer.get_name() != "headless":
-		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if values["vsync"] else DisplayServer.VSYNC_DISABLED)
+	Perf.apply_all()
+
+## Applies a set of graphics choices at once, remembering the old ones until keep_graphics().
+## If the game dies before that, the next start restores them.
+func try_graphics(choices: Dictionary) -> void:
+	var old := {}
+	for k in GRAPHICS_KEYS + ["vsync"]:
+		old[k] = values[k]
+	var c := ConfigFile.new()
+	c.set_value("revert", "options", old)
+	c.save(PATH + ".revert")
+	for k in choices:
+		values[k] = choices[k]
+	values["vsync"] = int(values["vsync_mode"]) != 0
+	_apply_graphics(old)
+
+func keep_graphics() -> void:
+	DirAccess.remove_absolute(PATH + ".revert")
+
+func revert_graphics() -> void:
+	var old := _read_revert()
+	if old.is_empty():
+		return
+	var now := values.duplicate()
+	for k in old:
+		values[k] = old[k]
+	_apply_graphics(now)
+	keep_graphics()
+
+func _apply_graphics(before: Dictionary) -> void:
+	if WINDOW_KEYS.any(func(k): return before[k] != values[k]):
+		apply_window()
+	apply_video()
+	if before["gfx_mode"] != values["gfx_mode"]:
+		Perf.settings_changed("gfx_mode")
+	save_settings()
+	changed.emit()
+
+func _read_revert() -> Dictionary:
+	var c := ConfigFile.new()
+	if not FileAccess.file_exists(PATH + ".revert") or c.load(PATH + ".revert") != OK:
+		return {}
+	var d = c.get_value("revert", "options", {})
+	return d if d is Dictionary else {}
 
 func apply_window() -> void:
 	if DisplayServer.get_name() == "headless":
@@ -114,7 +162,7 @@ func resolutions() -> Array:
 		var p := r.split(" × ")
 		return int(p[0]) <= max_size.x and int(p[1]) <= max_size.y)
 
-## 0 Low, 1 Medium, 2 High, 3 Custom.
+## 0 Very Low ... 4 Ultra, 5 Custom.
 func preset_index() -> int:
 	for i in PRESETS.size():
 		var same := true
@@ -123,21 +171,29 @@ func preset_index() -> int:
 				same = false
 		if same:
 			return i
-	return 3
+	return PRESETS.size()
 
 func apply_preset(i: int) -> void:
 	for k in PRESETS[i]:
 		values[k] = PRESETS[i][k]
+	values["gfx_mode"] = Presets.IDS[i]
 	apply_video()
 	save_settings()
 	changed.emit()
 
-## Pushes the graphics options into a level's environment.
+## Pushes the graphics options into a level's environment. Effects the current renderer cannot
+## draw stay off (enabling them only produces engine warnings).
 func apply_env(env: Environment) -> void:
+	var full := RenderingServer.get_current_rendering_method() == "forward_plus"
+	var fx := OS.get_environment("LSB_FX")
 	env.tonemap_exposure = float(values["brightness"]) * 1.1
-	env.ssao_enabled = get_v("ssao")
-	env.ssr_enabled = get_v("ssr")
-	env.volumetric_fog_enabled = get_v("fog")
+	env.ssao_enabled = full and (get_v("ssao") or fx == "ssao")
+	env.ssr_enabled = full and (get_v("ssr") or fx == "ssr") and fx != "nossr"
+	env.ssr_max_steps = 96 if int(values["effects"]) >= 3 else 64
+	env.ssil_enabled = full and get_v("ssil")
+	env.ssil_intensity = 0.7
+	env.volumetric_fog_enabled = full and (get_v("fog") or fx == "fog")
+	env.glow_enabled = int(values["effects"]) >= 1
 
 ## Other actions sharing this action's primary key, for the bindings page.
 func conflicts(action: String) -> String:
@@ -241,18 +297,56 @@ func save_settings() -> void:
 		c.set_value("options", k, values[k])
 	for a in bindings:
 		c.set_value("input", a, bindings[a])
-	c.save(PATH)
+	# Write beside, then swap: a crash mid-write must not destroy the old file.
+	if c.save(PATH + ".tmp") != OK or DirAccess.rename_absolute(PATH + ".tmp", PATH) != OK:
+		push_warning("Settings could not be written to " + PATH)
 
 func load_settings() -> void:
 	var c := ConfigFile.new()
+	if not FileAccess.file_exists(PATH):
+		return
 	if c.load(PATH) != OK:
+		push_warning("settings.cfg is damaged; kept as settings.cfg.broken and reset to defaults.")
+		DirAccess.copy_absolute(PATH, PATH + ".broken")
+		recovered_note = "The settings file was damaged and has been reset."
 		return
 	for k in values:
-		values[k] = c.get_value("options", k, values[k])
+		var v = c.get_value("options", k, values[k])
+		# Ignore values of the wrong type (hand edits, partial corruption).
+		var numeric := typeof(values[k]) in [TYPE_INT, TYPE_FLOAT] and typeof(v) in [TYPE_INT, TYPE_FLOAT]
+		if typeof(v) == typeof(values[k]) or numeric:
+			values[k] = v
 	for a in bindings:
-		bindings[a] = c.get_value("input", a, bindings[a])
+		var b = c.get_value("input", a, bindings[a])
+		if b is Array:
+			bindings[a] = b
 	# 0.7 settings had one switch for every effect: keep a player's "off" choice.
 	if not c.has_section_key("options", "fog") and not values["high_quality"]:
 		values["fog"] = false
 		values["ssao"] = false
 		values["ssr"] = false
+	if not c.has_section_key("options", "gfx_mode"):
+		_migrate_1_0()
+	var old := _read_revert()
+	if not old.is_empty():
+		for k in old:
+			if values.has(k):
+				values[k] = old[k]
+		keep_graphics()
+		recovered_note = "The last graphics change was never confirmed, so it was undone."
+
+## Settings written before the adaptive system: the untouched default becomes Auto, a chosen
+## Low or Medium stays chosen, anything else is preserved as Custom.
+func _migrate_1_0() -> void:
+	var was := [values["high_quality"], values["fog"], values["ssao"], values["ssr"], int(values["msaa"]),
+		float(values["render_scale"]), int(values["shadow_size"])]
+	values["vsync_mode"] = 1 if values["vsync"] else 0
+	if was == [true, true, true, true, 1, 1.0, 4096]:
+		values["gfx_mode"] = "auto"
+	elif was == [false, false, false, false, 0, 0.75, 1024]:
+		for k in PRESETS[1]:
+			values[k] = PRESETS[1][k]
+		values["gfx_mode"] = "low"
+	else:
+		values["gfx_mode"] = "custom"
+		values["shadow_quality"] = 3 if values["high_quality"] else 1
