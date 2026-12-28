@@ -14,6 +14,7 @@ func _ready() -> void:
 	add_child(main)
 	await frames(5)
 	await input_buffering()
+	await interaction_stickiness()
 	await locker_memory()
 	await knuckler_rally()
 	await bell_learning()
@@ -83,6 +84,90 @@ func input_buffering() -> void:
 	check(p._buffer_dodge > 0.0 and p._buffer_dir == Vector3.RIGHT, "a buffered dodge remembers its direction")
 	p._clear_buffers()
 	check(p._buffer_use == 0.0 and p._buffer_dodge == 0.0, "teleports and the test reset clear stale buffers")
+	Game.select_tool("wrench")
+	p.mode = "body"
+	p._stagger = 0.0
+	p._hit_in = -1.0
+	p._use_cd = 0.12
+	p._clear_buffers()
+	p._buffer_action("use")
+	p._update_actions(0.0)
+	check(p._hit_in < 0.0, "buffered wrench press waits out the swing cooldown")
+	p._use_cd = 0.0
+	p._update_actions(0.0)
+	check(p._hit_in > 0.0, "buffered wrench press swings when the cooldown ends")
+	p._hit_in = -1.0
+	p._use_cd = 0.0
+	# The first 0.12 s of a dodge is the invulnerable window; the rest is movement.
+	Game.health = Game.max_health()
+	p._iframes = 0.0
+	p._stagger = 0.0
+	p.guarding = false
+	p._guard_broken = 0.0
+	p._dodge_t = 0.24
+	check(p.receive_attack(1, p.global_position + Vector3.RIGHT) == "dodged" and Game.health == Game.max_health(), "a dodge started for the strike contact is invulnerable")
+	p._dodge_t = 0.18
+	check(p.receive_attack(1, p.global_position + Vector3.RIGHT) == "hit" and Game.health < Game.max_health(), "a late dodge is movement only, not invulnerability")
+	Game.health = Game.max_health()
+	p._iframes = 0.0
+	p._stagger = 0.0
+	p._dodge_t = 0.0
+	# Presses made while a vault owns the body are buffered instead of dropped.
+	p.mode = "busy"
+	p._clear_buffers()
+	p._hit_in = -1.0
+	p._use_cd = 0.0
+	Input.action_press("dodge")
+	Input.action_press("use")
+	p._physics_process(1.0 / 60.0)
+	Input.action_release("dodge")
+	Input.action_release("use")
+	check(p._buffer_dodge > 0.0 and p._buffer_use > 0.0, "dodge and use presses during a vault are buffered")
+	p.mode = "body"
+	p._update_actions(0.0)
+	check(p._hit_in > 0.0, "a use press buffered during a vault swings afterwards")
+	p.mode = "body"
+	p._hit_in = -1.0
+	p._use_cd = 0.0
+	p._dodge_cd = 0.0
+	p._dodge_t = 0.0
+	p._stagger = 0.0
+	p._clear_buffers()
+
+
+func interaction_stickiness() -> void:
+	print("== interaction target stickiness")
+	await enter("ch2")
+	var l = main.level
+	var p = l.player
+	p.teleport(Vector3(33.0, 0, 9.0), -PI / 2.0)
+	p.yaw = -PI / 2.0
+	p._clear_buffers()
+	var saved_interacts: Array = l.interacts.duplicate()
+	var interactable_script = load("res://scripts/world/Interactable.gd")
+	var near_a = interactable_script.new()
+	near_a.id = "test_near"
+	near_a.prompt = "Near"
+	near_a.radius = 2.5
+	l.add_child(near_a)
+	near_a.global_position = Vector3(34.0, 0, 9.0)
+	var current_b = interactable_script.new()
+	current_b.id = "test_current"
+	current_b.prompt = "Current"
+	current_b.radius = 2.5
+	l.add_child(current_b)
+	current_b.global_position = Vector3(34.25, 0, 9.0)
+	l.interacts = [near_a, current_b]
+	p.target = current_b
+	p._update_interaction(0.001)
+	check(p.target == current_b, "the current prompt survives a slightly closer candidate")
+	current_b.global_position = Vector3(34.8, 0, 9.0)
+	p._update_interaction(0.001)
+	check(p.target == near_a, "the prompt moves to a clearly closer candidate")
+	l.interacts = saved_interacts
+	near_a.queue_free()
+	current_b.queue_free()
+	p.target = null
 
 func locker_memory() -> void:
 	print("== locker memory")
@@ -122,6 +207,7 @@ func bell_learning() -> void:
 	await enter("i4")
 	var l = main.level
 	check(l.bell_radius("bell_north") == 60.0, "a fresh bell carries across the street")
+	check(l.marker.distance_to(Vector3(2.0, 0, 34.0)) < 0.01, "the work order marks the nearest remaining fuse")
 	l._bell_rings["bell_north"] = 1
 	check(l.bell_radius("bell_north") == 26.0 and l.bell_cooldown("bell_north") == 14.0, "second ring is weaker and slower")
 	l._bell_rings["bell_north"] = 5

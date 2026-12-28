@@ -43,6 +43,7 @@ const SWING_TIME := 0.55
 const SWING_HIT := 0.25        # seconds from button to contact: the anticipation
 const PARRY_WINDOW := 0.3
 const DODGE_TIME := 0.34
+const DODGE_IFRAMES := 0.12      # early dodge frames; covers the 0.10 s strike contact delay
 const BUFFER_TIME := 0.20        # a press this early still counts when recovery ends
 var guarding := false
 var _guard_age := 0.0
@@ -171,8 +172,10 @@ func disconnect_hose(msg := "") -> void:
 
 ## A creature's blow arrives. Returns "hit", "blocked", "parried", "dodged" or "immune".
 func receive_attack(amount: int, from: Vector3, unblockable := false) -> String:
-	if _dodge_t > DODGE_TIME - 0.28:
+	if _dodge_t > DODGE_TIME - DODGE_IFRAMES:
 		UI.caption("it cuts the air where Morrow was")
+		Sfx.play("whoosh", -10.0, 1.15)
+		shake = maxf(shake, 0.08)
 		return "dodged"
 	var to := (from - global_position) * Vector3(1, 0, 1)
 	if guarding and not unblockable and facing().dot(to.normalized()) > 0.3:
@@ -387,7 +390,16 @@ func _physics_process(delta: float) -> void:
 		_shown_tool = Game.current_tool
 		rig.set_tool(_shown_tool)
 
-	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var raw_input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	if mode == "busy":
+		# A vault owns the body for half a second; presses made during it are buffered,
+		# not dropped, and are spent as soon as Morrow is back in body mode.
+		var raw_dir := Basis(Vector3.UP, yaw) * Vector3(raw_input.x, 0, raw_input.y)
+		if Input.is_action_just_pressed("dodge"):
+			_buffer_action("dodge", raw_dir)
+		if Input.is_action_just_pressed("use"):
+			_buffer_action("use")
+	var input := raw_input
 	if mode != "body":
 		input = Vector2.ZERO
 		aiming = false
@@ -597,6 +609,7 @@ func _check_obstacles(dir: Vector3) -> void:
 func _update_interaction(delta: float) -> void:
 	var best = null
 	var best_score := INF
+	var target_score := INF
 	var look := aim_dir()
 	for i in level.interacts:
 		if not i.body_ok or not i.enabled():
@@ -614,9 +627,16 @@ func _update_interaction(delta: float) -> void:
 		var score := d - dot * 0.9
 		if i.id == "pip":
 			score += 5.0    # the rat follows Morrow; it must never steal another prompt
+		if i == target:
+			target_score = score
 		if score < best_score:
 			best = i
 			best_score = score
+	# Hysteresis: keep the prompt Morrow is already using unless another candidate is
+	# clearly better. This stops overlapping prompts (and held actions) flickering.
+	if best != null and target != null and target_score <= best_score + 0.35:
+		best = target
+		best_score = target_score
 	if best != target:
 		target = best
 		_hold = 0.0

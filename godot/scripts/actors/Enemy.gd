@@ -196,8 +196,7 @@ func hit() -> bool:
 		UI.caption("the ragpicker falls apart, for now")
 		Game.make_noise(global_position, 10.0)
 	else:
-		if state == "windup":
-			UI.caption("the blow breaks its swing")
+		UI.caption("the blow breaks its swing" if state == "windup" else "the blow folds it back")
 		stagger(5.0)
 		Sfx.play_at(level, global_position + Vector3.UP, "groan", 2.0, 16.0)
 	return true

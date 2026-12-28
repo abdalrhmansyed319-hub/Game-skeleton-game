@@ -187,10 +187,26 @@ func water_surface(p: Vector3) -> float:
 			return 0.05
 	return -1000.0
 
+## The nearest fuse Morrow has not taken yet (or the tram, once all three are fitted).
+func _fuse_target() -> Vector3:
+	if _count() == 3:
+		return Vector3(16, 0, 5)
+	var best: Vector3 = Vector3.INF
+	var best_d := INF
+	for f in ["fuse_bakery", "fuse_chemist", "fuse_picture"]:
+		if Game.has(f):
+			continue
+		var p: Vector3 = get_meta(f).global_position
+		var d := 0.0 if player == null else p.distance_to(player.global_position)
+		if best == Vector3.INF or d < best_d:
+			best = p
+			best_d = d
+	return best
+
 func refresh() -> void:
 	for f in ["fuse_bakery", "fuse_chemist", "fuse_picture"]:
 		get_meta(f).get_meta("glow").visible = not Game.has(f)
-	objective("Find three tram fuses (%d/3). It cannot see. It can hear." % _count(), Vector3(16, 0, 5) if _count() == 3 else null)
+	objective("Find three tram fuses (%d/3). It cannot see. It can hear." % _count(), _fuse_target())
 
 func intro() -> void:
 	UI.director.play(self, opening())
