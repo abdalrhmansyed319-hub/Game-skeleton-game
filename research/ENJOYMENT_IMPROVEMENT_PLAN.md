@@ -9,7 +9,7 @@ Aim: keep the quiet maintenance-horror identity and make contact with creatures 
 | High 3 | Impact: brief hit-stop, sparks, cloth scraps, camera kick, distinct deflect/connect sounds | High | Medium | Low | Low | Motion discomfort: obey reduce-motion and shake settings. |
 | High 4 | Death says what happened and what answers it | Medium | High | Low | Low | Text fatigue: one line. |
 | High 5 | Keepsake counts, end-of-district shift report, next upgrade in reach | Medium | Medium | Low | Low | Completion pressure: state facts, no nagging. |
-| Optional 6 | Drawn hold gauge; slight field-of-view widening when running | Low | Medium | Low | Low | Off with reduce-motion. |
+| Optional 6 | Slight field-of-view widening when running (a hold gauge was dropped: one already exists) | Low | Medium | Low | Low | Off with reduce-motion. |
 
 ## Should NOT change
 - **No new weapons, health bars, damage numbers or XP.** They turn vulnerability into power.

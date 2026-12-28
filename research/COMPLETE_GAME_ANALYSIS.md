@@ -37,7 +37,7 @@ Verbs: walk/run/crouch, dodge, wrench (swing, guard, parry), detachable hand, pr
 | Exploration | Keepsakes carry story | No count, so no sense of a set or of what was missed. |
 | Economy | Permanent useful upgrades | The next affordable upgrade is only visible at a station. |
 | Failure | Cheap and fair checkpoints | Death never said what happened. |
-| UI | Cohesive, accessible | Hold progress was drawn as a string of "|". |
+| UI | Cohesive, accessible; hold actions draw a fill bar | No major problem seen. |
 | Feedback | Captions, positional sound | Hit = sound plus a small shake; a dispersed creature simply turned invisible. |
 | Save system | Flag-based, versioned | No problem found. |
 
@@ -59,7 +59,7 @@ Evidence: **bot experiment** on the untouched build: a player who ignores all te
 | V2 | Weak impact; dispersal = vanishing (all combat) | Response and polish (Swink) | High / high in code, felt effect unknown | Hit-stop, sparks, scraps, camera kick | Tests plus playtest |
 | V3 | Death gives no cause (everywhere) | Learning after failure (Flow) | Medium / high | Cause and one-line counter | Test each cause |
 | V4 | No keepsake counts or district summary | Collecting and anticipation (Dillon, Schell) | Medium / medium | Counts, shift report, next upgrade | Tests plus playtest |
-| V5 | Hold progress is a text bar | Feedback clarity | Low / high | Drawn gauge | Screenshot/playtest |
+| V5 | *(withdrawn)* I first read hold progress as a text bar; `PromptBar.gd` draws it as a fill bar. Not a problem. | - | - | - | - |
 | V6 | Baseline suites already failing: Overhaul 6, UICheck 1, Cine timeout | Lost safety net | Medium / high | Diagnose | Suites |
 
 ## 7. Hypotheses needing playtests
