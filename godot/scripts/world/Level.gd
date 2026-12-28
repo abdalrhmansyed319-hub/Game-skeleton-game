@@ -571,7 +571,7 @@ func tape(name: String) -> void:
 			Sfx.play("pickup")
 			n.queue_free()
 		else:
-			UI.toast("Four rolls is the limit. Union rules."), {"cond": func(): return not Game.has(flag)})
+			UI.toast("%d rolls is the limit. Union rules." % Game.max_tape()), {"cond": func(): return not Game.has(flag)})
 
 func can_pickup(name: String) -> void:
 	var n := M.node(self, pos(name, 0.12))

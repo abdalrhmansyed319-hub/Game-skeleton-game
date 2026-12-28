@@ -14,6 +14,8 @@ var _t := 0.0
 var _belt_dir := 1.0           # conveyor: +1 drags toward the arrival platform, -1 reverses it
 var _die_node: Node3D          # the loose die block on the arrival platform
 var _jam_node: Node3D          # the block wedged under press 2 once it is jammed
+var _press_hits := 0             # repeated panel failures unlock one contextual hint
+var _press_hint_shown := false
 
 func build() -> void:
 	next_chapter = "ch5"
@@ -188,6 +190,13 @@ func press_safe(i: int) -> bool:
 			break
 	return next - c >= 1.0
 
+## After two crushes, name the readable pattern once instead of leaving the player to infer it.
+func _note_press_hit() -> void:
+	_press_hits += 1
+	if _press_hits >= 2 and not _press_hint_shown:
+		_press_hint_shown = true
+		UI.toast("Wait for the long lift after the red lamp. The loose die block on the arrival platform can jam the third press open.", 5.0)
+
 func refresh() -> void:
 	if _die_node:
 		_die_node.visible = not Game.has("i3_die") and not Game.has("i3_jammed")
@@ -233,7 +242,9 @@ func _physics_process(delta: float) -> void:
 		if live and was > Y + 0.6 and head.position.y <= Y + 0.6 and absf(p.z - _press[i][2]) < 14.0:
 			Sfx.play_at(self, head.position, "stamp", 4.0, 34.0)
 		if d > 0.55 and absf(p.z - _press[i][2]) < 1.15 and absf(p.y - Y) < 1.5:
+			_note_press_hit()
 			player.hurt(1, head.position)
+			UI.caption("the press catches him")
 			player.teleport(Vector3(11, Y, minf(60.0, _press[i][2] + 2.6)), 0.0)
 	for plate in _plates:
 		var body: StaticBody3D = plate[0]

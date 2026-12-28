@@ -17,6 +17,8 @@ var _route_alt := false        # power routing switch: shifts both strips by hal
 var _door_shape: CollisionShape3D
 var _door: Node3D
 var _lamps_relay := {}
+var _zap_count := 0              # repeated hand failures unlock one contextual hint
+var _zap_hint_shown := false
 
 func build() -> void:
 	next_chapter = "b1"
@@ -185,7 +187,12 @@ func _physics_process(delta: float) -> void:
 			zap("The scraper flicks the hand straight back through the hatch.")
 
 func zap(message: String) -> void:
+	_zap_count += 1
 	Sfx.play("hit", -4.0)
 	Sfx.play("bones")
 	player.exit_hand()
-	UI.toast(message)
+	var text := message
+	if _zap_count >= 2 and not _zap_hint_shown:
+		_zap_hint_shown = true
+		text += " Watch for the pale flicker before a strip wakes; the insulated pad by the east cabinet is safe."
+	UI.toast(text, 5.0)

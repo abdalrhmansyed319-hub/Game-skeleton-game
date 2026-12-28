@@ -43,6 +43,7 @@ const SWING_TIME := 0.55
 const SWING_HIT := 0.25        # seconds from button to contact: the anticipation
 const PARRY_WINDOW := 0.3
 const DODGE_TIME := 0.34
+const BUFFER_TIME := 0.20        # a press this early still counts when recovery ends
 var guarding := false
 var _guard_age := 0.0
 var _guard_broken := 0.0
@@ -53,6 +54,9 @@ var _dodge_cd := 0.0
 var _dodge_dir := Vector3.ZERO
 var _stagger := 0.0
 var _quiet := 0.0          # Space also advances dialogue; never dodge off the last line
+var _buffer_use := 0.0
+var _buffer_dodge := 0.0
+var _buffer_dir := Vector3.ZERO
 
 func _ready() -> void:
 	collision_layer = 4
@@ -147,6 +151,7 @@ func leave_hiding() -> void:
 func teleport(p: Vector3, face_yaw = null) -> void:
 	global_position = p + Vector3(0, 0.05, 0)
 	velocity = Vector3.ZERO
+	_clear_buffers()
 	last_safe = global_position
 	if face_yaw != null:
 		yaw = face_yaw
@@ -218,10 +223,34 @@ func swing_wrench() -> void:
 	rig.play("swing", SWING_TIME)
 	Sfx.play("whoosh", -6.0, randf_range(0.92, 1.08))
 
+## Short input buffering: a dodge/use pressed just before recovery ends is not dropped.
+func _buffer_action(kind: String, dir := Vector3.ZERO) -> void:
+	if kind == "use":
+		_buffer_use = BUFFER_TIME
+	elif kind == "dodge":
+		_buffer_dodge = BUFFER_TIME
+		_buffer_dir = dir
+
+func _take_buffer(kind: String) -> bool:
+	if kind == "use" and _buffer_use > 0.0:
+		_buffer_use = 0.0
+		return true
+	if kind == "dodge" and _buffer_dodge > 0.0:
+		_buffer_dodge = 0.0
+		return true
+	return false
+
+func _clear_buffers() -> void:
+	_buffer_use = 0.0
+	_buffer_dodge = 0.0
+	_buffer_dir = Vector3.ZERO
+
 func _update_combat(delta: float) -> void:
 	_dodge_cd -= delta
 	_stagger -= delta
 	_guard_broken -= delta
+	_buffer_use = maxf(0.0, _buffer_use - delta)
+	_buffer_dodge = maxf(0.0, _buffer_dodge - delta)
 	var was := guarding
 	guarding = mode == "body" and aiming and Game.current_tool == "wrench" and _guard_broken <= 0 and _dodge_t <= 0 and _hit_in < 0
 	_guard_age = _guard_age + delta if guarding and was else 0.0
@@ -243,6 +272,7 @@ func hurt(amount: int, from: Vector3) -> void:
 	_iframes = 1.8
 	_stagger = 0.4
 	_hit_in = -1.0
+	_clear_buffers()
 	guarding = false
 	rig.stance = ""
 	rig.play("hurt", 0.6)
@@ -271,6 +301,7 @@ func enter_hand(spawn: Vector3, look: float) -> void:
 	if mode != "body":
 		return
 	mode = "hand"
+	_clear_buffers()
 	velocity = Vector3.ZERO
 	UI.prompt("")
 	hand = Hand.new()
@@ -383,8 +414,13 @@ func _physics_process(delta: float) -> void:
 		# Deep water carries Morrow; he can only drift sideways.
 		want = flow * 3.4 + (dir - flow * dir.dot(flow)) * 0.7
 	_quiet = 0.25 if UI.dialogue_active() else _quiet - delta
-	if mode == "body" and Input.is_action_just_pressed("dodge") and _quiet <= 0 and flow == Vector3.ZERO:
-		dodge(dir)
+	if mode == "body" and _quiet <= 0 and flow == Vector3.ZERO:
+		if Input.is_action_just_pressed("dodge"):
+			_buffer_action("dodge", dir)
+		if _buffer_dodge > 0.0:
+			var dodge_dir := dir if dir.length() > 0.1 else _buffer_dir
+			if dodge(dodge_dir):
+				_take_buffer("dodge")
 	if _dodge_t > 0:
 		_dodge_t -= delta
 		velocity.x = _dodge_dir.x * 7.2
@@ -399,7 +435,7 @@ func _physics_process(delta: float) -> void:
 	elif is_on_floor() and flow == Vector3.ZERO and terrain != "e":
 		last_safe = global_position
 
-	if mode == "body":
+	if mode == "body" and _dodge_t <= 0 and _stagger <= 0 and not guarding:
 		_check_obstacles(dir)
 
 	var hs := Vector2(velocity.x, velocity.z).length()
@@ -482,7 +518,9 @@ func _update_actions(delta: float) -> void:
 					Sfx.play("spray", -6.0)
 					Game.make_noise(global_position, 18.0)
 		return
-	if Input.is_action_just_pressed("use") and _use_cd <= 0:
+	if Input.is_action_just_pressed("use"):
+		_buffer_action("use")
+	if _buffer_use > 0.0 and _use_cd <= 0 and _take_buffer("use"):
 		match Game.current_tool:
 			"wrench":
 				rig.rotation.y = yaw

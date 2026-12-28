@@ -13,6 +13,7 @@ func _ready() -> void:
 	main.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(main)
 	await frames(5)
+	await input_buffering()
 	await locker_memory()
 	await knuckler_rally()
 	await bell_learning()
@@ -70,6 +71,18 @@ func rag_setup():
 	p.teleport(Vector3(33.0, 0, 9.0), -PI / 2.0)
 	p.lamp_on = false
 	return solo("ragpicker", Vector3(37.0, 0, 9.0))
+
+func input_buffering() -> void:
+	print("== input buffering")
+	await enter("ch1")
+	var p = main.level.player
+	p._clear_buffers()
+	p._buffer_action("use")
+	check(p._buffer_use > 0.0 and p._take_buffer("use") and not p._take_buffer("use"), "a buffered use press is consumed once")
+	p._buffer_action("dodge", Vector3.RIGHT)
+	check(p._buffer_dodge > 0.0 and p._buffer_dir == Vector3.RIGHT, "a buffered dodge remembers its direction")
+	p._clear_buffers()
+	check(p._buffer_use == 0.0 and p._buffer_dodge == 0.0, "teleports and the test reset clear stale buffers")
 
 func locker_memory() -> void:
 	print("== locker memory")
@@ -146,6 +159,14 @@ func pressline_overhaul() -> void:
 	check(l._belt_dir == 1.0, "belt starts in its usual direction")
 	check(l.use("belt_rev") and l._belt_dir == -1.0, "belt reverses")
 	check(l.use("belt_rev") and l._belt_dir == 1.0, "belt reverses back")
+	l._press_hits = 0
+	l._press_hint_shown = false
+	l._note_press_hit()
+	check(not l._press_hint_shown, "first press crush has no extra hint")
+	l._note_press_hit()
+	check(l._press_hint_shown, "second press crush unlocks the pattern hint")
+	l._press_hits = 0
+	l._press_hint_shown = false
 
 func relay_overhaul() -> void:
 	print("== Relay Gallery overhaul")
@@ -167,6 +188,8 @@ func relay_overhaul() -> void:
 	check(p.mode == "hand", "parked hand survives a live strip on the pad")
 	p.hand.global_position = Vector3(9, 0.05, 15.0)
 	check(await until(func(): return p.mode == "body", 180), "unpadded hand is zapped off the strip")
+	l.zap("test zap")
+	check(l._zap_count >= 2 and l._zap_hint_shown, "repeated hand zaps unlock the strip hint")
 
 func boss_cords() -> void:
 	print("== boss cord learning")
