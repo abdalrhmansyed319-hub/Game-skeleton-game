@@ -323,7 +323,7 @@ static func _landmarks(level, tall: Dictionary) -> void:
 		l.spot_range = top + 1.0
 		l.spot_angle = 24.0
 		l.light_volumetric_fog_energy = 4.0
-		l.shadow_enabled = Settings.get_v("high_quality") and g < 2
+		l.shadow_enabled = g < 2
 		level.add_child(l)
 		for i in 7:
 			M.box(level, Vector3(0.09, 0.06, 1.9), iron, centre + Vector3(-0.9 + i * 0.3, top - 0.05, 0))

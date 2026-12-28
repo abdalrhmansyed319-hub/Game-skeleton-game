@@ -132,7 +132,7 @@ func build() -> void:
 		spot.spot_range = 18.0
 		spot.spot_angle = 30.0
 		spot.light_volumetric_fog_energy = 2.0
-		spot.shadow_enabled = Settings.get_v("high_quality")
+		spot.shadow_enabled = true
 		add_child(spot)
 		spot.look_at_from_position(spot.position, C + Vector3(0, 1.0, 0))
 	make_water(Vector2(16, 14.75), Vector2(28, 26.5), -0.25)

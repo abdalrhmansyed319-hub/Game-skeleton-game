@@ -326,21 +326,37 @@ func slot_path(slot: String) -> String:
 	return "user://save_%s.json" % slot
 
 func save_to(slot: String) -> bool:
-	var f := FileAccess.open(slot_path(slot), FileAccess.WRITE)
+	var path := slot_path(slot)
+	var f := FileAccess.open(path + ".tmp", FileAccess.WRITE)
 	if f == null:
 		return false
 	f.store_string(JSON.stringify(snapshot()))
-	return true
+	var ok := f.get_error() == OK
+	f.close()
+	if not ok:
+		return false
+	# Keep the last good file until the new one is in place.
+	if not _parse_save(path).is_empty():
+		DirAccess.copy_absolute(path, path + ".bak")
+	return DirAccess.rename_absolute(path + ".tmp", path) == OK
 
 ## True only for a save that can actually be loaded.
 func has_save(slot: String) -> bool:
 	return not read_save(slot).is_empty()
 
 func read_save(slot: String) -> Dictionary:
-	if not FileAccess.file_exists(slot_path(slot)):
+	var path := slot_path(slot)
+	var d := _parse_save(path)
+	if d.is_empty() and FileAccess.file_exists(path):
+		push_warning("Save '%s' is damaged; trying its backup." % slot)
+		d = _parse_save(path + ".bak")
+	return d
+
+func _parse_save(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
 		return {}
 	var json := JSON.new()
-	if json.parse(FileAccess.get_file_as_string(slot_path(slot))) != OK:
+	if json.parse(FileAccess.get_file_as_string(path)) != OK:
 		return {}
 	var d = json.data
 	if not d is Dictionary or not LEVEL_NAMES.has(d.get("level_id", "")):
