@@ -147,6 +147,7 @@ func tick_crawlers(delta: float, lit: Dictionary, hunting: bool, inside: bool, p
 		var d := Vector2(p.x - rig.position.x, p.z - rig.position.z).length()
 		if inside and d < 0.75 and c["cool"] <= 0.0 and not lit.has(pc) and not caught:
 			c["cool"] = 4.0
+			Game.death_cause = "dark"
 			level.player.hurt(1, rig.position)
 		if randf() < delta * 0.4 and d < 12.0:
 			Sfx.play_at(level, rig.position + Vector3.UP * 0.3, "clicks", 0.0, 16.0)

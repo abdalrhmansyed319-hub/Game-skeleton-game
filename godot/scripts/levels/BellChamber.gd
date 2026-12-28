@@ -344,6 +344,7 @@ func _bell_landed() -> void:
 		# Morrow was under it: he is thrown clear, and it hurts.
 		var out := away.normalized() if away.length() > 0.1 else Vector3(0, 0, 1)
 		player.teleport(C + out * 3.2)
+		Game.death_cause = "bell"
 		player.hurt(1, C)
 	var inside: bool = Vector2(boss.global_position.x - C.x, boss.global_position.z - C.z).length() < TRAP_RADIUS
 	if inside and boss.state != "quiet":

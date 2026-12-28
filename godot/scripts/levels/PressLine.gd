@@ -243,6 +243,7 @@ func _physics_process(delta: float) -> void:
 			Sfx.play_at(self, head.position, "stamp", 4.0, 34.0)
 		if d > 0.55 and absf(p.z - _press[i][2]) < 1.15 and absf(p.y - Y) < 1.5:
 			_note_press_hit()
+			Game.death_cause = "press"
 			player.hurt(1, head.position)
 			UI.caption("the press catches him")
 			player.teleport(Vector3(11, Y, minf(60.0, _press[i][2] + 2.6)), 0.0)
@@ -272,5 +273,6 @@ func _physics_process(delta: float) -> void:
 		var back := Vector3(11, Y, 19.0) if Game.has("i3_mid") else Vector3(11, Y, 58.0)
 		player.teleport(back, 0.0)
 		reset_span()
+		Game.death_cause = "fall"
 		player.hurt(1, back)
 		UI.toast("A long way down. Morrow climbs back up, mostly assembled.")
