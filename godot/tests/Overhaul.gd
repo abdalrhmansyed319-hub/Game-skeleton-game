@@ -291,6 +291,12 @@ func boss_cords() -> void:
 
 func refinement_checks() -> void:
 	print("== refinement cues")
+	var parts_before: int = Game.parts
+	Game.jobs.erase("depot_light")
+	Game.complete_job("depot_light")
+	check(Game.parts == parts_before + 1, "completing a job pays one brass fitting")
+	Game.complete_job("depot_light")
+	check(Game.parts == parts_before + 1 and Game.jobs.count("depot_light") == 1, "job reward is paid once")
 	var e = await rag_setup()
 	Game.flags.erase("combat_reminded")
 	e._windup(main.level.player)

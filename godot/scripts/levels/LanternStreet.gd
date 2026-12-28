@@ -61,7 +61,8 @@ func build() -> void:
 	interact("can_street", Vector3(20.0, 0, 50.0), "Pick up empty cans", func():
 		Game.cans = mini(Game.cans + 3, 5)
 		Game.select_tool("can")
-		Sfx.play("pickup"), {"cond": func(): return Game.cans == 0})
+		Sfx.play("pickup")
+		UI.toast("Empty cans. Aim and use to throw - they make noise where they land."), {"cond": func(): return Game.cans == 0})
 	Models.piece(self, "tool_can", Vector3(20.0, 0.15, 50.0), 0.0, Vector3.ONE * 2.0)
 	sign_at(Vector3(20.0, 1.0, 50.0), "CANS", Color("ddd9c9"), 26)
 	interact("exit", Vector3(16, 0, 5.2), "Fit the three fuses and start the tram", func():

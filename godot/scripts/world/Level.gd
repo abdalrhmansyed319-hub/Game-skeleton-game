@@ -552,7 +552,7 @@ func job(jid: String, name: String, prompt: String, cb := Callable()) -> void:
 		Game.complete_job(jid)
 		led.material_override = M.flat(Color("7dffb0"), 0.3, 0.0, 3.0)
 		Sfx.play("solve", -5.0)
-		UI.toast("Maintenance job complete: " + Game.JOBS[jid][1])
+		UI.toast("Maintenance job complete: " + Game.JOBS[jid][1] + " (+1 brass fitting).")
 		if cb.is_valid():
 			cb.call()
 		main.checkpoint(), {"hold": 1.2, "cond": func(): return not jid in Game.jobs})

@@ -217,6 +217,7 @@ func collect(id: String) -> void:
 func complete_job(id: String) -> void:
 	if not id in jobs:
 		jobs.append(id)
+		add_parts(1)
 
 # ---------------------------------------------------------------- persistence
 func snapshot() -> Dictionary:
