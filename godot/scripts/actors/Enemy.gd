@@ -57,6 +57,9 @@ var _no_gain := 0.0
 var _lit := 0.0
 var _soak := 0.0
 var _cone: SpotLight3D
+var _wary_t := 0.0             # after being driven off, awareness decays slower for a while
+var _call_cd := 0.0            # knucklers: pause between rallying calls
+var _locker_goal := Vector3.INF  # a locker it watched Morrow climb into
 
 func _ready() -> void:
 	collision_layer = 8
@@ -125,6 +128,54 @@ func _on_noise(p: Vector3, radius: float) -> void:
 	_repath = 0.0
 	_timer = 20.0 if kind == "listener" and radius >= 16.0 else 15.0
 
+## Morrow climbed into a hiding locker while this creature was watching. It remembers where.
+func saw_hide(p: Vector3, vel := Vector3.ZERO) -> void:
+	if kind != "ragpicker" or state in ["stagger", "stunned", "dispersed", "lurk", "retreat", "windup", "strike"]:
+		return
+	var d := Vector2(p.x - global_position.x, p.z - global_position.z).length()
+	var watched: bool = hunting() or awareness > 0.25 or d < 6.0
+	if not watched or not _los(p):
+		return
+	_locker_goal = p
+	goal = p
+	heading = vel * Vector3(1, 0, 1)
+	_search = []
+	_path = []
+	_repath = 0.0
+	_timer = 20.0
+	_wary_t = 20.0
+	if state != "investigate":
+		_tele = _by_difficulty([1.2, 0.7, 0.4])
+	state = "investigate"
+	rig.head_tilt = 0.45
+	UI.caption("it saw the locker door move - it comes to check")
+	Sfx.play_at(level, global_position + Vector3.UP, "drag", 3.0, 16.0)
+
+## A knuckler that has found Morrow clicks for the others. They converge on its last known
+## place, not on wherever he has run to since.
+func _call_others() -> void:
+	if kind != "knuckler" or _call_cd > 0.0 or level == null:
+		return
+	_call_cd = 8.0
+	var rallied := false
+	for e in level.enemies:
+		if e == self or e.kind != "knuckler" or e.hunting():
+			continue
+		if e.state in ["dispersed", "stagger", "stunned", "lurk", "retreat"]:
+			continue
+		if e.global_position.distance_to(global_position) > 13.0:
+			continue
+		e.goal = goal
+		e.heading = heading
+		e._search = []
+		e._path = []
+		e._repath = 0.0
+		e._timer = maxf(e._timer, 12.0)
+		e.state = "investigate"
+		rallied = true
+	if rallied:
+		UI.caption("clicking answers clicking, from across the room")
+
 # ------------------------------------------------------------------ damage
 ## A wrench blow. Returns false when it cannot be harmed.
 func hit() -> bool:
@@ -145,6 +196,8 @@ func hit() -> bool:
 		UI.caption("the ragpicker falls apart, for now")
 		Game.make_noise(global_position, 10.0)
 	else:
+		if state == "windup":
+			UI.caption("the blow breaks its swing")
 		stagger(5.0)
 		Sfx.play_at(level, global_position + Vector3.UP, "groan", 2.0, 16.0)
 	return true
@@ -225,6 +278,8 @@ func _lamp_on_me(player, reach: float) -> bool:
 # ------------------------------------------------------------------ frame
 func _physics_process(delta: float) -> void:
 	_attack_cd -= delta
+	_wary_t -= delta
+	_call_cd -= delta
 	_soak = maxf(0.0, _soak - delta * 0.6)
 	var player = level.player
 	if player == null:
@@ -281,15 +336,17 @@ func _physics_process(delta: float) -> void:
 			goal = pp
 			_search = []
 			_timer = 3.0
+			_call_others()
 		elif awareness > 0.4:
 			state = "investigate"
 			goal = pp
 			_timer = maxf(_timer, 6.0)
 	else:
-		awareness = maxf(0.0, awareness - delta * 0.45)
+		awareness = maxf(0.0, awareness - delta * (0.16 if _wary_t > 0.0 else 0.45))
 	if player.mode == "hidden" and state == "chase":
 		state = "investigate"
 		_timer = 6.0
+		_wary_t = 14.0
 	# A lurker never loses a Morrow who turns his back; it has no other sense.
 	if kind == "lurker":
 		if _lamp_on_me(player, 10.0):
@@ -355,6 +412,7 @@ func _physics_process(delta: float) -> void:
 				if _timer <= 0:
 					state = "investigate"
 					_timer = 15.0
+					_wary_t = 16.0
 	_wait -= delta
 	if _tele > 0:
 		_tele -= delta
@@ -457,6 +515,9 @@ func _begin_search() -> void:
 	_search = []
 	var guesses := [goal + heading.normalized() * 3.0 if heading.length() > 0.2 else Vector3.INF,
 		goal + Vector3(3.0, 0, 0), goal + Vector3(0, 0, -3.0), goal + Vector3(-2.0, 0, 2.0)]
+	if _locker_goal != Vector3.INF:
+		guesses.insert(0, _locker_goal)
+		_locker_goal = Vector3.INF
 	for g in guesses:
 		if g != Vector3.INF and level.walkable(level.to_cell(g)) and _search.size() < 3:
 			_search.append(g)

@@ -126,6 +126,10 @@ func hide_in(p: Vector3, face_yaw: float) -> void:
 			UI.toast("It's watching. Break its line of sight first.")
 			return
 	mode = "hidden"
+	var vel := velocity
+	for e in level.enemies:
+		if e.has_method("saw_hide"):
+			e.saw_hide(p, vel)
 	teleport(p, face_yaw)
 	yaw = face_yaw
 	rig.visible = false

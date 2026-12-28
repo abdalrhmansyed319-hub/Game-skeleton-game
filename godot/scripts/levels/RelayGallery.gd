@@ -6,12 +6,14 @@ const STRIPS := [18.0, 15.0]          # z of each live floor strip
 const HUB := Vector3(12, 0, 9)
 const ARM := 4.4
 const HATCH := Vector3(9, 0, 22)
+const PAD := Rect2(16.2, 14.2, 2.0, 1.6)  # insulated parking pad over the east end of strip 1
 
 var _strips: Array = []      # [bars node, spark light]
 var _arm: Node3D
 var _angle := 0.0
 var _stall := 0.0
 var _clock := 0.0
+var _route_alt := false        # power routing switch: shifts both strips by half a cycle
 var _door_shape: CollisionShape3D
 var _door: Node3D
 var _lamps_relay := {}
@@ -85,6 +87,18 @@ func build() -> void:
 	_relay("relay_door", Vector3(7.2, 0, 4.2), "Throw relay C (opens the blast door)", "i5_c", [
 		["", "Eight minutes. A door held against the water with a skeleton's whole weight. A woman on the radio, crying, saying 'Come back up.'"],
 		["Undertone", "You did not leave. That is why there was nothing left of you to leave with."]])
+	# Insulated parking pad over the east end of the second strip: park the hand on it
+	# and it is safe from strip and scraper while Morrow plans from the other side.
+	M.box(self, Vector3(2.0, 0.06, 1.6), M.flat(Color("17181c"), 0.2, 0.95), Vector3(17.2, 0.05, 15.0))
+	for px in [16.3, 18.1]:
+		for pz in [14.3, 15.7]:
+			M.cyl(self, 0.035, 0.5, brass, Vector3(px, 0.25, pz))
+	sign_at(Vector3(17.2, 1.5, 15.0), "INSULATED PAD\nPARK THE HAND HERE", Color("ffc52f"), 24)
+	interact("route_switch", Vector3(17.2, 0, 19.0), "Reroute the floor power (swap strip timing)", func():
+		_route_alt = not _route_alt
+		Sfx.play("clank", -2.0, 1.2)
+		UI.toast("The strips change their rhythm." if _route_alt else "The strips fall back to their old rhythm."), {"body": false, "hand": true, "radius": 1.3, "cond": func(): return not Game.has("i5_c")})
+	sign_at(Vector3(17.2, 1.6, 19.0), "POWER ROUTING", Color("7ad7ff"), 24)
 	lever("stall", Vector3(15.6, 0, 24.2), "Pull the scraper stall (holds it for a while)", func():
 		_stall = [16.0, 12.0, 9.0][Game.difficulty]
 		Sfx.play("sluice", -4.0)
@@ -111,7 +125,8 @@ func _relay(iid: String, p: Vector3, prompt: String, flag: String, memory: Array
 func powered(i: int) -> bool:
 	if Game.has("i5_a") or Game.has("i5_c"):
 		return false
-	return fmod(_clock + i * 1.6, 3.2) < 1.7
+	var shift := 1.6 if _route_alt else 0.0
+	return fmod(_clock + i * 1.6 + shift, 3.2) < 1.7
 
 func refresh() -> void:
 	for f in _lamps_relay:
@@ -149,12 +164,14 @@ func _physics_process(delta: float) -> void:
 	_arm.rotation.y = -_angle
 	for i in _strips.size():
 		var on := powered(i)
-		var soon := not on and not Game.has("i5_a") and running and fmod(_clock + i * 1.6, 3.2) > 2.6
+		var soon := not on and not Game.has("i5_a") and running and fmod(_clock + i * 1.6 + (1.6 if _route_alt else 0.0), 3.2) > 2.6
 		_strips[i][0].visible = on or (soon and fmod(_clock, 0.16) < 0.08)
 		_strips[i][1].light_energy = randf_range(0.6, 2.4) if on else 0.0
 	if player.mode != "hand" or not is_instance_valid(player.hand):
 		return
 	var h: Vector3 = player.hand.global_position
+	if PAD.has_point(Vector2(h.x, h.z)):
+		return  # parked on the insulated pad: strip and scraper cannot touch it
 	for i in _strips.size():
 		if powered(i) and absf(h.z - STRIPS[i]) < 0.65:
 			zap("The floor bites. The hand comes home smoking.")

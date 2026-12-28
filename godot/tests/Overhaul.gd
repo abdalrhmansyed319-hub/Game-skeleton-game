@@ -1,0 +1,180 @@
+extends Node
+## 1.0.0 checks: locker memory, knuckler rallying, bell learning, the Press Line overhaul
+## (die block, reversible belt, double-stamping press), Relay Gallery power routing and
+## the insulated parking pad, and boss cord learning.
+##   godot --headless --fixed-fps 60 --path . res://tests/Overhaul.tscn
+var main
+var checks := 0
+var fails := 0
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	main = load("res://scripts/Main.gd").new()
+	main.process_mode = Node.PROCESS_MODE_PAUSABLE
+	add_child(main)
+	await frames(5)
+	await locker_memory()
+	await knuckler_rally()
+	await bell_learning()
+	await pressline_overhaul()
+	await relay_overhaul()
+	await boss_cords()
+	print("%d checks, %d failures" % [checks, fails])
+	Sfx.quit_game(1 if fails else 0)
+
+func check(ok: bool, what: String) -> bool:
+	checks += 1
+	if not ok:
+		fails += 1
+		print("FAIL: ", what)
+	return ok
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+func enter(id: String) -> void:
+	main.start_chapter(id)
+	await frames(3)
+	UI.flush_dialogue()
+	await frames(10)
+
+func until(cond: Callable, limit := 600) -> bool:
+	for i in limit:
+		if cond.call():
+			return true
+		await frames(1)
+		UI.flush_dialogue()
+	return false
+
+## The only live creature of the given kind, placed and reset (from tests/Combat.gd).
+func solo(kind: String, at: Vector3):
+	var found = null
+	for e in main.level.enemies:
+		if e.kind == kind and found == null:
+			found = e
+		else:
+			e.disperse(9999.0)
+	found.patrol = [at, at]
+	found.visible = true
+	found.collision_layer = 8
+	found.reset()
+	found._attack_cd = 0.0
+	return found
+
+func rag_setup():
+	await enter("ch2")
+	main.level._spawn_rag()
+	await frames(3)
+	var p = main.level.player
+	p.teleport(Vector3(33.0, 0, 9.0), -PI / 2.0)
+	p.lamp_on = false
+	return solo("ragpicker", Vector3(37.0, 0, 9.0))
+
+func locker_memory() -> void:
+	print("== locker memory")
+	var e = await rag_setup()
+	var p = main.level.player
+	e.rig.rotation.y = PI / 2.0
+	e.awareness = 0.6
+	e.saw_hide(p.global_position, Vector3(-2.7, 0, 0))
+	check(e.state == "investigate", "a watched locker is investigated (%s)" % e.state)
+	check(e.goal.distance_to(p.global_position) < 0.01, "goal is the locker it saw")
+	check(e._wary_t > 0.0, "it stays wary after the locker")
+	e._begin_search()
+	check(not e._search.is_empty() and e._search[0].distance_to(p.global_position) < 0.6, "search checks the locker first (%s)" % str(e._search))
+
+func knuckler_rally() -> void:
+	print("== knuckler rally")
+	await enter("ch3")
+	var l = main.level
+	var p = l.player
+	var a = l.spawn("knuckler", [Vector3(20, 0, 20), Vector3(20, 0, 20)])
+	var b = l.spawn("knuckler", [Vector3(24, 0, 20), Vector3(24, 0, 20)])
+	await frames(3)
+	a.goal = p.global_position
+	a.heading = Vector3.ZERO
+	a.state = "chase"
+	a._call_cd = 0.0
+	b.state = "patrol"
+	b._call_cd = 0.0
+	a._call_others()
+	check(b.state == "investigate" and b.goal.distance_to(p.global_position) < 0.6, "the other knuckler comes to the call (%s)" % b.state)
+	check(a._call_cd > 0.0, "rallying has a cooldown")
+	a.disperse(9999.0)
+	b.disperse(9999.0)
+
+func bell_learning() -> void:
+	print("== bell learning (Lantern Street)")
+	await enter("i4")
+	var l = main.level
+	check(l.bell_radius("bell_north") == 60.0, "a fresh bell carries across the street")
+	l._bell_rings["bell_north"] = 1
+	check(l.bell_radius("bell_north") == 26.0 and l.bell_cooldown("bell_north") == 14.0, "second ring is weaker and slower")
+	l._bell_rings["bell_north"] = 5
+	check(l.bell_radius("bell_north") == 10.0, "third ring barely carries")
+	l._bell_rings["bell_north"] = 0
+	var thing = l.enemies[0]
+	thing.global_position = Vector3(16, 0, 24)
+	thing.state = "patrol"
+	l.player.teleport(Vector3(21.0, 0, 14.0), 0.0)
+	check(l.use("bell_north"), "bell cord usable")
+	check(thing.state == "investigate" and thing.goal.z > 40.0, "first ring lures it away (%s %s)" % [thing.state, thing.goal])
+	check(l.bell_rings("bell_north") == 1, "the ring is remembered")
+
+func depth_at(l, i: int, c: float) -> float:
+	l._t = c - float(l._press[i][3])
+	return l.press_depth(i)
+
+func pressline_overhaul() -> void:
+	print("== Press Line overhaul")
+	await enter("i3")
+	var l = main.level
+	check(absi(depth_at(l, 3, 1.6) - 0.5) < 0.01, "last press: first stamp falling")
+	check(depth_at(l, 3, 1.9) == 1.0, "last press: first stamp down")
+	check(depth_at(l, 3, 2.5) == 0.0, "last press: brief lift between stamps")
+	check(absi(depth_at(l, 3, 2.85) - 0.5) < 0.01, "last press: second stamp falling")
+	check(depth_at(l, 3, 3.1) == 1.0, "last press: second stamp down")
+	check(depth_at(l, 0, 1.0) == 0.0, "ordinary presses keep their rhythm")
+	depth_at(l, 3, 0.2)
+	check(l.press_safe(3), "the long lift of the double press is a safe window")
+	Game.set_flag("i3_die")
+	check(l.use("jam_press"), "die block wedges the third press")
+	check(Game.has("i3_jammed") and not Game.has("i3_die"), "jam consumes the die block")
+	check(depth_at(l, 2, 2.8) == 0.0 and depth_at(l, 2, 0.4) == 0.0, "jammed press never stamps")
+	check(l.press_safe(2), "jammed press is safe to walk under")
+	check(l._belt_dir == 1.0, "belt starts in its usual direction")
+	check(l.use("belt_rev") and l._belt_dir == -1.0, "belt reverses")
+	check(l.use("belt_rev") and l._belt_dir == 1.0, "belt reverses back")
+
+func relay_overhaul() -> void:
+	print("== Relay Gallery overhaul")
+	await enter("i5")
+	var l = main.level
+	var p = l.player
+	l._clock = 1.8
+	check(not l.powered(0), "strip 0 off at this clock by default")
+	check(l.use("route_switch") and l._route_alt, "routing switch throws")
+	check(l.powered(0), "rerouted strip 0 is live at the same clock")
+	check(l.use("route_switch") and not l._route_alt, "routing toggles back")
+	check(l.use("hatch") and p.mode == "hand", "hand is through the hatch")
+	var guard := 0
+	while not l.powered(1) and guard < 600:
+		await frames(1)
+		guard += 1
+	p.hand.global_position = Vector3(17.2, 0.05, 15.0)
+	await frames(10)
+	check(p.mode == "hand", "parked hand survives a live strip on the pad")
+	p.hand.global_position = Vector3(9, 0.05, 15.0)
+	check(await until(func(): return p.mode == "body", 180), "unpadded hand is zapped off the strip")
+
+func boss_cords() -> void:
+	print("== boss cord learning")
+	await enter("b1")
+	var l = main.level
+	check(l.cord_radius("nw") == 34.0 and l.cord_cooldown("nw") == 9.0, "a fresh cord lures fully")
+	l._cord_rings["nw"] = 1
+	check(l.cord_radius("nw") == 18.0 and l.cord_cooldown("nw") == 13.0, "second ring is weaker")
+	l._cord_rings["nw"] = 9
+	check(l.cord_radius("nw") == 9.0, "later rings barely lure")
+	check(l.cord_radius("dais") == 34.0, "the clapper chain is exempt from learning")
