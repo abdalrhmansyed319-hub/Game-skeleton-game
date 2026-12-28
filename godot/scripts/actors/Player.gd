@@ -43,6 +43,8 @@ const SWING_TIME := 0.55
 const SWING_HIT := 0.25        # seconds from button to contact: the anticipation
 const PARRY_WINDOW := 0.3
 const DODGE_TIME := 0.34
+const FOV := 68.0
+const RUN_FOV := 4.0
 const DODGE_IFRAMES := 0.12      # early dodge frames; covers the 0.10 s strike contact delay
 const BUFFER_TIME := 0.20        # a press this early still counts when recovery ends
 var guarding := false
@@ -58,6 +60,8 @@ var _quiet := 0.0          # Space also advances dialogue; never dodge off the l
 var _buffer_use := 0.0
 var _buffer_dodge := 0.0
 var _buffer_dir := Vector3.ZERO
+var _kick := 0.0           # degrees of camera punch left after a blow connects
+var _freeze := 0.0         # seconds his swing holds at the point of contact
 
 func _ready() -> void:
 	collision_layer = 4
@@ -219,6 +223,19 @@ func dodge(dir: Vector3) -> bool:
 	Game.make_noise(global_position, 4.0 if crouching else 7.0)
 	return true
 
+## The wrench met something: hold the pose for a few frames and punch the camera in.
+func impact(strong: bool) -> void:
+	shake = maxf(shake, 0.22 if strong else 0.14)
+	_freeze = 0.08 if strong else 0.04
+	rig.set_process(false)
+	if not Settings.get_v("reduce_motion"):
+		_kick = 3.5 if strong else 1.5
+
+## A strike slipped at the last moment: the wrench is ready straight away.
+func ready_counter() -> void:
+	_use_cd = 0.0
+	_dodge_cd = minf(_dodge_cd, 0.45)
+
 func swing_wrench() -> void:
 	_use_cd = 0.75
 	_swing = 1.0
@@ -370,6 +387,15 @@ func _process(delta: float) -> void:
 	spring.position.x = lerpf(spring.position.x, offset * shoulder, minf(1.0, delta * 10.0))
 	spring.spring_length = lerpf(spring.spring_length, 1.6 if aiming else 2.8, minf(1.0, delta * 8.0))
 	shake = maxf(0.0, shake - delta)
+	_kick = move_toward(_kick, 0.0, delta * 18.0)
+	var fov := FOV - _kick
+	if running and velocity.length() > 3.5 and not Settings.get_v("reduce_motion"):
+		fov += RUN_FOV
+	cam.fov = lerpf(cam.fov, fov, minf(1.0, delta * 14.0))
+	if _freeze > 0.0:
+		_freeze -= delta
+		if _freeze <= 0.0:
+			rig.set_process(true)
 	var k: float = shake * 0.08 * float(Settings.get_v("camera_shake"))
 	cam.h_offset = randf_range(-k, k)
 	cam.v_offset = randf_range(-k, k)
