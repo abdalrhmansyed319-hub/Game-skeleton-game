@@ -183,10 +183,10 @@ func _run() -> void:
 		check(visible_buttons().size() > 7, "settings page " + p)
 	var root := get_tree().root
 	var was := Settings.values.duplicate()
-	Settings.apply_preset(0)
+	Settings.apply_preset(1)    # Low (index 0 is now Very Low)
 	check(root.msaa_3d == Viewport.MSAA_DISABLED and is_equal_approx(root.scaling_3d_scale, 0.75), "Low preset reaches the viewport")
 	check(not main.level.env.volumetric_fog_enabled and not main.level.env.ssao_enabled, "Low preset reaches the environment")
-	Settings.apply_preset(2)
+	Settings.apply_preset(3)    # High, the original look
 	check(root.msaa_3d == Viewport.MSAA_2X and main.level.env.ssr_enabled, "High preset applies")
 	Settings.set_v("sfx", 0.5)
 	check(absf(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("SFX")) - linear_to_db(0.5)) < 0.1, "effects volume drives its bus")
