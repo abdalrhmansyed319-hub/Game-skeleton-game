@@ -120,7 +120,8 @@ func input_buffering() -> void:
 	p._use_cd = 0.0
 	Input.action_press("dodge")
 	Input.action_press("use")
-	p._physics_process(1.0 / 60.0)
+	# A press only reads as "just pressed" on the next physics frame.
+	await frames(2)
 	Input.action_release("dodge")
 	Input.action_release("use")
 	check(p._buffer_dodge > 0.0 and p._buffer_use > 0.0, "dodge and use presses during a vault are buffered")
@@ -174,6 +175,11 @@ func locker_memory() -> void:
 	print("== locker memory")
 	var e = await rag_setup()
 	var p = main.level.player
+	# Open floor: the original spot has masonry between the two, so nothing could be "watched".
+	p.teleport(Vector3(33.0, 0, 19.0), -PI / 2.0)
+	e.global_position = Vector3(37.0, 0, 19.0)
+	await frames(1)
+	e.state = "patrol"
 	e.rig.rotation.y = PI / 2.0
 	e.awareness = 0.6
 	e.saw_hide(p.global_position, Vector3(-2.7, 0, 0))
