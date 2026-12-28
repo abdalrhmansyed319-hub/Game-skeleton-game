@@ -1,0 +1,270 @@
+extends Node
+## Interface behaviour: real key and mouse events, destructive-action guards, settings, layout fit.
+##   godot --headless --fixed-fps 60 --path . res://tests/UICheck.tscn
+## Saves and settings in user:// are backed up and restored.
+var main
+var checks := 0
+var failures := 0
+var _backup := {}
+
+const FILES := ["user://settings.cfg", "user://save_auto.json", "user://save_previous.json", "user://save_1.json", "user://save_2.json", "user://save_3.json"]
+
+func check(ok: bool, what: String) -> void:
+	checks += 1
+	if not ok:
+		failures += 1
+		print("FAIL: ", what)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+func key(code: Key) -> void:
+	for down in [true, false]:
+		var e := InputEventKey.new()
+		e.keycode = code
+		e.physical_keycode = code
+		e.pressed = down
+		Input.parse_input_event(e)
+		await frames(2)
+
+func focus_text() -> String:
+	var f := get_viewport().gui_get_focus_owner()
+	return f.text if f is Button else ""
+
+func visible_buttons() -> Array:
+	return UI.screens.find_children("*", "Button", true, false).filter(func(b): return b.is_visible_in_tree())
+
+func find(prefix: String) -> Button:
+	var all := visible_buttons()
+	all.reverse()
+	for b in all:
+		if b.text.begins_with(prefix):
+			return b
+	return null
+
+## A real left click through the viewport, at the button's on-screen centre.
+func click(prefix: String) -> void:
+	var b := find(prefix)
+	check(b != null, "button exists: " + prefix)
+	if b == null:
+		return
+	var at: Vector2 = get_viewport().get_final_transform() * b.get_global_rect().get_center()
+	var move := InputEventMouseMotion.new()
+	move.position = at
+	Input.parse_input_event(move)
+	await frames(1)
+	for down in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.button_index = MOUSE_BUTTON_LEFT
+		e.pressed = down
+		e.position = at
+		Input.parse_input_event(e)
+		await frames(2)
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	for p in FILES:
+		if FileAccess.file_exists(p):
+			_backup[p] = FileAccess.get_file_as_bytes(p)
+			DirAccess.remove_absolute(p)
+	main = load("res://scenes/Main.tscn").instantiate()
+	main.process_mode = Node.PROCESS_MODE_PAUSABLE
+	add_child(main)
+	_run.call_deferred()
+
+func _run() -> void:
+	await frames(10)
+	print("== audio")
+	check(Sfx.bank.size() == Sfx.NAMES.size(), "every sound loads (%d/%d)" % [Sfx.bank.size(), Sfx.NAMES.size()])
+	for bus in ["SFX", "Ambience"]:
+		check(AudioServer.get_bus_index(bus) >= 0, "bus exists: " + bus)
+
+	print("== title and keyboard navigation")
+	check(UI.modal_open() and find("Continue") == null, "no Continue without a save")
+	check(focus_text() == "New Shift", "New Shift focused, got '%s'" % focus_text())
+	await key(KEY_DOWN)
+	check(focus_text() == "Load", "down arrow moves to Load, got '%s'" % focus_text())
+	await key(KEY_UP)
+	await key(KEY_ENTER)
+	check(find("Standard") != null, "Enter opens shift selection")
+	await key(KEY_ESCAPE)
+	check(find("New Shift") != null and find("Standard") == null, "Escape returns to title")
+	await key(KEY_ESCAPE)
+	check(UI.modal_open(), "Escape cannot close the title itself")
+
+	print("== corrupt save")
+	var f := FileAccess.open("user://save_auto.json", FileAccess.WRITE)
+	f.store_string("{ not json")
+	f.close()
+	main.to_title()
+	await frames(3)
+	check(not Game.has_save("auto") and find("Continue") == null, "a corrupt save does not offer Continue")
+
+	print("== overwrite protection (mouse)")
+	Game.new_game(1)
+	Game.level_id = "ch3"
+	Game.save_to("auto")
+	main.to_title()
+	await frames(20)
+	check(find("Continue") != null, "Continue offered for a valid save")
+	await click("New Shift")
+	await click("Night Shift")
+	check(find("Start new shift") != null, "new game asks before replacing")
+	check(focus_text() == "Cancel", "safe choice is focused")
+	await click("Cancel")
+	check(Game.read_save("auto").get("level_id") == "ch3", "cancel keeps the save")
+	await click("Night Shift")
+	await click("Start new shift")
+	await frames(5)
+	check(Game.level_id == "prologue" and Game.difficulty == 2, "confirmed new game starts")
+	check(Game.read_save("previous").get("level_id") == "ch3", "replaced checkpoint is kept as Previous shift")
+	UI.cine.finish()
+	await frames(5)
+	UI.director.finish()
+	UI.clear_dialogue()
+	await frames(5)
+
+	print("== pause, resume, settings from pause")
+	await key(KEY_ESCAPE)
+	check(get_tree().paused and find("Resume") != null, "Escape pauses")
+	await click("Settings")
+	check(find("Done") != null, "settings open over pause")
+	await key(KEY_ESCAPE)
+	check(find("Resume") != null and get_tree().paused, "Escape returns to pause")
+	await click("Return to main menu")
+	check(find("Leave shift") != null, "leaving asks first")
+	await click("Cancel")
+	check(main.playing(), "cancel stays in game")
+	await click("Resume")
+	check(not get_tree().paused and not UI.modal_open(), "Resume unpauses")
+
+	print("== journal")
+	await key(KEY_J)
+	for s in ["Survey Map", "Personnel", "Recovered", "Echo Log", "Field Manual", "Equipment", "Work Order"]:
+		await click(s)
+		check(UI.modal_open(), "journal section " + s)
+	await click("Recovered")
+	var search: LineEdit = UI.screens.find_children("*", "LineEdit", true, false)[0]
+	search.grab_focus()
+	await frames(2)
+	await key(KEY_J)
+	check(UI.modal_open(), "typing J in the search box does not close the journal")
+	find("Work Order").grab_focus()
+	await key(KEY_J)
+	check(not UI.modal_open(), "journal key closes")
+
+	print("== station overwrite")
+	Game.save_to("1")
+	UI.menus.station_menu()
+	await frames(3)
+	await click("Save to slot 1")
+	check(find("Overwrite") != null, "occupied slot asks before overwriting")
+	await click("Cancel")
+	await click("Save to slot 2")
+	check(Game.has_save("2") and find("Back to work") != null, "empty slot saves directly")
+	await click("Back to work")
+	check(not UI.modal_open(), "station closes")
+
+	print("== save / load round trip")
+	Game.parts = 11
+	Game.save_to("3")
+	Game.parts = 0
+	main.load_slot("3")
+	await frames(5)
+	check(Game.parts == 11, "load restores state")
+
+	print("== settings apply and persist")
+	UI.director.finish()
+	UI.menus.settings_menu()
+	await frames(3)
+	for p in ["Display", "Graphics", "Audio", "Controls", "Subtitles", "Accessibility", "Gameplay"]:
+		await click(p)
+		check(visible_buttons().size() > 7, "settings page " + p)
+	var root := get_tree().root
+	var was := Settings.values.duplicate()
+	Settings.apply_preset(0)
+	check(root.msaa_3d == Viewport.MSAA_DISABLED and is_equal_approx(root.scaling_3d_scale, 0.75), "Low preset reaches the viewport")
+	check(not main.level.env.volumetric_fog_enabled and not main.level.env.ssao_enabled, "Low preset reaches the environment")
+	Settings.apply_preset(2)
+	check(root.msaa_3d == Viewport.MSAA_2X and main.level.env.ssr_enabled, "High preset applies")
+	Settings.set_v("sfx", 0.5)
+	check(absf(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("SFX")) - linear_to_db(0.5)) < 0.1, "effects volume drives its bus")
+	Settings.set_v("ambience", 0.0)
+	check(AudioServer.is_bus_mute(AudioServer.get_bus_index("Ambience")), "ambience can be muted")
+	Settings.set_v("ui_scale", 1.2)
+	check(is_equal_approx(root.content_scale_factor, 1.2), "UI scale applies")
+	var saved := Settings.values.duplicate()
+	Settings.values["sfx"] = 1.0
+	Settings.load_settings()
+	check(is_equal_approx(Settings.values["sfx"], saved["sfx"]) and is_equal_approx(Settings.values["ui_scale"], 1.2), "settings persist")
+	await click("Controls")
+	var page: Control = UI.screens.get_child(UI.screens.get_child_count() - 1)
+	check(page.page == "Controls", "mouse click lands at UI scale 1.2 (page is %s)" % page.page)
+	page.show_page("Controls")
+	await frames(2)
+	var found := visible_buttons().filter(func(b): return b.text == "E")
+	check(not found.is_empty(), "interact binding listed")
+	var bind: Button = found[0]
+	bind.pressed.emit()
+	await frames(2)
+	await key(KEY_G)
+	check(Settings.key_label("interact") == "G", "rebinding through the screen")
+	Settings.reset_bindings()
+	for k in was:
+		Settings.set_v(k, was[k])
+	UI.close_all()
+
+	print("== layout fit")
+	for res in [Vector2i(1280, 720), Vector2i(1366, 768), Vector2i(1920, 1080), Vector2i(1920, 1200), Vector2i(2560, 1080), Vector2i(1024, 768)]:
+		for scale in [1.0, 1.25]:
+			root.size = res
+			Settings.set_v("ui_scale", scale)
+			main.to_title()
+			await frames(4)
+			fits("title", res, scale)
+			for open in [UI.menus.settings_menu, UI.menus.chapter_menu, UI.menus.new_game_menu, UI.menus.load_menu, UI.menus.credits_menu]:
+				open.call()
+				await frames(4)
+				fits(str(open.get_method()), res, scale)
+				UI.close_modal()
+			main.start_chapter("ch2")
+			UI.director.finish()
+			UI.clear_dialogue()
+			await frames(4)
+			for open in [UI.menus.pause_menu, UI.menus.journal, UI.menus.station_menu, UI.menus.workbench_menu]:
+				UI.close_all()
+				open.call()
+				await frames(4)
+				fits(str(open.get_method()), res, scale)
+			UI.close_all()
+			UI.say([["Dot", "A long line of dialogue that has to wrap across more than one row so the panel is tested properly, Morrow."]])
+			await frames(6)
+			var r: Rect2 = UI._sub_panel.get_global_rect()
+			check(r.size.x > 600 and r.size.y < 260 and get_viewport().get_visible_rect().encloses(r), "subtitle fits %s x%.2f %s" % [res, scale, r])
+	Settings.set_v("ui_scale", 1.0)
+	finish()
+
+## Every visible control outside a scroll area must be on screen.
+func fits(screen: String, res: Vector2i, scale: float) -> void:
+	var view := get_viewport().get_visible_rect().grow(2.0)
+	var bad: Array = []
+	for n in UI.screens.find_children("*", "Control", true, false):
+		if not (n is Button or n is Label) or not n.is_visible_in_tree():
+			continue
+		var p: Node = n.get_parent()
+		while p and not p is ScrollContainer:
+			p = p.get_parent()
+		if p == null and not view.encloses(n.get_global_rect()):
+			bad.append(n.text.left(24))
+	check(bad.is_empty(), "%s fits %dx%d at %.2f: off-screen %s" % [screen, res.x, res.y, scale, bad.slice(0, 4)])
+
+func finish() -> void:
+	for p in FILES:
+		if FileAccess.file_exists(p):
+			DirAccess.remove_absolute(p)
+		if _backup.has(p):
+			var f := FileAccess.open(p, FileAccess.WRITE)
+			f.store_buffer(_backup[p])
+	print("\n%d checks, %d failures" % [checks, failures])
+	Sfx.quit_game(1 if failures else 0)

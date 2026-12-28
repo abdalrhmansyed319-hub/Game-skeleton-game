@@ -1,0 +1,39 @@
+; LAST SHIFT BELOW - Godot 4.4 project
+config_version=5
+
+[application]
+
+config/name="Last Shift Below"
+config/version="0.9.0"
+run/main_scene="res://scenes/Main.tscn"
+config/features=PackedStringArray("4.4", "Forward Plus")
+config/icon="res://icon.svg"
+
+[autoload]
+
+Settings="*res://scripts/autoload/Settings.gd"
+Game="*res://scripts/autoload/Game.gd"
+Sfx="*res://scripts/autoload/Sfx.gd"
+UI="*res://scripts/ui/UI.gd"
+
+[audio]
+
+general/text_to_speech=true
+
+[display]
+
+window/size/viewport_width=1600
+window/size/viewport_height=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[layer_names]
+
+3d_physics/layer_1="world"
+3d_physics/layer_2="body_barriers"
+3d_physics/layer_3="actors"
+
+[rendering]
+
+anti_aliasing/quality/msaa_3d=1
+lights_and_shadows/positional_shadow/atlas_size=4096
