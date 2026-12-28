@@ -271,6 +271,7 @@ func bake() -> void:
 						lintels.append(Transform3D(b, p + Vector3(d.x, 0, d.y) * 1.02 + Vector3(0, 0.98, 0)))
 
 	Architecture.build(self)
+	_build_occluders()
 	var theme := Architecture.theme(id)
 	_multi(_box_mesh(Vector3(CELL, HEIGHT - 0.95, CELL)), Architecture.mat(theme, "upper"), uppers)
 	_multi(_box_mesh(Vector3(CELL, 0.4, CELL)), M.flat(Color("101112"), 0.6, 0.5), grates)
@@ -278,6 +279,37 @@ func bake() -> void:
 	_multi(_box_mesh(Vector3(CELL, 0.14, 0.12)), M.flat(Color("b88a3a"), 0.3, 0.85), lintels)
 	_build_water(waters)
 	_make_environment()
+
+## Solid wall cells hide what is behind them (occlusion culling). Boxes are shrunk well inside the
+## walls so trim, lamps and signs fixed to a wall face are never culled by their own wall.
+func _build_occluders() -> void:
+	var verts := PackedVector3Array()
+	var tris := PackedInt32Array()
+	const IN := 0.35
+	for y in height:
+		var x := 0
+		while x < width:
+			if grid[y][x] != "#":
+				x += 1
+				continue
+			var end := x
+			while end < width and grid[y][end] == "#":
+				end += 1
+			var a := Vector3(x * CELL + IN, 0.0, y * CELL + IN)
+			var b := Vector3(end * CELL - IN, HEIGHT - 0.3, (y + 1) * CELL - IN)
+			var n := verts.size()
+			for i in 8:
+				verts.append(Vector3(b.x if i & 1 else a.x, b.y if i & 2 else a.y, b.z if i & 4 else a.z))
+			for i in [0,2,1, 1,2,3, 4,5,6, 5,7,6, 0,1,4, 1,5,4, 2,6,3, 3,6,7, 0,4,2, 2,4,6, 1,3,5, 3,7,5]:
+				tris.append(n + i)
+			x = end
+	if verts.is_empty():
+		return
+	var occ := ArrayOccluder3D.new()
+	occ.set_arrays(verts, tris)
+	var inst := OccluderInstance3D.new()
+	inst.occluder = occ
+	add_child(inst)
 
 ## Still and flowing water share one surface level; the bed beneath is lowered in Architecture.
 func _build_water(waters: Dictionary) -> void:
@@ -321,16 +353,11 @@ func _make_environment() -> void:
 	env.ambient_light_energy = style["ambient_energy"] * (2.2 if compat else 1.3)
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.tonemap_exposure = float(Settings.get_v("brightness")) * 1.1
-	env.glow_enabled = true
 	env.glow_intensity = 0.6
 	env.glow_bloom = 0.04
-	var fx := OS.get_environment("LSB_FX")
-	env.ssao_enabled = Settings.get_v("ssao") or fx == "ssao"
-	env.ssr_enabled = (Settings.get_v("ssr") or fx == "ssr") and fx != "nossr"
 	env.fog_enabled = true
 	env.fog_light_color = style["fog"]
 	env.fog_density = 0.009
-	env.volumetric_fog_enabled = Settings.get_v("fog") or fx == "fog"
 	env.volumetric_fog_density = 0.022
 	env.volumetric_fog_albedo = Color(0.85, 0.85, 0.82)
 	env.volumetric_fog_emission = style["fog"] * 0.12
@@ -340,6 +367,7 @@ func _make_environment() -> void:
 	env.adjustment_enabled = true
 	env.adjustment_contrast = 1.08
 	env.adjustment_saturation = 1.08
+	Settings.apply_env(env)
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
@@ -353,8 +381,8 @@ func lamp(p: Vector3, energy := -1.0, color = null, shadow := false, range := 10
 	l.light_energy = style["lamp_energy"] if energy < 0.0 else energy
 	l.omni_range = range
 	l.omni_attenuation = 1.3
-	l.shadow_enabled = shadow and Settings.get_v("high_quality")
-	l.omni_shadow_mode = OmniLight3D.SHADOW_DUAL_PARABOLOID
+	l.shadow_enabled = shadow  # Perf applies the shadow quality setting
+	l.omni_shadow_mode = OmniLight3D.SHADOW_CUBE if RenderingServer.get_current_rendering_method() == "gl_compatibility" else OmniLight3D.SHADOW_DUAL_PARABOLOID
 	l.distance_fade_enabled = true
 	l.distance_fade_begin = 34.0
 	l.distance_fade_shadow = 20.0
