@@ -9,6 +9,7 @@ const Rig := preload("res://scripts/actors/Rig.gd")
 const Player := preload("res://scripts/actors/Player.gd")
 const Enemy := preload("res://scripts/actors/Enemy.gd")
 const Senses := preload("res://scripts/actors/ai/Senses.gd")
+const PipGuide := preload("res://scripts/actors/PipGuide.gd")
 const Interactable := preload("res://scripts/world/Interactable.gd")
 const Wings := preload("res://scripts/levels/Wings.gd")
 const Vignettes := preload("res://scripts/levels/Vignettes.gd")
@@ -53,6 +54,7 @@ var electric_cells: Array = []
 var chasm_shapes := {}          # cell -> barrier, so bridges can open it
 var signals: Array = []
 var pip
+var pip_guide: Node
 var pip_home := Vector3.INF
 var objective_text := ""
 var water_cells := {}
@@ -808,9 +810,10 @@ func pip_spot(p: Vector3) -> void:
 	pip_home = p
 	if Game.has("pip_rescued") and pip == null:
 		pip = npc("pip", p)
-		interact("pip", p, "Pet Pip", func():
-			Sfx.play("squeak")
-			UI.caption("Pip squeaks happily"), {"radius": 1.4})
+		pip_guide = PipGuide.new()
+		pip_guide.level = self
+		add_child(pip_guide)
+		interact("pip", p, "Pet Pip (he'll sniff around)", pip_guide.ask, {"radius": 1.4})
 
 func surge(seconds := 3.0) -> void:
 	UI.hud.surge_time = seconds
@@ -840,6 +843,9 @@ func begin() -> void:
 	add_child(player)
 	Wings.populate(self)
 	Vignettes.populate(self)
+	# Once rescued he comes along to every district, not only the ones with a spot for him.
+	if pip == null and sunk_floor and marks.has("start"):
+		pip_spot(pos("start"))
 	water_fx = WaterFX.new()
 	water_fx.level = self
 	add_child(water_fx)
@@ -1092,29 +1098,3 @@ func _process(_delta: float) -> void:
 					player.rig.look_target = c.global_position + Vector3(0, 1.6, 0)
 	if _dust and player:
 		_dust.position = Vector3(player.global_position.x, 0, player.global_position.z)
-	if pip != null:
-		var best := 8.0
-		var found := false
-		for cid in collect_nodes:
-			var d: float = player.global_position.distance_to(collect_nodes[cid].global_position)
-			if d < best:
-				best = d
-				found = true
-		if found and not pip.has_meta("sq"):
-			pip.set_meta("sq", true)
-			Sfx.play_at(self, pip.global_position, "squeak", 6.0, 40.0)
-			Sfx.play("squeak", -12.0)
-			UI.caption("Pip squeaks: something lost is close")
-			UI.toast("Pip has noticed something nearby.")
-		elif not found:
-			pip.remove_meta("sq")
-		if found or player.global_position.distance_to(pip_home) > 14.0:
-			# Pip scurries through gaps to stay near the worker.
-			var goal: Vector3 = player.global_position - player.facing() * 1.3 + player.facing().cross(Vector3.UP) * 0.8
-			if not walkable(to_cell(goal)):
-				goal = player.global_position
-			goal.y = 0.05
-			pip.position = pip.position.lerp(goal, 0.03)
-			var pi := find_interact("pip")
-			if pi:
-				pi.position = pip.position
