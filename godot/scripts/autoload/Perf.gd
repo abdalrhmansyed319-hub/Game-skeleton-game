@@ -46,7 +46,11 @@ func _ready() -> void:
 	layer.layer = 100
 	add_child(layer)
 	_overlay = Label.new()
-	_overlay.position = Vector2(12, 8)
+	_overlay.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	_overlay.offset_left = -520
+	_overlay.offset_right = -12
+	_overlay.offset_top = 8
+	_overlay.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_overlay.add_theme_font_size_override("font_size", 15)
 	_overlay.add_theme_color_override("font_outline_color", Color.BLACK)
 	_overlay.add_theme_constant_override("outline_size", 6)

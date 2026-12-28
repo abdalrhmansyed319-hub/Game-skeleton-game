@@ -26,6 +26,15 @@ A GPU with Vulkan support is expected. On weaker machines turn off **Settings �
 The `.pck` is embedded, so each export is a single executable in `build/`. No executable is included
 in this download.
 
+## Graphics and performance
+
+Settings → Graphics: Automatic (default) or Very Low … Ultra, with Apply / Revert / Restore defaults.
+F3 shows the performance overlay. If the game will not run well: start with `-- --safe-graphics`, or with
+`--rendering-method gl_compatibility` for older GPUs (the builds include launchers for both).
+Benchmark a build with `-- --benchmark`. Details, measurements and limits:
+[docs/performance/PERFORMANCE_REPORT.md](docs/performance/PERFORMANCE_REPORT.md).
+`tools/export_builds.sh` builds the Windows and Linux zips. Also run `tests/PerfSystems.tscn`.
+
 ## Controls (remappable in Settings)
 
 | Action | Keyboard / mouse | Gamepad |
