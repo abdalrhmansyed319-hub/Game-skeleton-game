@@ -8,10 +8,14 @@ var _k := 0.0
 var _hot := false
 
 func _ready() -> void:
-	mouse_entered.connect(func(): if not disabled: grab_focus())
+	mouse_entered.connect(_grab_on_hover)
 	focus_entered.connect(_heat.bind(true))
 	focus_exited.connect(_heat.bind(false))
 	set_process(false)
+
+func _grab_on_hover() -> void:
+	if not disabled:
+		grab_focus()
 
 func _heat(on: bool) -> void:
 	_hot = on
