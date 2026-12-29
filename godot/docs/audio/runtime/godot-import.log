@@ -1,0 +1,1880 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+first_scan_filesystem: begin: Project initialization steps: 5
+	first_scan_filesystem: step 0: Scanning file structure...
+	first_scan_filesystem: step 1: Loading global class names...
+	first_scan_filesystem: step 2: Verifying GDExtensions...
+	first_scan_filesystem: step 3: Creating autoload scripts...
+	first_scan_filesystem: step 4: Initializing plugins...
+	first_scan_filesystem: step 5: Starting file scan...
+first_scan_filesystem: end
+update_scripts_classes: begin: Registering global classes... steps: 98
+	update_scripts_classes: step 0: 
+	update_scripts_classes: step 1: 
+	update_scripts_classes: step 2: 
+	update_scripts_classes: step 3: 
+	update_scripts_classes: step 4: 
+	update_scripts_classes: step 5: 
+	update_scripts_classes: step 6: 
+	update_scripts_classes: step 7: 
+	update_scripts_classes: step 8: 
+	update_scripts_classes: step 9: 
+	update_scripts_classes: step 10: 
+	update_scripts_classes: step 11: 
+	update_scripts_classes: step 12: 
+	update_scripts_classes: step 13: 
+	update_scripts_classes: step 14: 
+	update_scripts_classes: step 15: 
+	update_scripts_classes: step 16: 
+	update_scripts_classes: step 17: 
+	update_scripts_classes: step 18: 
+	update_scripts_classes: step 19: 
+	update_scripts_classes: step 20: 
+	update_scripts_classes: step 21: 
+	update_scripts_classes: step 22: 
+	update_scripts_classes: step 23: 
+	update_scripts_classes: step 24: 
+	update_scripts_classes: step 25: 
+	update_scripts_classes: step 26: 
+	update_scripts_classes: step 27: 
+	update_scripts_classes: step 28: 
+	update_scripts_classes: step 29: 
+	update_scripts_classes: step 30: 
+	update_scripts_classes: step 31: 
+	update_scripts_classes: step 32: 
+	update_scripts_classes: step 33: 
+	update_scripts_classes: step 34: 
+	update_scripts_classes: step 35: 
+	update_scripts_classes: step 36: 
+	update_scripts_classes: step 37: 
+	update_scripts_classes: step 38: 
+	update_scripts_classes: step 39: 
+	update_scripts_classes: step 40: 
+	update_scripts_classes: step 41: 
+	update_scripts_classes: step 42: 
+	update_scripts_classes: step 43: 
+	update_scripts_classes: step 44: 
+	update_scripts_classes: step 45: 
+	update_scripts_classes: step 46: 
+	update_scripts_classes: step 47: 
+	update_scripts_classes: step 48: 
+	update_scripts_classes: step 49: 
+	update_scripts_classes: step 50: 
+	update_scripts_classes: step 51: 
+	update_scripts_classes: step 52: 
+	update_scripts_classes: step 53: 
+	update_scripts_classes: step 54: 
+	update_scripts_classes: step 55: 
+	update_scripts_classes: step 56: 
+	update_scripts_classes: step 57: 
+	update_scripts_classes: step 58: 
+	update_scripts_classes: step 59: 
+	update_scripts_classes: step 60: 
+	update_scripts_classes: step 61: 
+	update_scripts_classes: step 62: 
+	update_scripts_classes: step 63: 
+	update_scripts_classes: step 64: 
+	update_scripts_classes: step 65: 
+	update_scripts_classes: step 66: 
+	update_scripts_classes: step 67: 
+	update_scripts_classes: step 68: 
+	update_scripts_classes: step 69: 
+	update_scripts_classes: step 70: 
+	update_scripts_classes: step 71: 
+	update_scripts_classes: step 72: 
+	update_scripts_classes: step 73: 
+	update_scripts_classes: step 74: 
+	update_scripts_classes: step 75: 
+	update_scripts_classes: step 76: 
+	update_scripts_classes: step 77: 
+	update_scripts_classes: step 78: 
+	update_scripts_classes: step 79: 
+	update_scripts_classes: step 80: 
+	update_scripts_classes: step 81: 
+	update_scripts_classes: step 82: 
+	update_scripts_classes: step 83: 
+	update_scripts_classes: step 84: 
+	update_scripts_classes: step 85: 
+	update_scripts_classes: step 86: 
+	update_scripts_classes: step 87: 
+	update_scripts_classes: step 88: 
+	update_scripts_classes: step 89: 
+	update_scripts_classes: step 90: 
+	update_scripts_classes: step 91: 
+	update_scripts_classes: step 92: 
+	update_scripts_classes: step 93: 
+	update_scripts_classes: step 94: 
+	update_scripts_classes: step 95: 
+	update_scripts_classes: step 96: 
+	update_scripts_classes: step 97: 
+update_scripts_classes: end
+_update_scan_actions: begin: Scanning actions... steps: 521
+	_update_scan_actions: step 0: bell_chamber_break_out_01.ogg
+	_update_scan_actions: step 1: bell_chamber_break_out_02.ogg
+	_update_scan_actions: step 2: bell_chamber_final_trap_01.ogg
+	_update_scan_actions: step 3: bell_chamber_final_trap_02.ogg
+	_update_scan_actions: step 4: bell_chamber_opening_01.ogg
+	_update_scan_actions: step 5: bell_chamber_opening_02.ogg
+	_update_scan_actions: step 6: bell_chamber_opening_03.ogg
+	_update_scan_actions: step 7: bell_chamber_opening_04.ogg
+	_update_scan_actions: step 8: bell_chamber_ring_01.ogg
+	_update_scan_actions: step 9: bell_chamber_ring_02.ogg
+	_update_scan_actions: step 10: bell_chamber_ring_03.ogg
+	_update_scan_actions: step 11: bell_chamber_sluice_opened_01.ogg
+	_update_scan_actions: step 12: bell_chamber_sluice_opened_02.ogg
+	_update_scan_actions: step 13: bell_chamber_start_phase_three_01.ogg
+	_update_scan_actions: step 14: bell_chamber_start_phase_three_02.ogg
+	_update_scan_actions: step 15: bell_chamber_start_phase_two_01.ogg
+	_update_scan_actions: step 16: bell_chamber_start_phase_two_02.ogg
+	_update_scan_actions: step 17: ch1_build_01.ogg
+	_update_scan_actions: step 18: ch1_build_02.ogg
+	_update_scan_actions: step 19: ch1_build_03.ogg
+	_update_scan_actions: step 20: ch1_build_04.ogg
+	_update_scan_actions: step 21: ch1_build_05.ogg
+	_update_scan_actions: step 22: ch1_build_06.ogg
+	_update_scan_actions: step 23: ch1_build_07.ogg
+	_update_scan_actions: step 24: ch1_conclusion_01.ogg
+	_update_scan_actions: step 25: ch1_inspect_pump_01.ogg
+	_update_scan_actions: step 26: ch1_inspect_pump_02.ogg
+	_update_scan_actions: step 27: ch1_inspect_pump_03.ogg
+	_update_scan_actions: step 28: ch1_inspect_pump_04.ogg
+	_update_scan_actions: step 29: ch1_inspect_pump_05.ogg
+	_update_scan_actions: step 30: ch1_inspect_pump_06.ogg
+	_update_scan_actions: step 31: ch1_inspect_pump_07.ogg
+	_update_scan_actions: step 32: ch1_intro_01.ogg
+	_update_scan_actions: step 33: ch1_intro_02.ogg
+	_update_scan_actions: step 34: ch1_intro_03.ogg
+	_update_scan_actions: step 35: ch1_keepsake_01.ogg
+	_update_scan_actions: step 36: ch1_keepsake_02.ogg
+	_update_scan_actions: step 37: ch1_keepsake_03.ogg
+	_update_scan_actions: step 38: ch1_keepsake_04.ogg
+	_update_scan_actions: step 39: ch1_keepsake_05.ogg
+	_update_scan_actions: step 40: ch1_keepsake_06.ogg
+	_update_scan_actions: step 41: ch1_lights_out_01.ogg
+	_update_scan_actions: step 42: ch1_lights_out_02.ogg
+	_update_scan_actions: step 43: ch1_lights_out_03.ogg
+	_update_scan_actions: step 44: ch1_lights_out_04.ogg
+	_update_scan_actions: step 45: ch1_pump_restart_01.ogg
+	_update_scan_actions: step 46: ch1_pump_restart_02.ogg
+	_update_scan_actions: step 47: ch1_pump_restart_03.ogg
+	_update_scan_actions: step 48: ch1_pump_restart_04.ogg
+	_update_scan_actions: step 49: ch1_pump_restart_05.ogg
+	_update_scan_actions: step 50: ch1_red_shoe_01.ogg
+	_update_scan_actions: step 51: ch1_red_shoe_02.ogg
+	_update_scan_actions: step 52: ch1_toggle_01.ogg
+	_update_scan_actions: step 53: ch1_toggle_02.ogg
+	_update_scan_actions: step 54: ch1_vignette_01.ogg
+	_update_scan_actions: step 55: ch1_vignette_02.ogg
+	_update_scan_actions: step 56: ch1_vignette_03.ogg
+	_update_scan_actions: step 57: ch1_vignette_04.ogg
+	_update_scan_actions: step 58: ch1_vignette_05.ogg
+	_update_scan_actions: step 59: ch1_vignette_06.ogg
+	_update_scan_actions: step 60: ch1_vignette_07.ogg
+	_update_scan_actions: step 61: ch1_vignette_08.ogg
+	_update_scan_actions: step 62: ch1_wing_done_01.ogg
+	_update_scan_actions: step 63: ch1_wing_done_02.ogg
+	_update_scan_actions: step 64: ch1_wing_done_03.ogg
+	_update_scan_actions: step 65: ch1_wing_radio_01.ogg
+	_update_scan_actions: step 66: ch1_wing_radio_02.ogg
+	_update_scan_actions: step 67: ch1_wing_radio_03.ogg
+	_update_scan_actions: step 68: ch2_build_01.ogg
+	_update_scan_actions: step 69: ch2_build_02.ogg
+	_update_scan_actions: step 70: ch2_build_03.ogg
+	_update_scan_actions: step 71: ch2_build_04.ogg
+	_update_scan_actions: step 72: ch2_build_05.ogg
+	_update_scan_actions: step 73: ch2_build_06.ogg
+	_update_scan_actions: step 74: ch2_build_07.ogg
+	_update_scan_actions: step 75: ch2_build_08.ogg
+	_update_scan_actions: step 76: ch2_build_09.ogg
+	_update_scan_actions: step 77: ch2_conclusion_01.ogg
+	_update_scan_actions: step 78: ch2_intro_01.ogg
+	_update_scan_actions: step 79: ch2_intro_02.ogg
+	_update_scan_actions: step 80: ch2_intro_03.ogg
+	_update_scan_actions: step 81: ch2_keepsake_01.ogg
+	_update_scan_actions: step 82: ch2_keepsake_02.ogg
+	_update_scan_actions: step 83: ch2_keepsake_03.ogg
+	_update_scan_actions: step 84: ch2_keepsake_04.ogg
+	_update_scan_actions: step 85: ch2_keepsake_05.ogg
+	_update_scan_actions: step 86: ch2_keepsake_06.ogg
+	_update_scan_actions: step 87: ch2_rag_advice_01.ogg
+	_update_scan_actions: step 88: ch2_rag_advice_02.ogg
+	_update_scan_actions: step 89: ch2_turbine_count_01.ogg
+	_update_scan_actions: step 90: ch2_turbine_count_02.ogg
+	_update_scan_actions: step 91: ch2_turbine_count_03.ogg
+	_update_scan_actions: step 92: ch2_vignette_01.ogg
+	_update_scan_actions: step 93: ch2_vignette_02.ogg
+	_update_scan_actions: step 94: ch2_vignette_03.ogg
+	_update_scan_actions: step 95: ch2_vignette_04.ogg
+	_update_scan_actions: step 96: ch2_vignette_05.ogg
+	_update_scan_actions: step 97: ch2_vignette_06.ogg
+	_update_scan_actions: step 98: ch2_vignette_07.ogg
+	_update_scan_actions: step 99: ch2_vignette_08.ogg
+	_update_scan_actions: step 100: ch2_wake_ragpicker_01.ogg
+	_update_scan_actions: step 101: ch2_wake_ragpicker_02.ogg
+	_update_scan_actions: step 102: ch2_wake_ragpicker_03.ogg
+	_update_scan_actions: step 103: ch2_wing_intro_01.ogg
+	_update_scan_actions: step 104: ch2_wing_intro_02.ogg
+	_update_scan_actions: step 105: ch2_wing_intro_03.ogg
+	_update_scan_actions: step 106: ch2_wing_radio_hint_01.ogg
+	_update_scan_actions: step 107: ch2_wing_radio_hint_02.ogg
+	_update_scan_actions: step 108: ch2_wing_radio_hint_03.ogg
+	_update_scan_actions: step 109: ch2_wing_secret_01.ogg
+	_update_scan_actions: step 110: ch2_wing_wing_finish_01.ogg
+	_update_scan_actions: step 111: ch2_wing_wing_finish_02.ogg
+	_update_scan_actions: step 112: ch3_build_01.ogg
+	_update_scan_actions: step 113: ch3_build_02.ogg
+	_update_scan_actions: step 114: ch3_build_03.ogg
+	_update_scan_actions: step 115: ch3_build_04.ogg
+	_update_scan_actions: step 116: ch3_conclusion_01.ogg
+	_update_scan_actions: step 117: ch3_demo_01.ogg
+	_update_scan_actions: step 118: ch3_demo_02.ogg
+	_update_scan_actions: step 119: ch3_false_dot_01.ogg
+	_update_scan_actions: step 120: ch3_false_dot_02.ogg
+	_update_scan_actions: step 121: ch3_false_dot_03.ogg
+	_update_scan_actions: step 122: ch3_intro_01.ogg
+	_update_scan_actions: step 123: ch3_intro_02.ogg
+	_update_scan_actions: step 124: ch3_intro_03.ogg
+	_update_scan_actions: step 125: ch3_intro_04.ogg
+	_update_scan_actions: step 126: ch3_keepsake_01.ogg
+	_update_scan_actions: step 127: ch3_keepsake_02.ogg
+	_update_scan_actions: step 128: ch3_keepsake_03.ogg
+	_update_scan_actions: step 129: ch3_keepsake_04.ogg
+	_update_scan_actions: step 130: ch3_keepsake_05.ogg
+	_update_scan_actions: step 131: ch3_keepsake_06.ogg
+	_update_scan_actions: step 132: ch3_physics_process_01.ogg
+	_update_scan_actions: step 133: ch3_read_photo_01.ogg
+	_update_scan_actions: step 134: ch3_read_photo_02.ogg
+	_update_scan_actions: step 135: ch3_read_photo_04.ogg
+	_update_scan_actions: step 136: ch3_read_photo_05.ogg
+	_update_scan_actions: step 137: ch3_read_photo_06.ogg
+	_update_scan_actions: step 138: ch3_vignette_01.ogg
+	_update_scan_actions: step 139: ch3_vignette_02.ogg
+	_update_scan_actions: step 140: ch3_vignette_03.ogg
+	_update_scan_actions: step 141: ch3_vignette_04.ogg
+	_update_scan_actions: step 142: ch3_vignette_05.ogg
+	_update_scan_actions: step 143: ch3_vignette_06.ogg
+	_update_scan_actions: step 144: ch3_vignette_07.ogg
+	_update_scan_actions: step 145: ch3_vignette_08.ogg
+	_update_scan_actions: step 146: ch3_wing_done_01.ogg
+	_update_scan_actions: step 147: ch3_wing_radio_01.ogg
+	_update_scan_actions: step 148: ch3_wing_radio_02.ogg
+	_update_scan_actions: step 149: ch3_wing_radio_03.ogg
+	_update_scan_actions: step 150: ch4_build_01.ogg
+	_update_scan_actions: step 151: ch4_build_02.ogg
+	_update_scan_actions: step 152: ch4_build_03.ogg
+	_update_scan_actions: step 153: ch4_build_04.ogg
+	_update_scan_actions: step 154: ch4_build_05.ogg
+	_update_scan_actions: step 155: ch4_conclusion_01.ogg
+	_update_scan_actions: step 156: ch4_intercom_01.ogg
+	_update_scan_actions: step 157: ch4_intercom_02.ogg
+	_update_scan_actions: step 158: ch4_intro_01.ogg
+	_update_scan_actions: step 159: ch4_intro_02.ogg
+	_update_scan_actions: step 160: ch4_intro_03.ogg
+	_update_scan_actions: step 161: ch4_intro_04.ogg
+	_update_scan_actions: step 162: ch4_keepsake_01.ogg
+	_update_scan_actions: step 163: ch4_keepsake_02.ogg
+	_update_scan_actions: step 164: ch4_keepsake_03.ogg
+	_update_scan_actions: step 165: ch4_keepsake_04.ogg
+	_update_scan_actions: step 166: ch4_keepsake_05.ogg
+	_update_scan_actions: step 167: ch4_keepsake_06.ogg
+	_update_scan_actions: step 168: ch4_meet_vale_01.ogg
+	_update_scan_actions: step 169: ch4_meet_vale_02.ogg
+	_update_scan_actions: step 170: ch4_orientation_01.ogg
+	_update_scan_actions: step 171: ch4_orientation_02.ogg
+	_update_scan_actions: step 172: ch4_orientation_03.ogg
+	_update_scan_actions: step 173: ch4_orientation_04.ogg
+	_update_scan_actions: step 174: ch4_orientation_05.ogg
+	_update_scan_actions: step 175: ch4_orientation_06.ogg
+	_update_scan_actions: step 176: ch4_orientation_07.ogg
+	_update_scan_actions: step 177: ch4_orientation_08.ogg
+	_update_scan_actions: step 178: ch4_orientation_09.ogg
+	_update_scan_actions: step 179: ch4_orientation_10.ogg
+	_update_scan_actions: step 180: ch4_vale_01.ogg
+	_update_scan_actions: step 181: ch4_vale_02.ogg
+	_update_scan_actions: step 182: ch4_vale_03.ogg
+	_update_scan_actions: step 183: ch4_vale_04.ogg
+	_update_scan_actions: step 184: ch4_vale_05.ogg
+	_update_scan_actions: step 185: ch4_vale_06.ogg
+	_update_scan_actions: step 186: ch4_vignette_01.ogg
+	_update_scan_actions: step 187: ch4_vignette_02.ogg
+	_update_scan_actions: step 188: ch4_vignette_03.ogg
+	_update_scan_actions: step 189: ch4_vignette_04.ogg
+	_update_scan_actions: step 190: ch4_vignette_05.ogg
+	_update_scan_actions: step 191: ch4_vignette_06.ogg
+	_update_scan_actions: step 192: ch4_vignette_07.ogg
+	_update_scan_actions: step 193: ch4_vignette_08.ogg
+	_update_scan_actions: step 194: ch4_wing_intro_01.ogg
+	_update_scan_actions: step 195: ch4_wing_intro_02.ogg
+	_update_scan_actions: step 196: ch4_wing_intro_03.ogg
+	_update_scan_actions: step 197: ch4_wing_radio_hint_01.ogg
+	_update_scan_actions: step 198: ch4_wing_radio_hint_02.ogg
+	_update_scan_actions: step 199: ch4_wing_radio_hint_03.ogg
+	_update_scan_actions: step 200: ch4_wing_secret_01.ogg
+	_update_scan_actions: step 201: ch4_wing_wing_finish_01.ogg
+	_update_scan_actions: step 202: ch4_wing_wing_finish_02.ogg
+	_update_scan_actions: step 203: ch4_wing_wing_finish_03.ogg
+	_update_scan_actions: step 204: ch5_conclusion_01.ogg
+	_update_scan_actions: step 205: ch5_final_day_chamber_alarm_01.ogg
+	_update_scan_actions: step 206: ch5_final_day_chamber_alarm_02.ogg
+	_update_scan_actions: step 207: ch5_final_day_chamber_choice_01.ogg
+	_update_scan_actions: step 208: ch5_final_day_chamber_choice_02.ogg
+	_update_scan_actions: step 209: ch5_final_day_chamber_truth_01.ogg
+	_update_scan_actions: step 210: ch5_final_day_chamber_truth_02.ogg
+	_update_scan_actions: step 211: ch5_final_day_chamber_truth_03.ogg
+	_update_scan_actions: step 212: ch5_intro_01.ogg
+	_update_scan_actions: step 213: ch5_intro_02.ogg
+	_update_scan_actions: step 214: ch5_intro_03.ogg
+	_update_scan_actions: step 215: ch5_keepsake_01.ogg
+	_update_scan_actions: step 216: ch5_keepsake_02.ogg
+	_update_scan_actions: step 217: ch5_keepsake_03.ogg
+	_update_scan_actions: step 218: ch5_keepsake_04.ogg
+	_update_scan_actions: step 219: ch5_keepsake_05.ogg
+	_update_scan_actions: step 220: ch5_keepsake_06.ogg
+	_update_scan_actions: step 221: ch5_pool_01.ogg
+	_update_scan_actions: step 222: ch5_pool_02.ogg
+	_update_scan_actions: step 223: ch5_pool_03.ogg
+	_update_scan_actions: step 224: ch5_quiet_pool_01.ogg
+	_update_scan_actions: step 225: ch5_quiet_pool_02.ogg
+	_update_scan_actions: step 226: ch5_quiet_pool_03.ogg
+	_update_scan_actions: step 227: ch5_tag_count_01.ogg
+	_update_scan_actions: step 228: ch5_tag_count_02.ogg
+	_update_scan_actions: step 229: ch5_tag_count_03.ogg
+	_update_scan_actions: step 230: ch5_timeline_done_01.ogg
+	_update_scan_actions: step 231: ch5_timeline_done_02.ogg
+	_update_scan_actions: step 232: ch5_timeline_done_03.ogg
+	_update_scan_actions: step 233: ch5_timeline_done_04.ogg
+	_update_scan_actions: step 234: ch5_vignette_01.ogg
+	_update_scan_actions: step 235: ch5_vignette_02.ogg
+	_update_scan_actions: step 236: ch5_vignette_03.ogg
+	_update_scan_actions: step 237: ch5_vignette_04.ogg
+	_update_scan_actions: step 238: ch5_vignette_05.ogg
+	_update_scan_actions: step 239: ch5_vignette_06.ogg
+	_update_scan_actions: step 240: ch5_vignette_07.ogg
+	_update_scan_actions: step 241: ch5_vignette_08.ogg
+	_update_scan_actions: step 242: ch5_wing_intro_01.ogg
+	_update_scan_actions: step 243: ch5_wing_intro_02.ogg
+	_update_scan_actions: step 244: ch5_wing_intro_03.ogg
+	_update_scan_actions: step 245: ch5_wing_radio_hint_01.ogg
+	_update_scan_actions: step 246: ch5_wing_radio_hint_02.ogg
+	_update_scan_actions: step 247: ch5_wing_radio_hint_03.ogg
+	_update_scan_actions: step 248: ch5_wing_radio_hint_04.ogg
+	_update_scan_actions: step 249: ch5_wing_secret_01.ogg
+	_update_scan_actions: step 250: ch5_wing_secret_02.ogg
+	_update_scan_actions: step 251: ch5_wing_wing_finish_01.ogg
+	_update_scan_actions: step 252: ch5_wing_wing_finish_02.ogg
+	_update_scan_actions: step 253: ch5_wing_wing_finish_03.ogg
+	_update_scan_actions: step 254: ch6_build_01.ogg
+	_update_scan_actions: step 255: ch6_build_02.ogg
+	_update_scan_actions: step 256: ch6_build_03.ogg
+	_update_scan_actions: step 257: ch6_build_04.ogg
+	_update_scan_actions: step 258: ch6_build_05.ogg
+	_update_scan_actions: step 259: ch6_build_06.ogg
+	_update_scan_actions: step 260: ch6_conclusion_01.ogg
+	_update_scan_actions: step 261: ch6_endings_ending_preserve_01.ogg
+	_update_scan_actions: step 262: ch6_endings_ending_preserve_02.ogg
+	_update_scan_actions: step 263: ch6_endings_ending_purge_01.ogg
+	_update_scan_actions: step 264: ch6_endings_ending_purge_02.ogg
+	_update_scan_actions: step 265: ch6_endings_ending_return_01.ogg
+	_update_scan_actions: step 266: ch6_endings_ending_return_02.ogg
+	_update_scan_actions: step 267: ch6_final_talk_01.ogg
+	_update_scan_actions: step 268: ch6_final_talk_02.ogg
+	_update_scan_actions: step 269: ch6_final_talk_03.ogg
+	_update_scan_actions: step 270: ch6_final_talk_04.ogg
+	_update_scan_actions: step 271: ch6_intro_01.ogg
+	_update_scan_actions: step 272: ch6_intro_02.ogg
+	_update_scan_actions: step 273: ch6_intro_03.ogg
+	_update_scan_actions: step 274: ch6_intro_04.ogg
+	_update_scan_actions: step 275: ch6_intro_05.ogg
+	_update_scan_actions: step 276: ch6_intro_06.ogg
+	_update_scan_actions: step 277: ch6_relay_done_01.ogg
+	_update_scan_actions: step 278: ch6_relay_done_02.ogg
+	_update_scan_actions: step 279: ch6_vignette_01.ogg
+	_update_scan_actions: step 280: ch6_vignette_02.ogg
+	_update_scan_actions: step 281: ch6_vignette_03.ogg
+	_update_scan_actions: step 282: ch6_vignette_04.ogg
+	_update_scan_actions: step 283: ch6_vignette_05.ogg
+	_update_scan_actions: step 284: ch6_vignette_06.ogg
+	_update_scan_actions: step 285: credits_credits_01.ogg
+	_update_scan_actions: step 286: epilogue_epilogue_preserve_01.ogg
+	_update_scan_actions: step 287: epilogue_epilogue_preserve_02.ogg
+	_update_scan_actions: step 288: epilogue_epilogue_preserve_03.ogg
+	_update_scan_actions: step 289: epilogue_epilogue_purge_01.ogg
+	_update_scan_actions: step 290: epilogue_epilogue_purge_02.ogg
+	_update_scan_actions: step 291: epilogue_epilogue_purge_03.ogg
+	_update_scan_actions: step 292: epilogue_epilogue_purge_04.ogg
+	_update_scan_actions: step 293: epilogue_epilogue_purge_05.ogg
+	_update_scan_actions: step 294: epilogue_epilogue_return_01.ogg
+	_update_scan_actions: step 295: epilogue_epilogue_return_02.ogg
+	_update_scan_actions: step 296: epilogue_epilogue_return_03.ogg
+	_update_scan_actions: step 297: epilogue_epilogue_return_04.ogg
+	_update_scan_actions: step 298: epilogue_epilogue_return_05.ogg
+	_update_scan_actions: step 299: epilogue_job_epilogue_01.ogg
+	_update_scan_actions: step 300: epilogue_job_epilogue_02.ogg
+	_update_scan_actions: step 301: epilogue_job_epilogue_03.ogg
+	_update_scan_actions: step 302: epilogue_job_epilogue_04.ogg
+	_update_scan_actions: step 303: epilogue_job_epilogue_05.ogg
+	_update_scan_actions: step 304: epilogue_job_epilogue_06.ogg
+	_update_scan_actions: step 305: interlude_1_arrive_01.ogg
+	_update_scan_actions: step 306: interlude_1_arrive_02.ogg
+	_update_scan_actions: step 307: interlude_1_arrive_03.ogg
+	_update_scan_actions: step 308: interlude_1_arrive_04.ogg
+	_update_scan_actions: step 309: interlude_1_build_01.ogg
+	_update_scan_actions: step 310: interlude_1_opening_01.ogg
+	_update_scan_actions: step 311: interlude_1_opening_02.ogg
+	_update_scan_actions: step 312: interlude_1_opening_03.ogg
+	_update_scan_actions: step 313: interlude_2_build_01.ogg
+	_update_scan_actions: step 314: interlude_2_build_02.ogg
+	_update_scan_actions: step 315: interlude_2_memorial_01.ogg
+	_update_scan_actions: step 316: interlude_2_memorial_02.ogg
+	_update_scan_actions: step 317: interlude_2_memorial_03.ogg
+	_update_scan_actions: step 318: interlude_2_opening_01.ogg
+	_update_scan_actions: step 319: interlude_2_opening_02.ogg
+	_update_scan_actions: step 320: interlude_2_opening_03.ogg
+	_update_scan_actions: step 321: interlude_2_opening_04.ogg
+	_update_scan_actions: step 322: interlude_2_opening_05.ogg
+	_update_scan_actions: step 323: interlude_3_build_01.ogg
+	_update_scan_actions: step 324: interlude_3_build_02.ogg
+	_update_scan_actions: step 325: interlude_3_opening_01.ogg
+	_update_scan_actions: step 326: interlude_3_opening_02.ogg
+	_update_scan_actions: step 327: interlude_3_opening_03.ogg
+	_update_scan_actions: step 328: interlude_4_build_01.ogg
+	_update_scan_actions: step 329: interlude_4_build_02.ogg
+	_update_scan_actions: step 330: interlude_4_build_03.ogg
+	_update_scan_actions: step 331: interlude_4_opening_01.ogg
+	_update_scan_actions: step 332: interlude_4_opening_02.ogg
+	_update_scan_actions: step 333: interlude_4_opening_03.ogg
+	_update_scan_actions: step 334: interlude_4_opening_04.ogg
+	_update_scan_actions: step 335: interlude_5_opening_01.ogg
+	_update_scan_actions: step 336: interlude_5_opening_02.ogg
+	_update_scan_actions: step 337: interlude_5_opening_03.ogg
+	_update_scan_actions: step 338: interlude_5_relay_memory_01.ogg
+	_update_scan_actions: step 339: interlude_5_relay_memory_02.ogg
+	_update_scan_actions: step 340: interlude_5_relay_memory_03.ogg
+	_update_scan_actions: step 341: interlude_5_relay_memory_04.ogg
+	_update_scan_actions: step 342: interlude_5_relay_memory_05.ogg
+	_update_scan_actions: step 343: interlude_5_relay_memory_06.ogg
+	_update_scan_actions: step 344: opening_opening_01.ogg
+	_update_scan_actions: step 345: opening_opening_02.ogg
+	_update_scan_actions: step 346: opening_opening_03.ogg
+	_update_scan_actions: step 347: opening_opening_04.ogg
+	_update_scan_actions: step 348: prologue_build_01.ogg
+	_update_scan_actions: step 349: prologue_build_02.ogg
+	_update_scan_actions: step 350: prologue_build_03.ogg
+	_update_scan_actions: step 351: prologue_build_04.ogg
+	_update_scan_actions: step 352: prologue_build_05.ogg
+	_update_scan_actions: step 353: prologue_build_06.ogg
+	_update_scan_actions: step 354: prologue_build_07.ogg
+	_update_scan_actions: step 355: prologue_conclusion_01.ogg
+	_update_scan_actions: step 356: prologue_intro_01.ogg
+	_update_scan_actions: step 357: prologue_intro_02.ogg
+	_update_scan_actions: step 358: prologue_intro_03.ogg
+	_update_scan_actions: step 359: prologue_intro_04.ogg
+	_update_scan_actions: step 360: prologue_intro_05.ogg
+	_update_scan_actions: step 361: prologue_intro_06.ogg
+	_update_scan_actions: step 362: prologue_intro_07.ogg
+	_update_scan_actions: step 363: prologue_keepsake_01.ogg
+	_update_scan_actions: step 364: prologue_keepsake_02.ogg
+	_update_scan_actions: step 365: prologue_keepsake_03.ogg
+	_update_scan_actions: step 366: prologue_keepsake_04.ogg
+	_update_scan_actions: step 367: prologue_keepsake_05.ogg
+	_update_scan_actions: step 368: prologue_keepsake_06.ogg
+	_update_scan_actions: step 369: prologue_portrait_01.ogg
+	_update_scan_actions: step 370: prologue_portrait_02.ogg
+	_update_scan_actions: step 371: prologue_read_order_01.ogg
+	_update_scan_actions: step 372: prologue_read_order_02.ogg
+	_update_scan_actions: step 373: prologue_read_order_03.ogg
+	_update_scan_actions: step 374: prologue_take_gear_01.ogg
+	_update_scan_actions: step 375: prologue_vignette_01.ogg
+	_update_scan_actions: step 376: prologue_vignette_02.ogg
+	_update_scan_actions: step 377: prologue_vignette_03.ogg
+	_update_scan_actions: step 378: prologue_vignette_04.ogg
+	_update_scan_actions: step 379: prologue_vignette_05.ogg
+	_update_scan_actions: step 380: prologue_vignette_06.ogg
+	_update_scan_actions: step 381: system_interlock_01.ogg
+	_update_scan_actions: step 382: system_interlock_02.ogg
+	_update_scan_actions: step 383: system_interlock_03.ogg
+	_update_scan_actions: step 384: system_interlock_04.ogg
+	_update_scan_actions: step 385: system_interlock_05.ogg
+	_update_scan_actions: step 386: journal_01.ogg
+	_update_scan_actions: step 387: journal_02.ogg
+	_update_scan_actions: step 388: journal_03.ogg
+	_update_scan_actions: step 389: journal_04.ogg
+	_update_scan_actions: step 390: journal_05.ogg
+	_update_scan_actions: step 391: journal_06.ogg
+	_update_scan_actions: step 392: journal_07.ogg
+	_update_scan_actions: step 393: journal_08.ogg
+	_update_scan_actions: step 394: journal_09.ogg
+	_update_scan_actions: step 395: amb_ch1.ogg
+	_update_scan_actions: step 396: amb_ch2.ogg
+	_update_scan_actions: step 397: amb_ch3.ogg
+	_update_scan_actions: step 398: amb_ch4.ogg
+	_update_scan_actions: step 399: amb_ch5.ogg
+	_update_scan_actions: step 400: amb_ch6.ogg
+	_update_scan_actions: step 401: amb_prologue.ogg
+	_update_scan_actions: step 402: bell.ogg
+	_update_scan_actions: step 403: bell_slam.ogg
+	_update_scan_actions: step 404: bones.ogg
+	_update_scan_actions: step 405: bones_1.ogg
+	_update_scan_actions: step 406: bones_2.ogg
+	_update_scan_actions: step 407: choir_inhale.ogg
+	_update_scan_actions: step 408: choir_shout.ogg
+	_update_scan_actions: step 409: clank.ogg
+	_update_scan_actions: step 410: clicks.ogg
+	_update_scan_actions: step 411: creak.ogg
+	_update_scan_actions: step 412: drag.ogg
+	_update_scan_actions: step 413: drip_0.ogg
+	_update_scan_actions: step 414: drip_1.ogg
+	_update_scan_actions: step 415: drip_2.ogg
+	_update_scan_actions: step 416: flood.ogg
+	_update_scan_actions: step 417: gate.ogg
+	_update_scan_actions: step 418: groan.ogg
+	_update_scan_actions: step 419: hit.ogg
+	_update_scan_actions: step 420: knock.ogg
+	_update_scan_actions: step 421: mood_safe.ogg
+	_update_scan_actions: step 422: mood_threat.ogg
+	_update_scan_actions: step 423: parry.ogg
+	_update_scan_actions: step 424: phone.ogg
+	_update_scan_actions: step 425: pickup.ogg
+	_update_scan_actions: step 426: radio.ogg
+	_update_scan_actions: step 427: scuff.ogg
+	_update_scan_actions: step 428: sluice.ogg
+	_update_scan_actions: step 429: solve.ogg
+	_update_scan_actions: step 430: splash.ogg
+	_update_scan_actions: step 431: spray.ogg
+	_update_scan_actions: step 432: squeak.ogg
+	_update_scan_actions: step 433: stamp.ogg
+	_update_scan_actions: step 434: steam.ogg
+	_update_scan_actions: step 435: step_metal.ogg
+	_update_scan_actions: step 436: step_metal_1.ogg
+	_update_scan_actions: step 437: step_metal_2.ogg
+	_update_scan_actions: step 438: step_tile.ogg
+	_update_scan_actions: step 439: step_tile_1.ogg
+	_update_scan_actions: step 440: step_tile_2.ogg
+	_update_scan_actions: step 441: step_water.ogg
+	_update_scan_actions: step 442: step_water_1.ogg
+	_update_scan_actions: step 443: step_water_2.ogg
+	_update_scan_actions: step 444: surge.ogg
+	_update_scan_actions: step 445: ui.ogg
+	_update_scan_actions: step 446: valve.ogg
+	_update_scan_actions: step 447: whisper.ogg
+	_update_scan_actions: step 448: whoosh.ogg
+	_update_scan_actions: step 449: wrong.ogg
+	_update_scan_actions: step 450: Barlow-Medium.ttf
+	_update_scan_actions: step 451: Barlow-Regular.ttf
+	_update_scan_actions: step 452: Barlow-SemiBold.ttf
+	_update_scan_actions: step 453: BigShoulders.ttf
+	_update_scan_actions: step 454: BigShouldersStencil.ttf
+	_update_scan_actions: step 455: Caveat.ttf
+	_update_scan_actions: step 456: CourierPrime-Bold.ttf
+	_update_scan_actions: step 457: CourierPrime-Regular.ttf
+	_update_scan_actions: step 458: IBMPlexMono-Regular.ttf
+	_update_scan_actions: step 459: IBMPlexMono-SemiBold.ttf
+	_update_scan_actions: step 460: IBMPlexSansArabic-Regular.ttf
+	_update_scan_actions: step 461: choir.glb
+	_update_scan_actions: step 462: dot.glb
+	_update_scan_actions: step 463: hand.glb
+	_update_scan_actions: step 464: kit.glb
+	_update_scan_actions: step 465: knuckler.glb
+	_update_scan_actions: step 466: listener.glb
+	_update_scan_actions: step 467: morrow.glb
+	_update_scan_actions: step 468: pip.glb
+	_update_scan_actions: step 469: ragpicker.glb
+	_update_scan_actions: step 470: undertone.glb
+	_update_scan_actions: step 471: vale.glb
+	_update_scan_actions: step 472: block_d.png
+	_update_scan_actions: step 473: block_n.png
+	_update_scan_actions: step 474: brick_d.png
+	_update_scan_actions: step 475: brick_n.png
+	_update_scan_actions: step 476: ceramic_d.png
+	_update_scan_actions: step 477: ceramic_n.png
+	_update_scan_actions: step 478: cloth_n.png
+	_update_scan_actions: step 479: flag_d.png
+	_update_scan_actions: step 480: flag_n.png
+	_update_scan_actions: step 481: grime.png
+	_update_scan_actions: step 482: metal_n.png
+	_update_scan_actions: step 483: plank_d.png
+	_update_scan_actions: step 484: plank_n.png
+	_update_scan_actions: step 485: tile_d.png
+	_update_scan_actions: step 486: tile_n.png
+	_update_scan_actions: step 487: water_n.png
+	_update_scan_actions: step 488: wear.png
+	_update_scan_actions: step 489: arrow.svg
+	_update_scan_actions: step 490: enamel.png
+	_update_scan_actions: step 491: knob.svg
+	_update_scan_actions: step 492: knob_hi.svg
+	_update_scan_actions: step 493: paper.png
+	_update_scan_actions: step 494: radio_off.svg
+	_update_scan_actions: step 495: radio_on.svg
+	_update_scan_actions: step 496: switch_off.svg
+	_update_scan_actions: step 497: switch_on.svg
+	_update_scan_actions: step 498: boss_trap.jpg
+	_update_scan_actions: step 499: locker.jpg
+	_update_scan_actions: step 500: press_carry.jpg
+	_update_scan_actions: step 501: relay_pad.jpg
+	_update_scan_actions: step 502: original_subtitle_bug.png
+	_update_scan_actions: step 503: 01_main_menu.png
+	_update_scan_actions: step 504: 03_settings_graphics.png
+	_update_scan_actions: step 505: 04_settings_controls.png
+	_update_scan_actions: step 506: 05_chapter_select.png
+	_update_scan_actions: step 507: 06_new_shift.png
+	_update_scan_actions: step 508: 07_chapter_transition.png
+	_update_scan_actions: step 509: 08_gameplay_hud.png
+	_update_scan_actions: step 510: 09_interaction_prompt.png
+	_update_scan_actions: step 511: 10_pause_menu.png
+	_update_scan_actions: step 512: 11_confirm_dialog.png
+	_update_scan_actions: step 513: 12_journal_order.png
+	_update_scan_actions: step 514: 13_journal_map.png
+	_update_scan_actions: step 515: 14_journal_recovered.png
+	_update_scan_actions: step 516: 15_inventory_equipment.png
+	_update_scan_actions: step 517: 16_station.png
+	_update_scan_actions: step 518: 17_tuner.png
+	_update_scan_actions: step 519: 18_subtitle.png
+	_update_scan_actions: step 520: icon.svg
+_update_scan_actions: end
+reimport: begin: (Re)Importing Assets steps: 521
+	reimport: step 0: Preparing files to reimport...
+	reimport: step 1: Preparing files to reimport...
+	reimport: step 2: Preparing files to reimport...
+	reimport: step 3: Preparing files to reimport...
+	reimport: step 4: Preparing files to reimport...
+	reimport: step 5: Preparing files to reimport...
+	reimport: step 6: Preparing files to reimport...
+	reimport: step 7: Preparing files to reimport...
+	reimport: step 8: Preparing files to reimport...
+	reimport: step 9: Preparing files to reimport...
+	reimport: step 10: Preparing files to reimport...
+	reimport: step 11: Preparing files to reimport...
+	reimport: step 12: Preparing files to reimport...
+	reimport: step 13: Preparing files to reimport...
+	reimport: step 14: Preparing files to reimport...
+	reimport: step 15: Preparing files to reimport...
+	reimport: step 16: Preparing files to reimport...
+	reimport: step 17: Preparing files to reimport...
+	reimport: step 18: Preparing files to reimport...
+	reimport: step 19: Preparing files to reimport...
+	reimport: step 20: Preparing files to reimport...
+	reimport: step 21: Preparing files to reimport...
+	reimport: step 22: Preparing files to reimport...
+	reimport: step 23: Preparing files to reimport...
+	reimport: step 24: Preparing files to reimport...
+	reimport: step 25: Preparing files to reimport...
+	reimport: step 26: Preparing files to reimport...
+	reimport: step 27: Preparing files to reimport...
+	reimport: step 28: Preparing files to reimport...
+	reimport: step 29: Preparing files to reimport...
+	reimport: step 30: Preparing files to reimport...
+	reimport: step 31: Preparing files to reimport...
+	reimport: step 32: Preparing files to reimport...
+	reimport: step 33: Preparing files to reimport...
+	reimport: step 34: Preparing files to reimport...
+	reimport: step 35: Preparing files to reimport...
+	reimport: step 36: Preparing files to reimport...
+	reimport: step 37: Preparing files to reimport...
+	reimport: step 38: Preparing files to reimport...
+	reimport: step 39: Preparing files to reimport...
+	reimport: step 40: Preparing files to reimport...
+	reimport: step 41: Preparing files to reimport...
+	reimport: step 42: Preparing files to reimport...
+	reimport: step 43: Preparing files to reimport...
+	reimport: step 44: Preparing files to reimport...
+	reimport: step 45: Preparing files to reimport...
+	reimport: step 46: Preparing files to reimport...
+	reimport: step 47: Preparing files to reimport...
+	reimport: step 48: Preparing files to reimport...
+	reimport: step 49: Preparing files to reimport...
+	reimport: step 50: Preparing files to reimport...
+	reimport: step 51: Preparing files to reimport...
+	reimport: step 52: Preparing files to reimport...
+	reimport: step 53: Preparing files to reimport...
+	reimport: step 54: Preparing files to reimport...
+	reimport: step 55: Preparing files to reimport...
+	reimport: step 56: Preparing files to reimport...
+	reimport: step 57: Preparing files to reimport...
+	reimport: step 58: Preparing files to reimport...
+	reimport: step 59: Preparing files to reimport...
+	reimport: step 60: Preparing files to reimport...
+	reimport: step 61: Preparing files to reimport...
+	reimport: step 62: Preparing files to reimport...
+	reimport: step 63: Preparing files to reimport...
+	reimport: step 64: Preparing files to reimport...
+	reimport: step 65: Preparing files to reimport...
+	reimport: step 66: Preparing files to reimport...
+	reimport: step 67: Preparing files to reimport...
+	reimport: step 68: Preparing files to reimport...
+	reimport: step 69: Preparing files to reimport...
+	reimport: step 70: Preparing files to reimport...
+	reimport: step 71: Preparing files to reimport...
+	reimport: step 72: Preparing files to reimport...
+	reimport: step 73: Preparing files to reimport...
+	reimport: step 74: Preparing files to reimport...
+	reimport: step 75: Preparing files to reimport...
+	reimport: step 76: Preparing files to reimport...
+	reimport: step 77: Preparing files to reimport...
+	reimport: step 78: Preparing files to reimport...
+	reimport: step 79: Preparing files to reimport...
+	reimport: step 80: Preparing files to reimport...
+	reimport: step 81: Preparing files to reimport...
+	reimport: step 82: Preparing files to reimport...
+	reimport: step 83: Preparing files to reimport...
+	reimport: step 84: Preparing files to reimport...
+	reimport: step 85: Preparing files to reimport...
+	reimport: step 86: Preparing files to reimport...
+	reimport: step 87: Preparing files to reimport...
+	reimport: step 88: Preparing files to reimport...
+	reimport: step 89: Preparing files to reimport...
+	reimport: step 90: Preparing files to reimport...
+	reimport: step 91: Preparing files to reimport...
+	reimport: step 92: Preparing files to reimport...
+	reimport: step 93: Preparing files to reimport...
+	reimport: step 94: Preparing files to reimport...
+	reimport: step 95: Preparing files to reimport...
+	reimport: step 96: Preparing files to reimport...
+	reimport: step 97: Preparing files to reimport...
+	reimport: step 98: Preparing files to reimport...
+	reimport: step 99: Preparing files to reimport...
+	reimport: step 100: Preparing files to reimport...
+	reimport: step 101: Preparing files to reimport...
+	reimport: step 102: Preparing files to reimport...
+	reimport: step 103: Preparing files to reimport...
+	reimport: step 104: Preparing files to reimport...
+	reimport: step 105: Preparing files to reimport...
+	reimport: step 106: Preparing files to reimport...
+	reimport: step 107: Preparing files to reimport...
+	reimport: step 108: Preparing files to reimport...
+	reimport: step 109: Preparing files to reimport...
+	reimport: step 110: Preparing files to reimport...
+	reimport: step 111: Preparing files to reimport...
+	reimport: step 112: Preparing files to reimport...
+	reimport: step 113: Preparing files to reimport...
+	reimport: step 114: Preparing files to reimport...
+	reimport: step 115: Preparing files to reimport...
+	reimport: step 116: Preparing files to reimport...
+	reimport: step 117: Preparing files to reimport...
+	reimport: step 118: Preparing files to reimport...
+	reimport: step 119: Preparing files to reimport...
+	reimport: step 120: Preparing files to reimport...
+	reimport: step 121: Preparing files to reimport...
+	reimport: step 122: Preparing files to reimport...
+	reimport: step 123: Preparing files to reimport...
+	reimport: step 124: Preparing files to reimport...
+	reimport: step 125: Preparing files to reimport...
+	reimport: step 126: Preparing files to reimport...
+	reimport: step 127: Preparing files to reimport...
+	reimport: step 128: Preparing files to reimport...
+	reimport: step 129: Preparing files to reimport...
+	reimport: step 130: Preparing files to reimport...
+	reimport: step 131: Preparing files to reimport...
+	reimport: step 132: Preparing files to reimport...
+	reimport: step 133: Preparing files to reimport...
+	reimport: step 134: Preparing files to reimport...
+	reimport: step 135: Preparing files to reimport...
+	reimport: step 136: Preparing files to reimport...
+	reimport: step 137: Preparing files to reimport...
+	reimport: step 138: Preparing files to reimport...
+	reimport: step 139: Preparing files to reimport...
+	reimport: step 140: Preparing files to reimport...
+	reimport: step 141: Preparing files to reimport...
+	reimport: step 142: Preparing files to reimport...
+	reimport: step 143: Preparing files to reimport...
+	reimport: step 144: Preparing files to reimport...
+	reimport: step 145: Preparing files to reimport...
+	reimport: step 146: Preparing files to reimport...
+	reimport: step 147: Preparing files to reimport...
+	reimport: step 148: Preparing files to reimport...
+	reimport: step 149: Preparing files to reimport...
+	reimport: step 150: Preparing files to reimport...
+	reimport: step 151: Preparing files to reimport...
+	reimport: step 152: Preparing files to reimport...
+	reimport: step 153: Preparing files to reimport...
+	reimport: step 154: Preparing files to reimport...
+	reimport: step 155: Preparing files to reimport...
+	reimport: step 156: Preparing files to reimport...
+	reimport: step 157: Preparing files to reimport...
+	reimport: step 158: Preparing files to reimport...
+	reimport: step 159: Preparing files to reimport...
+	reimport: step 160: Preparing files to reimport...
+	reimport: step 161: Preparing files to reimport...
+	reimport: step 162: Preparing files to reimport...
+	reimport: step 163: Preparing files to reimport...
+	reimport: step 164: Preparing files to reimport...
+	reimport: step 165: Preparing files to reimport...
+	reimport: step 166: Preparing files to reimport...
+	reimport: step 167: Preparing files to reimport...
+	reimport: step 168: Preparing files to reimport...
+	reimport: step 169: Preparing files to reimport...
+	reimport: step 170: Preparing files to reimport...
+	reimport: step 171: Preparing files to reimport...
+	reimport: step 172: Preparing files to reimport...
+	reimport: step 173: Preparing files to reimport...
+	reimport: step 174: Preparing files to reimport...
+	reimport: step 175: Preparing files to reimport...
+	reimport: step 176: Preparing files to reimport...
+	reimport: step 177: Preparing files to reimport...
+	reimport: step 178: Preparing files to reimport...
+	reimport: step 179: Preparing files to reimport...
+	reimport: step 180: Preparing files to reimport...
+	reimport: step 181: Preparing files to reimport...
+	reimport: step 182: Preparing files to reimport...
+	reimport: step 183: Preparing files to reimport...
+	reimport: step 184: Preparing files to reimport...
+	reimport: step 185: Preparing files to reimport...
+	reimport: step 186: Preparing files to reimport...
+	reimport: step 187: Preparing files to reimport...
+	reimport: step 188: Preparing files to reimport...
+	reimport: step 189: Preparing files to reimport...
+	reimport: step 190: Preparing files to reimport...
+	reimport: step 191: Preparing files to reimport...
+	reimport: step 192: Preparing files to reimport...
+	reimport: step 193: Preparing files to reimport...
+	reimport: step 194: Preparing files to reimport...
+	reimport: step 195: Preparing files to reimport...
+	reimport: step 196: Preparing files to reimport...
+	reimport: step 197: Preparing files to reimport...
+	reimport: step 198: Preparing files to reimport...
+	reimport: step 199: Preparing files to reimport...
+	reimport: step 200: Preparing files to reimport...
+	reimport: step 201: Preparing files to reimport...
+	reimport: step 202: Preparing files to reimport...
+	reimport: step 203: Preparing files to reimport...
+	reimport: step 204: Preparing files to reimport...
+	reimport: step 205: Preparing files to reimport...
+	reimport: step 206: Preparing files to reimport...
+	reimport: step 207: Preparing files to reimport...
+	reimport: step 208: Preparing files to reimport...
+	reimport: step 209: Preparing files to reimport...
+	reimport: step 210: Preparing files to reimport...
+	reimport: step 211: Preparing files to reimport...
+	reimport: step 212: Preparing files to reimport...
+	reimport: step 213: Preparing files to reimport...
+	reimport: step 214: Preparing files to reimport...
+	reimport: step 215: Preparing files to reimport...
+	reimport: step 216: Preparing files to reimport...
+	reimport: step 217: Preparing files to reimport...
+	reimport: step 218: Preparing files to reimport...
+	reimport: step 219: Preparing files to reimport...
+	reimport: step 220: Preparing files to reimport...
+	reimport: step 221: Preparing files to reimport...
+	reimport: step 222: Preparing files to reimport...
+	reimport: step 223: Preparing files to reimport...
+	reimport: step 224: Preparing files to reimport...
+	reimport: step 225: Preparing files to reimport...
+	reimport: step 226: Preparing files to reimport...
+	reimport: step 227: Preparing files to reimport...
+	reimport: step 228: Preparing files to reimport...
+	reimport: step 229: Preparing files to reimport...
+	reimport: step 230: Preparing files to reimport...
+	reimport: step 231: Preparing files to reimport...
+	reimport: step 232: Preparing files to reimport...
+	reimport: step 233: Preparing files to reimport...
+	reimport: step 234: Preparing files to reimport...
+	reimport: step 235: Preparing files to reimport...
+	reimport: step 236: Preparing files to reimport...
+	reimport: step 237: Preparing files to reimport...
+	reimport: step 238: Preparing files to reimport...
+	reimport: step 239: Preparing files to reimport...
+	reimport: step 240: Preparing files to reimport...
+	reimport: step 241: Preparing files to reimport...
+	reimport: step 242: Preparing files to reimport...
+	reimport: step 243: Preparing files to reimport...
+	reimport: step 244: Preparing files to reimport...
+	reimport: step 245: Preparing files to reimport...
+	reimport: step 246: Preparing files to reimport...
+	reimport: step 247: Preparing files to reimport...
+	reimport: step 248: Preparing files to reimport...
+	reimport: step 249: Preparing files to reimport...
+	reimport: step 250: Preparing files to reimport...
+	reimport: step 251: Preparing files to reimport...
+	reimport: step 252: Preparing files to reimport...
+	reimport: step 253: Preparing files to reimport...
+	reimport: step 254: Preparing files to reimport...
+	reimport: step 255: Preparing files to reimport...
+	reimport: step 256: Preparing files to reimport...
+	reimport: step 257: Preparing files to reimport...
+	reimport: step 258: Preparing files to reimport...
+	reimport: step 259: Preparing files to reimport...
+	reimport: step 260: Preparing files to reimport...
+	reimport: step 261: Preparing files to reimport...
+	reimport: step 262: Preparing files to reimport...
+	reimport: step 263: Preparing files to reimport...
+	reimport: step 264: Preparing files to reimport...
+	reimport: step 265: Preparing files to reimport...
+	reimport: step 266: Preparing files to reimport...
+	reimport: step 267: Preparing files to reimport...
+	reimport: step 268: Preparing files to reimport...
+	reimport: step 269: Preparing files to reimport...
+	reimport: step 270: Preparing files to reimport...
+	reimport: step 271: Preparing files to reimport...
+	reimport: step 272: Preparing files to reimport...
+	reimport: step 273: Preparing files to reimport...
+	reimport: step 274: Preparing files to reimport...
+	reimport: step 275: Preparing files to reimport...
+	reimport: step 276: Preparing files to reimport...
+	reimport: step 277: Preparing files to reimport...
+	reimport: step 278: Preparing files to reimport...
+	reimport: step 279: Preparing files to reimport...
+	reimport: step 280: Preparing files to reimport...
+	reimport: step 281: Preparing files to reimport...
+	reimport: step 282: Preparing files to reimport...
+	reimport: step 283: Preparing files to reimport...
+	reimport: step 284: Preparing files to reimport...
+	reimport: step 285: Preparing files to reimport...
+	reimport: step 286: Preparing files to reimport...
+	reimport: step 287: Preparing files to reimport...
+	reimport: step 288: Preparing files to reimport...
+	reimport: step 289: Preparing files to reimport...
+	reimport: step 290: Preparing files to reimport...
+	reimport: step 291: Preparing files to reimport...
+	reimport: step 292: Preparing files to reimport...
+	reimport: step 293: Preparing files to reimport...
+	reimport: step 294: Preparing files to reimport...
+	reimport: step 295: Preparing files to reimport...
+	reimport: step 296: Preparing files to reimport...
+	reimport: step 297: Preparing files to reimport...
+	reimport: step 298: Preparing files to reimport...
+	reimport: step 299: Preparing files to reimport...
+	reimport: step 300: Preparing files to reimport...
+	reimport: step 301: Preparing files to reimport...
+	reimport: step 302: Preparing files to reimport...
+	reimport: step 303: Preparing files to reimport...
+	reimport: step 304: Preparing files to reimport...
+	reimport: step 305: Preparing files to reimport...
+	reimport: step 306: Preparing files to reimport...
+	reimport: step 307: Preparing files to reimport...
+	reimport: step 308: Preparing files to reimport...
+	reimport: step 309: Preparing files to reimport...
+	reimport: step 310: Preparing files to reimport...
+	reimport: step 311: Preparing files to reimport...
+	reimport: step 312: Preparing files to reimport...
+	reimport: step 313: Preparing files to reimport...
+	reimport: step 314: Preparing files to reimport...
+	reimport: step 315: Preparing files to reimport...
+	reimport: step 316: Preparing files to reimport...
+	reimport: step 317: Preparing files to reimport...
+	reimport: step 318: Preparing files to reimport...
+	reimport: step 319: Preparing files to reimport...
+	reimport: step 320: Preparing files to reimport...
+	reimport: step 321: Preparing files to reimport...
+	reimport: step 322: Preparing files to reimport...
+	reimport: step 323: Preparing files to reimport...
+	reimport: step 324: Preparing files to reimport...
+	reimport: step 325: Preparing files to reimport...
+	reimport: step 326: Preparing files to reimport...
+	reimport: step 327: Preparing files to reimport...
+	reimport: step 328: Preparing files to reimport...
+	reimport: step 329: Preparing files to reimport...
+	reimport: step 330: Preparing files to reimport...
+	reimport: step 331: Preparing files to reimport...
+	reimport: step 332: Preparing files to reimport...
+	reimport: step 333: Preparing files to reimport...
+	reimport: step 334: Preparing files to reimport...
+	reimport: step 335: Preparing files to reimport...
+	reimport: step 336: Preparing files to reimport...
+	reimport: step 337: Preparing files to reimport...
+	reimport: step 338: Preparing files to reimport...
+	reimport: step 339: Preparing files to reimport...
+	reimport: step 340: Preparing files to reimport...
+	reimport: step 341: Preparing files to reimport...
+	reimport: step 342: Preparing files to reimport...
+	reimport: step 343: Preparing files to reimport...
+	reimport: step 344: Preparing files to reimport...
+	reimport: step 345: Preparing files to reimport...
+	reimport: step 346: Preparing files to reimport...
+	reimport: step 347: Preparing files to reimport...
+	reimport: step 348: Preparing files to reimport...
+	reimport: step 349: Preparing files to reimport...
+	reimport: step 350: Preparing files to reimport...
+	reimport: step 351: Preparing files to reimport...
+	reimport: step 352: Preparing files to reimport...
+	reimport: step 353: Preparing files to reimport...
+	reimport: step 354: Preparing files to reimport...
+	reimport: step 355: Preparing files to reimport...
+	reimport: step 356: Preparing files to reimport...
+	reimport: step 357: Preparing files to reimport...
+	reimport: step 358: Preparing files to reimport...
+	reimport: step 359: Preparing files to reimport...
+	reimport: step 360: Preparing files to reimport...
+	reimport: step 361: Preparing files to reimport...
+	reimport: step 362: Preparing files to reimport...
+	reimport: step 363: Preparing files to reimport...
+	reimport: step 364: Preparing files to reimport...
+	reimport: step 365: Preparing files to reimport...
+	reimport: step 366: Preparing files to reimport...
+	reimport: step 367: Preparing files to reimport...
+	reimport: step 368: Preparing files to reimport...
+	reimport: step 369: Preparing files to reimport...
+	reimport: step 370: Preparing files to reimport...
+	reimport: step 371: Preparing files to reimport...
+	reimport: step 372: Preparing files to reimport...
+	reimport: step 373: Preparing files to reimport...
+	reimport: step 374: Preparing files to reimport...
+	reimport: step 375: Preparing files to reimport...
+	reimport: step 376: Preparing files to reimport...
+	reimport: step 377: Preparing files to reimport...
+	reimport: step 378: Preparing files to reimport...
+	reimport: step 379: Preparing files to reimport...
+	reimport: step 380: Preparing files to reimport...
+	reimport: step 381: Preparing files to reimport...
+	reimport: step 382: Preparing files to reimport...
+	reimport: step 383: Preparing files to reimport...
+	reimport: step 384: Preparing files to reimport...
+	reimport: step 385: Preparing files to reimport...
+	reimport: step 386: Preparing files to reimport...
+	reimport: step 387: Preparing files to reimport...
+	reimport: step 388: Preparing files to reimport...
+	reimport: step 389: Preparing files to reimport...
+	reimport: step 390: Preparing files to reimport...
+	reimport: step 391: Preparing files to reimport...
+	reimport: step 392: Preparing files to reimport...
+	reimport: step 393: Preparing files to reimport...
+	reimport: step 394: Preparing files to reimport...
+	reimport: step 395: Preparing files to reimport...
+	reimport: step 396: Preparing files to reimport...
+	reimport: step 397: Preparing files to reimport...
+	reimport: step 398: Preparing files to reimport...
+	reimport: step 399: Preparing files to reimport...
+	reimport: step 400: Preparing files to reimport...
+	reimport: step 401: Preparing files to reimport...
+	reimport: step 402: Preparing files to reimport...
+	reimport: step 403: Preparing files to reimport...
+	reimport: step 404: Preparing files to reimport...
+	reimport: step 405: Preparing files to reimport...
+	reimport: step 406: Preparing files to reimport...
+	reimport: step 407: Preparing files to reimport...
+	reimport: step 408: Preparing files to reimport...
+	reimport: step 409: Preparing files to reimport...
+	reimport: step 410: Preparing files to reimport...
+	reimport: step 411: Preparing files to reimport...
+	reimport: step 412: Preparing files to reimport...
+	reimport: step 413: Preparing files to reimport...
+	reimport: step 414: Preparing files to reimport...
+	reimport: step 415: Preparing files to reimport...
+	reimport: step 416: Preparing files to reimport...
+	reimport: step 417: Preparing files to reimport...
+	reimport: step 418: Preparing files to reimport...
+	reimport: step 419: Preparing files to reimport...
+	reimport: step 420: Preparing files to reimport...
+	reimport: step 421: Preparing files to reimport...
+	reimport: step 422: Preparing files to reimport...
+	reimport: step 423: Preparing files to reimport...
+	reimport: step 424: Preparing files to reimport...
+	reimport: step 425: Preparing files to reimport...
+	reimport: step 426: Preparing files to reimport...
+	reimport: step 427: Preparing files to reimport...
+	reimport: step 428: Preparing files to reimport...
+	reimport: step 429: Preparing files to reimport...
+	reimport: step 430: Preparing files to reimport...
+	reimport: step 431: Preparing files to reimport...
+	reimport: step 432: Preparing files to reimport...
+	reimport: step 433: Preparing files to reimport...
+	reimport: step 434: Preparing files to reimport...
+	reimport: step 435: Preparing files to reimport...
+	reimport: step 436: Preparing files to reimport...
+	reimport: step 437: Preparing files to reimport...
+	reimport: step 438: Preparing files to reimport...
+	reimport: step 439: Preparing files to reimport...
+	reimport: step 440: Preparing files to reimport...
+	reimport: step 441: Preparing files to reimport...
+	reimport: step 442: Preparing files to reimport...
+	reimport: step 443: Preparing files to reimport...
+	reimport: step 444: Preparing files to reimport...
+	reimport: step 445: Preparing files to reimport...
+	reimport: step 446: Preparing files to reimport...
+	reimport: step 447: Preparing files to reimport...
+	reimport: step 448: Preparing files to reimport...
+	reimport: step 449: Preparing files to reimport...
+	reimport: step 450: Preparing files to reimport...
+	reimport: step 451: Preparing files to reimport...
+	reimport: step 452: Preparing files to reimport...
+	reimport: step 453: Preparing files to reimport...
+	reimport: step 454: Preparing files to reimport...
+	reimport: step 455: Preparing files to reimport...
+	reimport: step 456: Preparing files to reimport...
+	reimport: step 457: Preparing files to reimport...
+	reimport: step 458: Preparing files to reimport...
+	reimport: step 459: Preparing files to reimport...
+	reimport: step 460: Preparing files to reimport...
+	reimport: step 461: Preparing files to reimport...
+	reimport: step 462: Preparing files to reimport...
+	reimport: step 463: Preparing files to reimport...
+	reimport: step 464: Preparing files to reimport...
+	reimport: step 465: Preparing files to reimport...
+	reimport: step 466: Preparing files to reimport...
+	reimport: step 467: Preparing files to reimport...
+	reimport: step 468: Preparing files to reimport...
+	reimport: step 469: Preparing files to reimport...
+	reimport: step 470: Preparing files to reimport...
+	reimport: step 471: Preparing files to reimport...
+	reimport: step 472: Preparing files to reimport...
+	reimport: step 473: Preparing files to reimport...
+	reimport: step 474: Preparing files to reimport...
+	reimport: step 475: Preparing files to reimport...
+	reimport: step 476: Preparing files to reimport...
+	reimport: step 477: Preparing files to reimport...
+	reimport: step 478: Preparing files to reimport...
+	reimport: step 479: Preparing files to reimport...
+	reimport: step 480: Preparing files to reimport...
+	reimport: step 481: Preparing files to reimport...
+	reimport: step 482: Preparing files to reimport...
+	reimport: step 483: Preparing files to reimport...
+	reimport: step 484: Preparing files to reimport...
+	reimport: step 485: Preparing files to reimport...
+	reimport: step 486: Preparing files to reimport...
+	reimport: step 487: Preparing files to reimport...
+	reimport: step 488: Preparing files to reimport...
+	reimport: step 489: Preparing files to reimport...
+	reimport: step 490: Preparing files to reimport...
+	reimport: step 491: Preparing files to reimport...
+	reimport: step 492: Preparing files to reimport...
+	reimport: step 493: Preparing files to reimport...
+	reimport: step 494: Preparing files to reimport...
+	reimport: step 495: Preparing files to reimport...
+	reimport: step 496: Preparing files to reimport...
+	reimport: step 497: Preparing files to reimport...
+	reimport: step 498: Preparing files to reimport...
+	reimport: step 499: Preparing files to reimport...
+	reimport: step 500: Preparing files to reimport...
+	reimport: step 501: Preparing files to reimport...
+	reimport: step 502: Preparing files to reimport...
+	reimport: step 503: Preparing files to reimport...
+	reimport: step 504: Preparing files to reimport...
+	reimport: step 505: Preparing files to reimport...
+	reimport: step 506: Preparing files to reimport...
+	reimport: step 507: Preparing files to reimport...
+	reimport: step 508: Preparing files to reimport...
+	reimport: step 509: Preparing files to reimport...
+	reimport: step 510: Preparing files to reimport...
+	reimport: step 511: Preparing files to reimport...
+	reimport: step 512: Preparing files to reimport...
+	reimport: step 513: Preparing files to reimport...
+	reimport: step 514: Preparing files to reimport...
+	reimport: step 515: Preparing files to reimport...
+	reimport: step 516: Preparing files to reimport...
+	reimport: step 517: Preparing files to reimport...
+	reimport: step 518: Preparing files to reimport...
+	reimport: step 519: Preparing files to reimport...
+	reimport: step 520: Preparing files to reimport...
+	reimport: step 0: Executing pre-reimport operations...
+preload_reimporting_scene: begin: Preparing scenes for reload steps: 1
+	preload_reimporting_scene: step 0: Analyzing scene [empty]
+	preload_reimporting_scene: step 1: Preparation done.
+preload_reimporting_scene: end
+	reimport: step 0: Barlow-Medium.ttf
+	reimport: step 1: Barlow-Regular.ttf
+	reimport: step 2: Barlow-SemiBold.ttf
+	reimport: step 3: BigShoulders.ttf
+	reimport: step 4: BigShouldersStencil.ttf
+	reimport: step 5: Caveat.ttf
+	reimport: step 6: CourierPrime-Bold.ttf
+	reimport: step 7: CourierPrime-Regular.ttf
+	reimport: step 8: IBMPlexMono-Regular.ttf
+	reimport: step 9: IBMPlexMono-SemiBold.ttf
+	reimport: step 10: IBMPlexSansArabic-Regular.ttf
+	reimport: step 11: Barlow-Medium.ttf
+	reimport: step 12: Barlow-Regular.ttf
+	reimport: step 13: Barlow-SemiBold.ttf
+	reimport: step 14: BigShoulders.ttf
+	reimport: step 16: Caveat.ttf
+	reimport: step 17: CourierPrime-Bold.ttf
+	reimport: step 18: CourierPrime-Regular.ttf
+	reimport: step 19: IBMPlexMono-Regular.ttf
+	reimport: step 21: IBMPlexSansArabic-Regular.ttf
+	reimport: step 22: epilogue_job_epilogue_02.ogg
+	reimport: step 23: epilogue_job_epilogue_03.ogg
+	reimport: step 24: epilogue_job_epilogue_04.ogg
+	reimport: step 25: epilogue_job_epilogue_05.ogg
+	reimport: step 26: epilogue_job_epilogue_06.ogg
+	reimport: step 27: interlude_1_arrive_01.ogg
+	reimport: step 28: interlude_1_arrive_02.ogg
+	reimport: step 29: interlude_1_arrive_03.ogg
+	reimport: step 30: interlude_1_arrive_04.ogg
+	reimport: step 35: epilogue_job_epilogue_01.ogg
+	reimport: step 36: epilogue_epilogue_return_05.ogg
+	reimport: step 37: epilogue_epilogue_return_04.ogg
+	reimport: step 38: epilogue_epilogue_return_03.ogg
+	reimport: step 39: epilogue_epilogue_return_02.ogg
+	reimport: step 40: epilogue_epilogue_return_01.ogg
+	reimport: step 41: epilogue_epilogue_purge_05.ogg
+	reimport: step 42: epilogue_epilogue_purge_04.ogg
+	reimport: step 43: epilogue_epilogue_purge_03.ogg
+	reimport: step 44: epilogue_epilogue_purge_02.ogg
+	reimport: step 45: epilogue_epilogue_purge_01.ogg
+	reimport: step 46: epilogue_epilogue_preserve_03.ogg
+	reimport: step 47: epilogue_epilogue_preserve_02.ogg
+	reimport: step 48: epilogue_epilogue_preserve_01.ogg
+	reimport: step 49: interlude_5_relay_memory_02.ogg
+	reimport: step 50: interlude_5_relay_memory_01.ogg
+	reimport: step 51: interlude_5_opening_03.ogg
+	reimport: step 52: interlude_5_opening_02.ogg
+	reimport: step 53: interlude_5_opening_01.ogg
+	reimport: step 54: interlude_4_opening_04.ogg
+	reimport: step 55: interlude_4_opening_03.ogg
+	reimport: step 56: interlude_4_opening_02.ogg
+	reimport: step 57: interlude_4_opening_01.ogg
+	reimport: step 58: interlude_4_build_03.ogg
+	reimport: step 59: interlude_4_build_02.ogg
+	reimport: step 61: interlude_3_opening_03.ogg
+	reimport: step 62: interlude_3_opening_02.ogg
+	reimport: step 63: interlude_3_opening_01.ogg
+	reimport: step 64: interlude_3_build_02.ogg
+	reimport: step 65: interlude_3_build_01.ogg
+	reimport: step 66: interlude_2_opening_05.ogg
+	reimport: step 67: interlude_2_opening_04.ogg
+	reimport: step 68: interlude_2_opening_03.ogg
+	reimport: step 69: interlude_2_opening_02.ogg
+	reimport: step 70: interlude_2_opening_01.ogg
+	reimport: step 71: interlude_2_memorial_03.ogg
+	reimport: step 72: interlude_2_memorial_02.ogg
+	reimport: step 73: interlude_2_memorial_01.ogg
+	reimport: step 74: interlude_2_build_02.ogg
+	reimport: step 75: interlude_2_build_01.ogg
+	reimport: step 76: ch6_build_04.ogg
+	reimport: step 77: ch6_build_03.ogg
+	reimport: step 78: ch6_build_02.ogg
+	reimport: step 79: ch6_build_01.ogg
+	reimport: step 80: ch5_wing_wing_finish_03.ogg
+	reimport: step 81: ch5_wing_wing_finish_02.ogg
+	reimport: step 82: ch5_wing_wing_finish_01.ogg
+	reimport: step 83: ch5_wing_secret_02.ogg
+	reimport: step 84: ch5_wing_secret_01.ogg
+	reimport: step 85: ch5_wing_radio_hint_04.ogg
+	reimport: step 86: ch5_wing_radio_hint_03.ogg
+	reimport: step 87: ch5_wing_radio_hint_02.ogg
+	reimport: step 88: ch5_wing_radio_hint_01.ogg
+	reimport: step 89: ch5_wing_intro_03.ogg
+	reimport: step 90: ch5_wing_intro_02.ogg
+	reimport: step 91: ch5_wing_intro_01.ogg
+	reimport: step 92: ch5_vignette_08.ogg
+	reimport: step 93: ch5_vignette_07.ogg
+	reimport: step 94: ch5_vignette_06.ogg
+	reimport: step 95: ch5_vignette_05.ogg
+	reimport: step 96: ch5_vignette_04.ogg
+	reimport: step 97: ch5_vignette_03.ogg
+	reimport: step 98: ch5_vignette_02.ogg
+	reimport: step 99: ch5_vignette_01.ogg
+	reimport: step 100: ch5_timeline_done_04.ogg
+	reimport: step 101: ch5_timeline_done_03.ogg
+	reimport: step 102: ch5_timeline_done_02.ogg
+	reimport: step 103: credits_credits_01.ogg
+	reimport: step 104: ch6_vignette_06.ogg
+	reimport: step 105: ch6_vignette_05.ogg
+	reimport: step 106: ch6_vignette_04.ogg
+	reimport: step 107: ch6_vignette_03.ogg
+	reimport: step 108: ch6_vignette_02.ogg
+	reimport: step 109: ch6_vignette_01.ogg
+	reimport: step 110: ch6_relay_done_02.ogg
+	reimport: step 111: ch6_relay_done_01.ogg
+	reimport: step 112: ch6_intro_06.ogg
+	reimport: step 113: ch6_intro_05.ogg
+	reimport: step 114: ch6_intro_04.ogg
+	reimport: step 115: ch6_intro_03.ogg
+	reimport: step 116: ch6_intro_02.ogg
+	reimport: step 117: ch6_intro_01.ogg
+	reimport: step 118: ch6_final_talk_04.ogg
+	reimport: step 119: ch6_final_talk_03.ogg
+	reimport: step 120: ch6_final_talk_02.ogg
+	reimport: step 121: ch6_final_talk_01.ogg
+	reimport: step 122: ch6_endings_ending_return_02.ogg
+	reimport: step 123: ch6_endings_ending_return_01.ogg
+	reimport: step 125: ch6_endings_ending_purge_01.ogg
+	reimport: step 126: ch6_endings_ending_preserve_02.ogg
+	reimport: step 127: ch6_endings_ending_preserve_01.ogg
+	reimport: step 128: ch6_conclusion_01.ogg
+	reimport: step 129: ch6_build_06.ogg
+	reimport: step 130: ch6_build_05.ogg
+	reimport: step 131: mood_safe.ogg
+	reimport: step 133: hit.ogg
+	reimport: step 134: groan.ogg
+	reimport: step 136: flood.ogg
+	reimport: step 138: drip_1.ogg
+	reimport: step 139: drip_0.ogg
+	reimport: step 140: drag.ogg
+	reimport: step 141: creak.ogg
+	reimport: step 143: clank.ogg
+	reimport: step 144: choir_shout.ogg
+	reimport: step 147: bones_1.ogg
+	reimport: step 148: bones.ogg
+	reimport: step 149: bell_slam.ogg
+	reimport: step 150: bell.ogg
+	reimport: step 152: amb_ch6.ogg
+	reimport: step 153: amb_ch5.ogg
+	reimport: step 155: amb_ch3.ogg
+	reimport: step 157: amb_ch1.ogg
+	reimport: step 158: wrong.ogg
+	reimport: step 159: whoosh.ogg
+	reimport: step 161: valve.ogg
+	reimport: step 162: ui.ogg
+	reimport: step 163: surge.ogg
+	reimport: step 164: step_water_2.ogg
+	reimport: step 165: step_water_1.ogg
+	reimport: step 166: step_water.ogg
+	reimport: step 167: step_tile_2.ogg
+	reimport: step 168: step_tile_1.ogg
+	reimport: step 169: step_tile.ogg
+	reimport: step 170: step_metal_2.ogg
+	reimport: step 171: step_metal_1.ogg
+	reimport: step 172: step_metal.ogg
+	reimport: step 173: steam.ogg
+	reimport: step 174: stamp.ogg
+	reimport: step 175: squeak.ogg
+	reimport: step 176: spray.ogg
+	reimport: step 177: splash.ogg
+	reimport: step 178: solve.ogg
+	reimport: step 179: sluice.ogg
+	reimport: step 180: scuff.ogg
+	reimport: step 181: radio.ogg
+	reimport: step 182: pickup.ogg
+	reimport: step 183: phone.ogg
+	reimport: step 184: parry.ogg
+	reimport: step 185: mood_threat.ogg
+	reimport: step 186: prologue_keepsake_04.ogg
+	reimport: step 187: prologue_keepsake_03.ogg
+	reimport: step 188: prologue_keepsake_02.ogg
+	reimport: step 189: prologue_keepsake_01.ogg
+	reimport: step 190: prologue_intro_07.ogg
+	reimport: step 191: prologue_intro_06.ogg
+	reimport: step 192: prologue_intro_05.ogg
+	reimport: step 193: prologue_intro_04.ogg
+	reimport: step 194: prologue_intro_03.ogg
+	reimport: step 195: prologue_intro_02.ogg
+	reimport: step 196: prologue_intro_01.ogg
+	reimport: step 197: prologue_conclusion_01.ogg
+	reimport: step 198: prologue_build_07.ogg
+	reimport: step 199: prologue_build_06.ogg
+	reimport: step 200: prologue_build_05.ogg
+	reimport: step 201: prologue_build_04.ogg
+	reimport: step 202: prologue_build_03.ogg
+	reimport: step 203: prologue_build_02.ogg
+	reimport: step 204: prologue_build_01.ogg
+	reimport: step 205: opening_opening_04.ogg
+	reimport: step 206: opening_opening_03.ogg
+	reimport: step 207: opening_opening_02.ogg
+	reimport: step 208: opening_opening_01.ogg
+	reimport: step 209: interlude_5_relay_memory_06.ogg
+	reimport: step 210: interlude_5_relay_memory_05.ogg
+	reimport: step 211: interlude_5_relay_memory_04.ogg
+	reimport: step 212: interlude_5_relay_memory_03.ogg
+	reimport: step 213: journal_09.ogg
+	reimport: step 214: journal_08.ogg
+	reimport: step 215: journal_07.ogg
+	reimport: step 216: journal_06.ogg
+	reimport: step 217: journal_05.ogg
+	reimport: step 218: journal_04.ogg
+	reimport: step 219: journal_03.ogg
+	reimport: step 220: journal_02.ogg
+	reimport: step 221: journal_01.ogg
+	reimport: step 222: system_interlock_05.ogg
+	reimport: step 223: system_interlock_04.ogg
+	reimport: step 224: system_interlock_03.ogg
+	reimport: step 225: system_interlock_02.ogg
+	reimport: step 226: system_interlock_01.ogg
+	reimport: step 227: prologue_vignette_06.ogg
+	reimport: step 228: prologue_vignette_05.ogg
+	reimport: step 229: prologue_vignette_04.ogg
+	reimport: step 230: prologue_vignette_03.ogg
+	reimport: step 231: prologue_vignette_02.ogg
+	reimport: step 232: prologue_vignette_01.ogg
+	reimport: step 233: prologue_take_gear_01.ogg
+	reimport: step 234: prologue_read_order_03.ogg
+	reimport: step 235: prologue_read_order_02.ogg
+	reimport: step 236: prologue_read_order_01.ogg
+	reimport: step 237: prologue_portrait_02.ogg
+	reimport: step 238: prologue_portrait_01.ogg
+	reimport: step 239: prologue_keepsake_06.ogg
+	reimport: step 240: prologue_keepsake_05.ogg
+	reimport: step 241: ch2_keepsake_05.ogg
+	reimport: step 242: ch2_keepsake_04.ogg
+	reimport: step 243: ch2_keepsake_03.ogg
+	reimport: step 244: ch2_keepsake_02.ogg
+	reimport: step 245: ch2_keepsake_01.ogg
+	reimport: step 246: ch2_intro_03.ogg
+	reimport: step 247: ch2_intro_02.ogg
+	reimport: step 249: ch2_conclusion_01.ogg
+	reimport: step 250: ch2_build_09.ogg
+	reimport: step 251: ch2_build_08.ogg
+	reimport: step 252: ch2_build_07.ogg
+	reimport: step 253: ch2_build_06.ogg
+	reimport: step 254: ch2_build_05.ogg
+	reimport: step 255: ch2_build_04.ogg
+	reimport: step 256: ch2_build_03.ogg
+	reimport: step 257: ch2_build_02.ogg
+	reimport: step 258: ch2_build_01.ogg
+	reimport: step 259: ch1_wing_radio_03.ogg
+	reimport: step 260: ch1_wing_radio_02.ogg
+	reimport: step 261: ch1_wing_radio_01.ogg
+	reimport: step 262: ch1_wing_done_03.ogg
+	reimport: step 263: ch1_wing_done_02.ogg
+	reimport: step 264: ch1_wing_done_01.ogg
+	reimport: step 266: ch1_vignette_07.ogg
+	reimport: step 267: ch1_vignette_06.ogg
+	reimport: step 268: ch1_vignette_05.ogg
+	reimport: step 269: ch3_build_03.ogg
+	reimport: step 270: ch3_build_02.ogg
+	reimport: step 271: ch3_build_01.ogg
+	reimport: step 272: ch2_wing_wing_finish_02.ogg
+	reimport: step 273: ch2_wing_wing_finish_01.ogg
+	reimport: step 274: ch2_wing_secret_01.ogg
+	reimport: step 275: ch2_wing_radio_hint_03.ogg
+	reimport: step 276: ch2_wing_radio_hint_02.ogg
+	reimport: step 277: ch2_wing_radio_hint_01.ogg
+	reimport: step 278: ch2_wing_intro_03.ogg
+	reimport: step 279: ch2_wing_intro_02.ogg
+	reimport: step 280: ch2_wing_intro_01.ogg
+	reimport: step 281: ch2_wake_ragpicker_03.ogg
+	reimport: step 282: ch2_wake_ragpicker_02.ogg
+	reimport: step 283: ch2_wake_ragpicker_01.ogg
+	reimport: step 284: ch2_vignette_08.ogg
+	reimport: step 285: ch2_vignette_07.ogg
+	reimport: step 286: ch2_vignette_06.ogg
+	reimport: step 287: ch2_vignette_05.ogg
+	reimport: step 288: ch2_vignette_04.ogg
+	reimport: step 289: ch2_vignette_03.ogg
+	reimport: step 290: ch2_vignette_02.ogg
+	reimport: step 291: ch2_vignette_01.ogg
+	reimport: step 292: ch2_turbine_count_03.ogg
+	reimport: step 293: ch2_turbine_count_02.ogg
+	reimport: step 294: ch2_turbine_count_01.ogg
+	reimport: step 295: ch2_rag_advice_02.ogg
+	reimport: step 296: ch2_rag_advice_01.ogg
+	reimport: step 297: ch2_keepsake_06.ogg
+	reimport: step 298: ch1_inspect_pump_04.ogg
+	reimport: step 299: ch1_inspect_pump_03.ogg
+	reimport: step 300: ch1_inspect_pump_02.ogg
+	reimport: step 301: ch1_inspect_pump_01.ogg
+	reimport: step 303: ch1_build_07.ogg
+	reimport: step 304: ch1_build_06.ogg
+	reimport: step 305: ch1_build_05.ogg
+	reimport: step 306: ch1_build_04.ogg
+	reimport: step 307: ch1_build_03.ogg
+	reimport: step 309: ch1_build_01.ogg
+	reimport: step 310: bell_chamber_start_phase_two_02.ogg
+	reimport: step 311: bell_chamber_start_phase_two_01.ogg
+	reimport: step 313: bell_chamber_start_phase_three_01.ogg
+	reimport: step 314: bell_chamber_sluice_opened_02.ogg
+	reimport: step 315: bell_chamber_sluice_opened_01.ogg
+	reimport: step 316: bell_chamber_ring_03.ogg
+	reimport: step 317: bell_chamber_ring_02.ogg
+	reimport: step 318: bell_chamber_ring_01.ogg
+	reimport: step 319: bell_chamber_opening_04.ogg
+	reimport: step 320: bell_chamber_opening_03.ogg
+	reimport: step 321: bell_chamber_opening_02.ogg
+	reimport: step 322: bell_chamber_opening_01.ogg
+	reimport: step 323: bell_chamber_final_trap_02.ogg
+	reimport: step 324: bell_chamber_final_trap_01.ogg
+	reimport: step 325: bell_chamber_break_out_02.ogg
+	reimport: step 326: bell_chamber_break_out_01.ogg
+	reimport: step 327: ch1_vignette_04.ogg
+	reimport: step 328: ch1_vignette_03.ogg
+	reimport: step 329: ch1_vignette_02.ogg
+	reimport: step 330: ch1_vignette_01.ogg
+	reimport: step 331: ch1_toggle_02.ogg
+	reimport: step 332: ch1_toggle_01.ogg
+	reimport: step 333: ch1_red_shoe_02.ogg
+	reimport: step 335: ch1_pump_restart_05.ogg
+	reimport: step 336: ch1_pump_restart_04.ogg
+	reimport: step 338: ch1_pump_restart_02.ogg
+	reimport: step 339: ch1_pump_restart_01.ogg
+	reimport: step 340: ch1_lights_out_04.ogg
+	reimport: step 341: ch1_lights_out_03.ogg
+	reimport: step 342: ch1_lights_out_02.ogg
+	reimport: step 343: ch1_lights_out_01.ogg
+	reimport: step 344: ch1_keepsake_06.ogg
+	reimport: step 345: ch1_keepsake_05.ogg
+	reimport: step 346: ch1_keepsake_04.ogg
+	reimport: step 347: ch1_keepsake_03.ogg
+	reimport: step 348: ch1_keepsake_02.ogg
+	reimport: step 349: ch1_keepsake_01.ogg
+	reimport: step 350: ch1_intro_03.ogg
+	reimport: step 351: ch1_intro_02.ogg
+	reimport: step 352: ch1_intro_01.ogg
+	reimport: step 353: ch1_inspect_pump_07.ogg
+	reimport: step 354: ch1_inspect_pump_06.ogg
+	reimport: step 355: ch1_inspect_pump_05.ogg
+	reimport: step 356: ch4_wing_wing_finish_01.ogg
+	reimport: step 357: ch4_wing_secret_01.ogg
+	reimport: step 358: ch4_wing_radio_hint_03.ogg
+	reimport: step 359: ch4_wing_radio_hint_02.ogg
+	reimport: step 360: ch4_wing_radio_hint_01.ogg
+	reimport: step 361: ch4_wing_intro_03.ogg
+	reimport: step 362: ch4_wing_intro_02.ogg
+	reimport: step 363: ch4_wing_intro_01.ogg
+	reimport: step 364: ch4_vignette_08.ogg
+	reimport: step 365: ch4_vignette_07.ogg
+	reimport: step 366: ch4_vignette_06.ogg
+	reimport: step 367: ch4_vignette_05.ogg
+	reimport: step 368: ch4_vignette_04.ogg
+	reimport: step 369: ch4_vignette_03.ogg
+	reimport: step 370: ch4_vignette_02.ogg
+	reimport: step 371: ch4_vignette_01.ogg
+	reimport: step 372: ch4_vale_06.ogg
+	reimport: step 373: ch4_vale_05.ogg
+	reimport: step 374: ch4_vale_04.ogg
+	reimport: step 375: ch4_vale_03.ogg
+	reimport: step 376: ch4_vale_02.ogg
+	reimport: step 377: ch4_vale_01.ogg
+	reimport: step 378: ch4_orientation_10.ogg
+	reimport: step 380: ch4_orientation_08.ogg
+	reimport: step 381: ch4_orientation_07.ogg
+	reimport: step 382: ch4_orientation_06.ogg
+	reimport: step 383: ch4_orientation_05.ogg
+	reimport: step 384: ch4_orientation_04.ogg
+	reimport: step 385: ch5_timeline_done_01.ogg
+	reimport: step 386: ch5_tag_count_03.ogg
+	reimport: step 387: ch5_tag_count_02.ogg
+	reimport: step 388: ch5_tag_count_01.ogg
+	reimport: step 389: ch5_quiet_pool_03.ogg
+	reimport: step 390: ch5_quiet_pool_02.ogg
+	reimport: step 391: ch5_quiet_pool_01.ogg
+	reimport: step 392: ch5_pool_03.ogg
+	reimport: step 393: ch5_pool_02.ogg
+	reimport: step 394: ch5_pool_01.ogg
+	reimport: step 395: ch5_keepsake_06.ogg
+	reimport: step 396: ch5_keepsake_05.ogg
+	reimport: step 397: ch5_keepsake_04.ogg
+	reimport: step 398: ch5_keepsake_03.ogg
+	reimport: step 399: ch5_keepsake_02.ogg
+	reimport: step 400: ch5_keepsake_01.ogg
+	reimport: step 401: ch5_intro_03.ogg
+	reimport: step 402: ch5_intro_02.ogg
+	reimport: step 403: ch5_intro_01.ogg
+	reimport: step 404: ch5_final_day_chamber_truth_03.ogg
+	reimport: step 405: ch5_final_day_chamber_truth_02.ogg
+	reimport: step 406: ch5_final_day_chamber_truth_01.ogg
+	reimport: step 407: ch5_final_day_chamber_choice_02.ogg
+	reimport: step 408: ch5_final_day_chamber_choice_01.ogg
+	reimport: step 409: ch5_final_day_chamber_alarm_02.ogg
+	reimport: step 410: ch5_final_day_chamber_alarm_01.ogg
+	reimport: step 411: ch5_conclusion_01.ogg
+	reimport: step 412: ch4_wing_wing_finish_03.ogg
+	reimport: step 413: ch4_wing_wing_finish_02.ogg
+	reimport: step 414: ch3_vignette_06.ogg
+	reimport: step 415: ch3_vignette_05.ogg
+	reimport: step 416: ch3_vignette_04.ogg
+	reimport: step 418: ch3_vignette_02.ogg
+	reimport: step 419: ch3_vignette_01.ogg
+	reimport: step 420: ch3_read_photo_06.ogg
+	reimport: step 421: ch3_read_photo_05.ogg
+	reimport: step 422: ch3_read_photo_04.ogg
+	reimport: step 423: ch3_read_photo_02.ogg
+	reimport: step 424: ch3_read_photo_01.ogg
+	reimport: step 425: ch3_physics_process_01.ogg
+	reimport: step 426: ch3_keepsake_06.ogg
+	reimport: step 427: ch3_keepsake_05.ogg
+	reimport: step 428: ch3_keepsake_04.ogg
+	reimport: step 430: ch3_keepsake_02.ogg
+	reimport: step 431: ch3_keepsake_01.ogg
+	reimport: step 432: ch3_intro_04.ogg
+	reimport: step 433: ch3_intro_03.ogg
+	reimport: step 434: ch3_intro_02.ogg
+	reimport: step 435: ch3_intro_01.ogg
+	reimport: step 436: ch3_false_dot_03.ogg
+	reimport: step 437: ch3_false_dot_02.ogg
+	reimport: step 438: ch3_false_dot_01.ogg
+	reimport: step 439: ch3_demo_02.ogg
+	reimport: step 440: ch3_demo_01.ogg
+	reimport: step 441: ch3_conclusion_01.ogg
+	reimport: step 442: ch3_build_04.ogg
+	reimport: step 443: ch4_orientation_03.ogg
+	reimport: step 444: ch4_orientation_02.ogg
+	reimport: step 445: ch4_orientation_01.ogg
+	reimport: step 446: ch4_meet_vale_02.ogg
+	reimport: step 447: ch4_meet_vale_01.ogg
+	reimport: step 448: ch4_keepsake_06.ogg
+	reimport: step 449: ch4_keepsake_05.ogg
+	reimport: step 450: ch4_keepsake_04.ogg
+	reimport: step 451: ch4_keepsake_03.ogg
+	reimport: step 452: ch4_keepsake_02.ogg
+	reimport: step 453: ch4_keepsake_01.ogg
+	reimport: step 454: ch4_intro_04.ogg
+	reimport: step 455: ch4_intro_03.ogg
+	reimport: step 456: ch4_intro_02.ogg
+	reimport: step 457: ch3_vignette_07.ogg
+	reimport: step 458: ch3_vignette_08.ogg
+	reimport: step 459: ch3_wing_done_01.ogg
+	reimport: step 460: ch3_wing_radio_01.ogg
+	reimport: step 461: Barlow-Medium.ttf
+	reimport: step 462: Barlow-Regular.ttf
+	reimport: step 463: Barlow-SemiBold.ttf
+	reimport: step 464: BigShoulders.ttf
+	reimport: step 465: BigShouldersStencil.ttf
+	reimport: step 466: Caveat.ttf
+	reimport: step 467: CourierPrime-Bold.ttf
+	reimport: step 468: CourierPrime-Regular.ttf
+	reimport: step 469: IBMPlexMono-Regular.ttf
+	reimport: step 470: IBMPlexMono-SemiBold.ttf
+	reimport: step 471: IBMPlexSansArabic-Regular.ttf
+	reimport: step 472: epilogue_job_epilogue_02.ogg
+	reimport: step 473: epilogue_job_epilogue_03.ogg
+	reimport: step 474: epilogue_job_epilogue_04.ogg
+	reimport: step 475: epilogue_job_epilogue_05.ogg
+	reimport: step 476: epilogue_job_epilogue_06.ogg
+	reimport: step 477: interlude_1_arrive_01.ogg
+	reimport: step 478: interlude_1_arrive_02.ogg
+	reimport: step 479: interlude_1_arrive_03.ogg
+	reimport: step 480: interlude_1_arrive_04.ogg
+	reimport: step 481: interlude_1_build_01.ogg
+	reimport: step 482: interlude_1_opening_01.ogg
+	reimport: step 483: interlude_1_opening_02.ogg
+	reimport: step 484: interlude_1_opening_03.ogg
+	reimport: step 485: epilogue_job_epilogue_01.ogg
+	reimport: step 486: epilogue_epilogue_return_05.ogg
+	reimport: step 487: epilogue_epilogue_return_04.ogg
+	reimport: step 488: epilogue_epilogue_return_03.ogg
+	reimport: step 489: epilogue_epilogue_return_02.ogg
+	reimport: step 490: epilogue_epilogue_return_01.ogg
+	reimport: step 491: epilogue_epilogue_purge_05.ogg
+	reimport: step 492: epilogue_epilogue_purge_04.ogg
+	reimport: step 493: epilogue_epilogue_purge_03.ogg
+	reimport: step 494: epilogue_epilogue_purge_02.ogg
+	reimport: step 495: epilogue_epilogue_purge_01.ogg
+	reimport: step 496: epilogue_epilogue_preserve_03.ogg
+	reimport: step 497: epilogue_epilogue_preserve_02.ogg
+	reimport: step 498: epilogue_epilogue_preserve_01.ogg
+	reimport: step 499: interlude_5_relay_memory_02.ogg
+	reimport: step 500: interlude_5_relay_memory_01.ogg
+	reimport: step 501: interlude_5_opening_03.ogg
+	reimport: step 502: interlude_5_opening_02.ogg
+	reimport: step 503: interlude_5_opening_01.ogg
+	reimport: step 504: interlude_4_opening_04.ogg
+	reimport: step 505: interlude_4_opening_03.ogg
+	reimport: step 506: interlude_4_opening_02.ogg
+	reimport: step 507: interlude_4_opening_01.ogg
+	reimport: step 508: interlude_4_build_03.ogg
+	reimport: step 509: interlude_4_build_02.ogg
+	reimport: step 510: choir.glb
+import: begin: Import Scene steps: 104
+	import: step 0: Importing Scene...
+	import: step 2: Running Custom Script...
+	import: step 104: Saving...
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (servers/rendering/dummy/storage/texture_storage.h:107)
+import: end
+	reimport: step 511: dot.glb
+import: begin: Import Scene steps: 104
+	import: step 0: Importing Scene...
+	import: step 2: Running Custom Script...
+	import: step 104: Saving...
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (servers/rendering/dummy/storage/texture_storage.h:107)
+import: end
+	reimport: step 512: hand.glb
+import: begin: Import Scene steps: 104
+	import: step 0: Importing Scene...
+	import: step 2: Running Custom Script...
+	import: step 104: Saving...
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (servers/rendering/dummy/storage/texture_storage.h:107)
+import: end
+	reimport: step 513: kit.glb
+import: begin: Import Scene steps: 104
+	import: step 0: Importing Scene...
+	import: step 2: Running Custom Script...
+	import: step 104: Saving...
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (servers/rendering/dummy/storage/texture_storage.h:107)
+import: end
+	reimport: step 514: knuckler.glb
+import: begin: Import Scene steps: 104
+	import: step 0: Importing Scene...
+	import: step 2: Running Custom Script...
+	import: step 104: Saving...
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (servers/rendering/dummy/storage/texture_storage.h:107)
+import: end
+	reimport: step 515: listener.glb
+import: begin: Import Scene steps: 104
+	import: step 0: Importing Scene...
+	import: step 2: Running Custom Script...
+	import: step 104: Saving...
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (servers/rendering/dummy/storage/texture_storage.h:107)
+import: end
+	reimport: step 516: morrow.glb
+import: begin: Import Scene steps: 104
+	import: step 0: Importing Scene...
+	import: step 2: Running Custom Script...
+	import: step 104: Saving...
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (servers/rendering/dummy/storage/texture_storage.h:107)
+import: end
+	reimport: step 517: pip.glb
+import: begin: Import Scene steps: 104
+	import: step 0: Importing Scene...
+	import: step 2: Running Custom Script...
+	import: step 104: Saving...
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (servers/rendering/dummy/storage/texture_storage.h:107)
+import: end
+	reimport: step 518: ragpicker.glb
+import: begin: Import Scene steps: 104
+	import: step 0: Importing Scene...
+	import: step 2: Running Custom Script...
+	import: step 104: Saving...
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (servers/rendering/dummy/storage/texture_storage.h:107)
+import: end
+	reimport: step 519: undertone.glb
+import: begin: Import Scene steps: 104
+	import: step 0: Importing Scene...
+	import: step 2: Running Custom Script...
+	import: step 104: Saving...
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (servers/rendering/dummy/storage/texture_storage.h:107)
+import: end
+	reimport: step 520: vale.glb
+import: begin: Import Scene steps: 104
+	import: step 0: Importing Scene...
+	import: step 2: Running Custom Script...
+	import: step 104: Saving...
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (servers/rendering/dummy/storage/texture_storage.h:107)
+import: end
+	reimport: step 521: Finalizing Asset Import...
+reimport: end
+update_script_paths_documentation: begin: Updating scripts documentation steps: 98
+	update_script_paths_documentation: step 0: Senses.gd
+	update_script_paths_documentation: step 1: Choir.gd
+	update_script_paths_documentation: step 2: Coats.gd
+	update_script_paths_documentation: step 3: Enemy.gd
+	update_script_paths_documentation: step 4: Hand.gd
+	update_script_paths_documentation: step 5: PipGuide.gd
+	update_script_paths_documentation: step 6: Player.gd
+	update_script_paths_documentation: step 7: Rig.gd
+	update_script_paths_documentation: step 8: Game.gd
+	update_script_paths_documentation: step 9: Perf.gd
+	update_script_paths_documentation: step 10: Settings.gd
+	update_script_paths_documentation: step 11: Sfx.gd
+	update_script_paths_documentation: step 12: VoiceCatalogue.gd
+	update_script_paths_documentation: step 13: EchoArchive.gd
+	update_script_paths_documentation: step 14: FloatRules.gd
+	update_script_paths_documentation: step 15: FloatWorks.gd
+	update_script_paths_documentation: step 16: LampRules.gd
+	update_script_paths_documentation: step 17: LampWard.gd
+	update_script_paths_documentation: step 18: Room.gd
+	update_script_paths_documentation: step 19: Backdrop.gd
+	update_script_paths_documentation: step 20: BellChamber.gd
+	update_script_paths_documentation: step 21: Ch1.gd
+	update_script_paths_documentation: step 22: Ch2.gd
+	update_script_paths_documentation: step 23: Ch3.gd
+	update_script_paths_documentation: step 24: Ch4.gd
+	update_script_paths_documentation: step 25: Ch5.gd
+	update_script_paths_documentation: step 26: Ch6.gd
+	update_script_paths_documentation: step 27: Cistern.gd
+	update_script_paths_documentation: step 28: Endings.gd
+	update_script_paths_documentation: step 29: LanternStreet.gd
+	update_script_paths_documentation: step 30: Overflow.gd
+	update_script_paths_documentation: step 31: PressLine.gd
+	update_script_paths_documentation: step 32: Prologue.gd
+	update_script_paths_documentation: step 33: RelayGallery.gd
+	update_script_paths_documentation: step 34: RelayRules.gd
+	update_script_paths_documentation: step 35: Scenes.gd
+	update_script_paths_documentation: step 36: SetPiece.gd
+	update_script_paths_documentation: step 37: Vignettes.gd
+	update_script_paths_documentation: step 38: Wings.gd
+	update_script_paths_documentation: step 39: AdaptiveController.gd
+	update_script_paths_documentation: step 40: Benchmark.gd
+	update_script_paths_documentation: step 41: GraphicsPresets.gd
+	update_script_paths_documentation: step 42: HardwareProfile.gd
+	update_script_paths_documentation: step 43: FxButton.gd
+	update_script_paths_documentation: step 44: Gauge.gd
+	update_script_paths_documentation: step 45: LogoMark.gd
+	update_script_paths_documentation: step 46: ObjectiveTag.gd
+	update_script_paths_documentation: step 47: Plate.gd
+	update_script_paths_documentation: step 48: PromptBar.gd
+	update_script_paths_documentation: step 49: Stamp.gd
+	update_script_paths_documentation: step 50: Toast.gd
+	update_script_paths_documentation: step 51: TransitionCard.gd
+	update_script_paths_documentation: step 52: JournalScreen.gd
+	update_script_paths_documentation: step 53: SettingsScreen.gd
+	update_script_paths_documentation: step 54: TitleScreen.gd
+	update_script_paths_documentation: step 55: Tokens.gd
+	update_script_paths_documentation: step 56: Cinematic.gd
+	update_script_paths_documentation: step 57: Diorama.gd
+	update_script_paths_documentation: step 58: Director.gd
+	update_script_paths_documentation: step 59: HudDraw.gd
+	update_script_paths_documentation: step 60: JournalMap.gd
+	update_script_paths_documentation: step 61: Menus.gd
+	update_script_paths_documentation: step 62: UI.gd
+	update_script_paths_documentation: step 63: Architecture.gd
+	update_script_paths_documentation: step 64: Gate.gd
+	update_script_paths_documentation: step 65: Impact.gd
+	update_script_paths_documentation: step 66: Interactable.gd
+	update_script_paths_documentation: step 67: Level.gd
+	update_script_paths_documentation: step 68: Mats.gd
+	update_script_paths_documentation: step 69: Models.gd
+	update_script_paths_documentation: step 70: PipeNetwork.gd
+	update_script_paths_documentation: step 71: WaterBody.gd
+	update_script_paths_documentation: step 72: WaterFX.gd
+	update_script_paths_documentation: step 73: Main.gd
+SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)
+          at: GDScript::reload (res://tests/AudioRuntimeCheck.gd:130)
+SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)
+          at: GDScript::reload (res://tests/AudioRuntimeCheck.gd:186)
+ERROR: Failed to load script "res://tests/AudioRuntimeCheck.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+	update_script_paths_documentation: step 74: AudioRuntimeCheck.gd
+	update_script_paths_documentation: step 75: Bench.gd
+	update_script_paths_documentation: step 76: Capture.gd
+	update_script_paths_documentation: step 77: Cine.gd
+	update_script_paths_documentation: step 78: Combat.gd
+	update_script_paths_documentation: step 79: Enjoyment.gd
+	update_script_paths_documentation: step 80: Expansion.gd
+	update_script_paths_documentation: step 81: Look.gd
+	update_script_paths_documentation: step 82: OcclusionCheck.gd
+	update_script_paths_documentation: step 83: Overhaul.gd
+	update_script_paths_documentation: step 84: Pass2.gd
+	update_script_paths_documentation: step 85: PerfSystems.gd
+	update_script_paths_documentation: step 86: Playthrough.gd
+	update_script_paths_documentation: step 87: SaveCompat.gd
+	update_script_paths_documentation: step 88: SetPieces.gd
+	update_script_paths_documentation: step 89: Shots.gd
+	update_script_paths_documentation: step 90: Systems.gd
+	update_script_paths_documentation: step 91: UICheck.gd
+	update_script_paths_documentation: step 92: UIShots.gd
+	update_script_paths_documentation: step 93: Viewer.gd
+	update_script_paths_documentation: step 94: Wings2.gd
+	update_script_paths_documentation: step 95: WingShots.gd
+	update_script_paths_documentation: step 96: build_theme.gd
+	update_script_paths_documentation: step 97: verify_package.gd
+update_script_paths_documentation: end
+update_scene_groups: begin: Updating Scene Groups steps: 34
+	update_scene_groups: step 0: Main.tscn
+	update_scene_groups: step 1: AudioRuntimeCheck.tscn
+	update_scene_groups: step 2: Bench.tscn
+	update_scene_groups: step 3: Capture.tscn
+	update_scene_groups: step 4: Cine.tscn
+	update_scene_groups: step 5: Combat.tscn
+	update_scene_groups: step 6: Enjoyment.tscn
+	update_scene_groups: step 7: Expansion.tscn
+	update_scene_groups: step 8: Look.tscn
+	update_scene_groups: step 9: OcclusionCheck.tscn
+	update_scene_groups: step 10: Overhaul.tscn
+	update_scene_groups: step 11: Pass2.tscn
+	update_scene_groups: step 12: PerfSystems.tscn
+	update_scene_groups: step 13: Playthrough.tscn
+	update_scene_groups: step 14: SaveCompat.tscn
+	update_scene_groups: step 15: SetPieces.tscn
+	update_scene_groups: step 16: Shots.tscn
+	update_scene_groups: step 17: Systems.tscn
+	update_scene_groups: step 18: UICheck.tscn
+	update_scene_groups: step 19: UIShots.tscn
+	update_scene_groups: step 20: Viewer.tscn
+	update_scene_groups: step 21: Wings2.tscn
+	update_scene_groups: step 22: WingShots.tscn
+	update_scene_groups: step 23: choir.glb
+	update_scene_groups: step 24: dot.glb
+	update_scene_groups: step 25: hand.glb
+	update_scene_groups: step 26: kit.glb
+	update_scene_groups: step 27: knuckler.glb
+	update_scene_groups: step 28: listener.glb
+	update_scene_groups: step 29: morrow.glb
+	update_scene_groups: step 30: pip.glb
+	update_scene_groups: step 31: ragpicker.glb
+	update_scene_groups: step 32: undertone.glb
+	update_scene_groups: step 33: vale.glb
+update_scene_groups: end
+reimport: begin: (Re)Importing Assets steps: 521
+	reimport: step 0: Executing post-reimport operations...
+reimport: end
+loading_editor_layout: begin: Loading editor steps: 5
+	loading_editor_layout: step 0: Loading editor layout...
+loading_editor_layout: end
