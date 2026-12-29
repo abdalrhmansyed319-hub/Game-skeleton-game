@@ -41,6 +41,18 @@ func _ready() -> void:
 func playing() -> bool:
 	return _playing
 
+## Keep the pointer mode in step with what is currently interactive. While the shift is
+## running and nothing is covering the screen (modal, story card, in-engine cutscene)
+## the mouse must be captured from the very first frame, so the player can look around
+## immediately. Overlays release the capture so the pointer stays usable for clicks and
+## keyboard navigation; the next frame re-captures once they close.
+func _sync_mouse() -> void:
+	var want_capture: bool = _playing and not UI.modal_open() and not UI.cine.visible \
+		and not UI.directing() and not get_tree().paused
+	var want := Input.MOUSE_MODE_CAPTURED if want_capture else Input.MOUSE_MODE_VISIBLE
+	if Input.mouse_mode != want:
+		Input.mouse_mode = want
+
 func _on_settings() -> void:
 	if level and level.env:
 		Settings.apply_env(level.env)
@@ -233,6 +245,7 @@ func show_credits() -> void:
 		UI.button(box, "Quit to title", func(): to_title()))
 
 func _process(_delta: float) -> void:
+	_sync_mouse()
 	var show := false
 	if _playing and level and level.player and level.marker != Vector3.INF:
 		var cam := get_viewport().get_camera_3d()
