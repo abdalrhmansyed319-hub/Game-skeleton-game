@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: runtime-audio-verification
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   godot-runtime:
@@ -92,18 +92,19 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          xvfb-run -a -s '-screen 0 1600x900x24' "$GODOT" \
-            --path godot --audio-driver ALSA --rendering-method gl_compatibility \
-            --fixed-fps 60 res://tests/UICheck.tscn 2>&1 | tee "$RUNNER_TEMP/UICheck.log"
+          timeout 180s "$GODOT" \
+            --headless --path godot --audio-driver Dummy --fixed-fps 60 \
+            res://tests/UICheck.tscn 2>&1 | tee "$RUNNER_TEMP/UICheck.log"
 
       - name: Run recorded-audio runtime checks
+        if: always()
         env:
           GODOT: ${{ runner.temp }}/godot/Godot_v4.4.1-stable_linux.x86_64
           LSB_RUNTIME_REPORT: ${{ runner.temp }}/runtime_audio_verification.json
         shell: bash
         run: |
           set -o pipefail
-          xvfb-run -a -s '-screen 0 1600x900x24' "$GODOT" \
+          timeout 240s xvfb-run -a -s '-screen 0 1600x900x24' "$GODOT" \
             --path godot --audio-driver ALSA --rendering-method gl_compatibility \
             --disable-vsync res://tests/AudioRuntimeCheck.tscn 2>&1 | tee "$RUNNER_TEMP/AudioRuntimeCheck.log"
 
