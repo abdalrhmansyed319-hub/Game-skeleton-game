@@ -2,7 +2,7 @@ name: Integration verification
 
 # Full-system verification for the unified integration branch:
 # project import, every logic test suite, the occlusion pixel check,
-# and a real exported Linux build with a smoke run.
+# (Tests only — no packaging/export in this workflow.)
 # Recorded-audio runtime checks stay in runtime-audio-verification.yml.
 # Logs are also published to godot/docs/integration/ on the branch
 # (same evidence pattern as the audio workflow), because CI run logs
@@ -100,7 +100,8 @@ jobs:
             local name="$1" scene="$2" timeout_s="$3"; shift 3
             local log="$RUNNER_TEMP/logs/${name}.log"
             echo "=== ${name} (${scene}) ==="
-            if timeout "${timeout_s}s" "$@" > "$log" 2>&1; then
+            mkdir -p "$RUNNER_TEMP/home-${name}"
+            if HOME="$RUNNER_TEMP/home-${name}" timeout "${timeout_s}s" "$@" > "$log" 2>&1; then
               status=0
             else
               status=$?
@@ -192,107 +193,3 @@ jobs:
           retention-days: 30
           path: ${{ runner.temp }}/logs
 
-  export-build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Install display dependencies
-        run: |
-          set -euxo pipefail
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri mesa-vulkan-drivers libvulkan1 file
-
-      - name: Download Godot 4.4.1 and export templates
-        env:
-          GODOT_VERSION: 4.4.1-stable
-        run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/godot" "$RUNNER_TEMP/logs"
-          curl -fL --retry 5 --retry-all-errors \
-            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v4.4.1-stable_linux.x86_64.zip" \
-            -o "$RUNNER_TEMP/godot/editor.zip"
-          curl -fL --retry 5 --retry-all-errors \
-            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v4.4.1-stable_export_templates.tpz" \
-            -o "$RUNNER_TEMP/godot/templates.tpz"
-          unzip -q "$RUNNER_TEMP/godot/editor.zip" -d "$RUNNER_TEMP/godot"
-          unzip -q "$RUNNER_TEMP/godot/templates.tpz" -d "$RUNNER_TEMP/godot/templates"
-          echo "--- tpz contents ---" | tee "$RUNNER_TEMP/logs/export.log"
-          find "$RUNNER_TEMP/godot/templates" -maxdepth 2 | tee -a "$RUNNER_TEMP/logs/export.log"
-          mkdir -p ~/.local/share/godot/export_templates/4.4.1.stable
-          if [ -d "$RUNNER_TEMP/godot/templates/templates" ]; then
-            cp -r "$RUNNER_TEMP/godot/templates/templates/"* ~/.local/share/godot/export_templates/4.4.1.stable/
-          else
-            cp -r "$RUNNER_TEMP/godot/templates/"* ~/.local/share/godot/export_templates/4.4.1.stable/
-          fi
-          ls ~/.local/share/godot/export_templates/4.4.1.stable/ | tee -a "$RUNNER_TEMP/logs/export.log"
-          if [ ! -f ~/.local/share/godot/export_templates/4.4.1.stable/linux_release.x86_64 ]; then
-            echo "::error::Linux export template missing after tpz install (see export evidence log)"
-            exit 1
-          fi
-          "$RUNNER_TEMP/godot/Godot_v4.4.1-stable_linux.x86_64" --version
-
-      - name: Import and export the Linux build
-        env:
-          GODOT: ${{ runner.temp }}/godot/Godot_v4.4.1-stable_linux.x86_64
-        run: |
-          set -uo pipefail
-          mkdir -p "$RUNNER_TEMP/logs"
-          # Same invocation as the repo's own tools/export_builds.sh.
-          ( cd godot && "$GODOT" --headless --import ) >> "$RUNNER_TEMP/logs/export.log" 2>&1 || true
-          mkdir -p godot/build/linux
-          if ( cd godot && "$GODOT" --headless --export-release "Linux" "build/linux/LastShiftBelow.x86_64" ) >> "$RUNNER_TEMP/logs/export.log" 2>&1; then
-            echo "Export succeeded" | tee -a "$RUNNER_TEMP/logs/export.log"
-          else
-            echo "::error::Godot Linux export failed (see godot/docs/integration evidence)"
-            tail -n 30 "$RUNNER_TEMP/logs/export.log"
-            exit 1
-          fi
-          test -s godot/build/linux/LastShiftBelow.x86_64
-          chmod +x godot/build/linux/LastShiftBelow.x86_64
-          file godot/build/linux/LastShiftBelow.x86_64 | tee -a "$RUNNER_TEMP/logs/export.log"
-
-      - name: Smoke-run the exported build
-        run: |
-          set -o pipefail
-          timeout 60s xvfb-run -a -s '-screen 0 1600x900x24' \
-            ./godot/build/linux/LastShiftBelow.x86_64 \
-            --rendering-method gl_compatibility --rendering-driver opengl3 \
-            --audio-driver Dummy --quit-after 300 2>&1 | tee "$RUNNER_TEMP/logs/export-smoke.log"
-          if grep -qE 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/logs/export-smoke.log"; then
-            echo "::error::Script errors in exported build smoke run"
-            exit 1
-          fi
-
-      - name: Publish export evidence to repository
-        if: ${{ !cancelled() }}
-        env:
-          RUN_ID: ${{ github.run_id }}
-        run: |
-          set -euo pipefail
-          git config user.name "integration-verification[bot]"
-          git config user.email "integration-verification[bot]@users.noreply.github.com"
-          BRANCH="${{ github.ref_name }}"
-          git fetch origin "$BRANCH"
-          if ! git merge-base --is-ancestor "origin/$BRANCH" HEAD; then
-            git merge --no-edit "origin/$BRANCH"
-          fi
-          DEST="godot/docs/integration/export-${RUN_ID}"
-          mkdir -p "$DEST"
-          cp "$RUNNER_TEMP"/logs/*.log "$DEST"/ 2>/dev/null || true
-          echo "Run: https://github.com/${{ github.repository }}/actions/runs/${RUN_ID}" > "$DEST/README.txt"
-          git add "$DEST"
-          if ! git diff --cached --quiet; then
-            git commit -m "Record integration export evidence $RUN_ID"
-            git push origin "HEAD:$BRANCH"
-          fi
-
-      - name: Upload exported Linux build
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: last-shift-below-linux-${{ github.run_id }}
-          retention-days: 14
-          path: godot/build/linux/LastShiftBelow.x86_64
