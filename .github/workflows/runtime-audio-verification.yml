@@ -174,18 +174,26 @@ jobs:
           RUN_ID: ${{ github.run_id }}
         run: |
           set -euo pipefail
+          git config user.name "runtime-audio-verification[bot]"
+          git config user.email "runtime-audio-verification[bot]@users.noreply.github.com"
+          BRANCH="${{ github.ref_name }}"
+          # Another commit may have been pushed while this job was running.
+          # Bring that commit in before publishing so the evidence push remains
+          # a fast-forward instead of overwriting or rejecting the branch update.
+          git fetch origin "$BRANCH"
+          if ! git merge-base --is-ancestor "origin/$BRANCH" HEAD; then
+            git merge --no-edit "origin/$BRANCH"
+          fi
           mkdir -p godot/docs/audio/runtime
           for file in godot-import.log UICheck.log AudioRuntimeCheck.log runtime_audio_verification.json pcm_capture.json; do
             if [ -f "$RUNNER_TEMP/$file" ]; then
               cp "$RUNNER_TEMP/$file" "godot/docs/audio/runtime/$file"
             fi
           done
-          git config user.name "runtime-audio-verification[bot]"
-          git config user.email "runtime-audio-verification[bot]@users.noreply.github.com"
           git add godot/docs/audio/runtime
           if ! git diff --cached --quiet; then
             git commit -m "Record runtime audio evidence $RUN_ID"
-            git push origin "HEAD:${{ github.ref_name }}"
+            git push origin "HEAD:$BRANCH"
           fi
 
       - name: Inspect runtime logs
