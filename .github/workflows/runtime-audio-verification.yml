@@ -42,24 +42,24 @@ jobs:
             "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/${GODOT_ASSET}" \
             -o "$RUNNER_TEMP/godot/${GODOT_ASSET}"
           python3 - <<'PY'
-import hashlib
-import os
-from pathlib import Path
-root = Path(os.environ['RUNNER_TEMP']) / 'godot'
-name = os.environ['GODOT_ASSET']
-expected = None
-for line in (root / 'SHA512-SUMS.txt').read_text().splitlines():
-    fields = line.split(maxsplit=1)
-    if len(fields) == 2 and fields[1].replace('\\', '') == name:
-        expected = fields[0]
-        break
-if expected is None:
-    raise SystemExit(f'No official SHA-512 entry for {name}')
-actual = hashlib.sha512((root / name).read_bytes()).hexdigest()
-if actual != expected:
-    raise SystemExit(f'Godot checksum mismatch: expected {expected}, got {actual}')
-print(f'Verified official Godot asset SHA-512: {actual}')
-PY
+          import hashlib
+          import os
+          from pathlib import Path
+          root = Path(os.environ['RUNNER_TEMP']) / 'godot'
+          name = os.environ['GODOT_ASSET']
+          expected = None
+          for line in (root / 'SHA512-SUMS.txt').read_text().splitlines():
+              fields = line.split(maxsplit=1)
+              if len(fields) == 2 and fields[1].replace('\\', '') == name:
+                  expected = fields[0]
+                  break
+          if expected is None:
+              raise SystemExit(f'No official SHA-512 entry for {name}')
+          actual = hashlib.sha512((root / name).read_bytes()).hexdigest()
+          if actual != expected:
+              raise SystemExit(f'Godot checksum mismatch: expected {expected}, got {actual}')
+          print(f'Verified official Godot asset SHA-512: {actual}')
+          PY
           unzip -q "$RUNNER_TEMP/godot/${GODOT_ASSET}" -d "$RUNNER_TEMP/godot"
           "$RUNNER_TEMP/godot/Godot_v4.4.1-stable_linux.x86_64" --version
 
@@ -112,38 +112,38 @@ PY
           CAPTURE: ${{ runner.temp }}/lsb-audio.raw
         run: |
           python3 - <<'PY'
-import array
-import json
-import os
-from pathlib import Path
-root = Path(os.environ['RUNNER_TEMP'])
-results = {}
-for name in ('godot-import.log', 'UICheck.log', 'AudioRuntimeCheck.log'):
-    path = root / name
-    text = path.read_text(errors='replace') if path.exists() else ''
-    results[name] = {
-        'script_errors': [line for line in text.splitlines() if 'SCRIPT ERROR' in line or 'Parse Error' in line],
-        'godot_errors': [line for line in text.splitlines() if line.startswith('ERROR:')],
-    }
-    print(name, json.dumps(results[name], indent=2))
-capture = Path(os.environ['CAPTURE'])
-if capture.exists():
-    data = capture.read_bytes()
-    samples = array.array('h')
-    samples.frombytes(data[:len(data) - (len(data) % 2)])
-    nonzero = sum(sample != 0 for sample in samples)
-    peak = max((abs(sample) for sample in samples), default=0)
-    results['pcm_capture'] = {'bytes': len(data), 'samples': len(samples), 'nonzero_samples': nonzero, 'peak_abs': peak}
-    print('PCM capture:', json.dumps(results['pcm_capture'], indent=2))
-    (root / 'pcm_capture.json').write_text(json.dumps(results['pcm_capture'], indent=2) + '\n')
-else:
-    results['pcm_capture'] = {'error': 'capture file was not created'}
-    print('PCM capture was not created')
-(root / 'runtime_log_audit.json').write_text(json.dumps(results, indent=2) + '\n')
-for name, result in results.items():
-    if name.endswith('.log') and (result['script_errors'] or result['godot_errors']):
-        raise SystemExit(f'Godot errors found in {name}')
-PY
+          import array
+          import json
+          import os
+          from pathlib import Path
+          root = Path(os.environ['RUNNER_TEMP'])
+          results = {}
+          for name in ('godot-import.log', 'UICheck.log', 'AudioRuntimeCheck.log'):
+              path = root / name
+              text = path.read_text(errors='replace') if path.exists() else ''
+              results[name] = {
+                  'script_errors': [line for line in text.splitlines() if 'SCRIPT ERROR' in line or 'Parse Error' in line],
+                  'godot_errors': [line for line in text.splitlines() if line.startswith('ERROR:')],
+              }
+              print(name, json.dumps(results[name], indent=2))
+          capture = Path(os.environ['CAPTURE'])
+          if capture.exists():
+              data = capture.read_bytes()
+              samples = array.array('h')
+              samples.frombytes(data[:len(data) - (len(data) % 2)])
+              nonzero = sum(sample != 0 for sample in samples)
+              peak = max((abs(sample) for sample in samples), default=0)
+              results['pcm_capture'] = {'bytes': len(data), 'samples': len(samples), 'nonzero_samples': nonzero, 'peak_abs': peak}
+              print('PCM capture:', json.dumps(results['pcm_capture'], indent=2))
+              (root / 'pcm_capture.json').write_text(json.dumps(results['pcm_capture'], indent=2) + '\n')
+          else:
+              results['pcm_capture'] = {'error': 'capture file was not created'}
+              print('PCM capture was not created')
+          (root / 'runtime_log_audit.json').write_text(json.dumps(results, indent=2) + '\n')
+          for name, result in results.items():
+              if name.endswith('.log') and (result['script_errors'] or result['godot_errors']):
+                  raise SystemExit(f'Godot errors found in {name}')
+          PY
 
       - name: Upload runtime evidence
         if: always()
