@@ -79,7 +79,7 @@ jobs:
           set -o pipefail
           xvfb-run -a -s '-screen 0 1600x900x24' "$GODOT" \
             --path godot --editor --import --rendering-method gl_compatibility \
-            --audio-driver Dummy 2>&1 | tee "$RUNNER_TEMP/godot-import.log"
+            --rendering-driver opengl3 --audio-driver Dummy 2>&1 | tee "$RUNNER_TEMP/godot-import.log"
 
       - name: Start PulseAudio null sink
         run: |
@@ -126,7 +126,7 @@ jobs:
           set +e
           xvfb-run -a -s '-screen 0 1600x900x24' "$GODOT" \
             --path godot --audio-driver PulseAudio --rendering-method gl_compatibility \
-            --disable-vsync --quit-after 12000 res://tests/AudioRuntimeCheck.tscn 2>&1 | tee "$RUNNER_TEMP/AudioRuntimeCheck.log"
+            --rendering-driver opengl3 --disable-vsync --quit-after 12000 res://tests/AudioRuntimeCheck.tscn 2>&1 | tee "$RUNNER_TEMP/AudioRuntimeCheck.log"
           status=${PIPESTATUS[0]}
           kill "$capture_pid" 2>/dev/null || true
           wait "$capture_pid" 2>/dev/null || true

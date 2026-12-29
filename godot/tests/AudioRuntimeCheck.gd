@@ -540,8 +540,8 @@ func finish() -> void:
 		"loaded_clips": _loaded_clips,
 		"clip_failures": _clip_failures,
 		"sections": _sections,
-		"executed": "Godot import/load, Sfx playback state, UI dialogue, dynamic/optional resolution, pause/resume, settings, cinematics, director, and scene changes",
-		"not_proven": "No human listening test; playback state and stream routing are not proof of audible speaker output.",
+		"executed": "Godot import/load, Sfx playback state, UI dialogue, real combined-sequence finished signal, dynamic/optional lines, pause/resume, settings, cinematics, director, scene changes, and PulseAudio monitor capture",
+		"not_proven": "No human listening test; measured PCM confirms non-silent output for the representative segment, not subjective quality or audibility of every clip.",
 	}
 	if _report_path != "":
 		var f := FileAccess.open(_report_path, FileAccess.WRITE)
