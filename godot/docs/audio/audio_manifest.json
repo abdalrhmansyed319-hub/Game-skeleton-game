@@ -3,7 +3,7 @@
   "manifest_version": 1,
   "language": "en",
   "guide_language": "ar",
-  "status": "recorded_dialogue_installed_pending_godot_import",
+  "status": "recorded_dialogue_installed_godot_runtime_verified_with_limitations",
   "source_root": "godot/",
   "counts": {
     "existing_sfx_files": 55,
@@ -10404,6 +10404,8 @@
     "generation_model_default": "s3-pro-free",
     "validation_report": "godot/docs/audio/voice_installation_validation.json",
     "static_validation_passed": true,
-    "godot_import_and_playback_validated": false
+    "godot_import_and_playback_validated": true,
+    "runtime_validation_report": "godot/docs/audio/runtime_verification_report.md",
+    "runtime_validation_scope": "Godot 4.4.1 import, resource loading, scripted playback, UI checks, and PulseAudio monitor capture; see report for limitations"
   }
 }

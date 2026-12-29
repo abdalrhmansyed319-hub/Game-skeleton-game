@@ -1,6 +1,6 @@
 {
   "date_utc": "2026-12-29",
-  "status": "static_validation_passed_godot_import_and_playback_pending",
+  "status": "static_and_godot_runtime_validation_passed_with_listed_limitations",
   "archive": {
     "file": "google_drive/Last_Shift_Below_VoiceFiles_FINAL.zip",
     "sha256": "3660dbf43ddf08c8db1c377403a02cef6e9d3f82a52793cffc1396c4ddee6bfe",
@@ -33,7 +33,7 @@
     "uid_round_trip_verified": 395,
     "uid_collisions_across_project": 0,
     "voice_catalogue_script_uid_added": true,
-    "note": "This is source-level validation of sidecars, not a Godot editor import."
+    "note": "UID sidecars were statically checked; the final Godot editor import also completed. UID cache behavior was not separately asserted."
   },
   "static_checks": {
     "gdtoolkit_parser": "All 95 GDScript files under scripts/ and tests/ parsed successfully.",
@@ -54,10 +54,34 @@
     "note": "Installed OGG files are recognized by the batch helper, so a dry run requests zero clips. No API key is stored in this report."
   },
   "not_yet_validated": [
-    "Godot editor import and UID cache regeneration",
-    "actual AudioStreamOggVorbis loading and audible playback",
-    "subtitle timing against real audio",
-    "pause/resume and skip behavior in the running game",
-    "full UICheck.gd runtime test"
-  ]
+    "Human audible listening on physical output devices",
+    "End-to-end playback of every one of the 395 clips (all were loaded; scenario clips were played)",
+    "Full manual playthrough of every chapter, ending, and cinematic",
+    "Automatic JournalScreen optional-narration UI integration (no caller found); explicit allow_optional playback of journal_01 was tested",
+    "System TTS fallback because the runner lacks the speech-dispatcher library",
+    "Forward Plus rendering and physical audio hardware; tests used OpenGL Compatibility and a PulseAudio null sink"
+  ],
+  "runtime_validation": {
+    "report": "godot/docs/audio/runtime_verification_report.md",
+    "godot_version": "4.4.1-stable (official)",
+    "editor_import": "passed with no ERROR or SCRIPT ERROR in final import log",
+    "ui_check": {
+      "checks": 229,
+      "failures": 0
+    },
+    "audio_runtime": {
+      "checks": 529,
+      "failures": 0,
+      "loaded_ogg": 395,
+      "required_ogg": 386,
+      "optional_ogg": 9
+    },
+    "pcm_monitor": {
+      "nonzero_samples": 14970,
+      "samples": 16384,
+      "peak_abs": 4082,
+      "rms": 1058.745693834864
+    },
+    "human_listening_test": false
+  }
 }
