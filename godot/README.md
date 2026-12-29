@@ -99,6 +99,8 @@ godot --headless --fixed-fps 60 --path . res://tests/SetPieces.tscn
 godot --headless --fixed-fps 60 --path . res://tests/Wings2.tscn     # the three designed rooms
 godot --headless --fixed-fps 60 --path . res://tests/Enjoyment.tscn    # combat openings, feedback
 godot --headless --fixed-fps 60 --path . res://tests/Pass2.tscn        # visible openings, Pip, finale relay
+godot --headless --fixed-fps 60 --path . res://tests/SaveCompat.tscn   # saves and settings from earlier builds
+godot --headless --fixed-fps 60 --path . res://tests/PerfSystems.tscn  # adaptive graphics
 godot --path . res://tests/Look.tscn -- /some/folder street:i4:start vale:ch4:scene:vale:0
 godot --path . res://tests/Shots.tscn -- /some/folder               # screenshots
 ```
