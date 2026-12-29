@@ -141,8 +141,16 @@ jobs:
           if [ -n "$MODEL" ]; then
             args+=(--model "$MODEL")
           fi
-          printf '::notice::Fish Audio args limit=%s resume=%s all=%s\n' "$LIMIT" "$RESUME" "$ALL"
-          python godot/tools/fish_audio_batch.py --check "${args[@]}"
+          set +e
+          output="$(python godot/tools/fish_audio_batch.py "${args[@]}" 2>&1)"
+          status=$?
+          if [ "$status" -eq 0 ]; then
+            printf '%s\n' "$output"
+            exit 0
+          fi
+          safe_details="$(printf '%s\n' "$output" | head -n 12 | sed -E 's/[A-Za-z0-9_-]{24,}/[redacted]/g; s/%/%25/g; s/\r/ /g' | tr '\n' ' ' | cut -c1-1500 || true)"
+          printf '::error::Fish Audio generation failed (status %s): %s\n' "$status" "$safe_details"
+          exit "$status"
 
       - name: Upload audio and checkpoint
         if: always()
@@ -153,3 +161,4 @@ jobs:
             godot/assets/audio/voice/
             godot/docs/audio/.fish_audio_state.json
           if-no-files-found: ignore
+          include-hidden-files: true
