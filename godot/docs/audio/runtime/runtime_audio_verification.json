@@ -1,0 +1,40 @@
+{
+	"audio_mix_rate": 44100.0,
+	"audio_output_device": "Default",
+	"checks": 518,
+	"clip_failures": [],
+	"display_server": "X11",
+	"engine_version": "4.4.1-stable (official)",
+	"executed": "Godot import/load, Sfx playback state, UI dialogue, dynamic/optional resolution, pause/resume, settings, cinematics, director, and scene changes",
+	"failures": 5,
+	"loaded_clips": 395,
+	"not_proven": "No human listening test; playback state and stream routing are not proof of audible speaker output.",
+	"optional_clips": 9,
+	"required_clips": 386,
+	"sections": {
+		"Cinematics, director and scene changes": {
+			"checks": 486,
+			"failures": 3
+		},
+		"Dynamic and optional recorded lines": {
+			"checks": 437,
+			"failures": 1
+		},
+		"Godot import recognition": {
+			"checks": 2,
+			"failures": 0
+		},
+		"Pause, resume, menus and settings": {
+			"checks": 474,
+			"failures": 1
+		},
+		"UI dialogue transitions": {
+			"checks": 426,
+			"failures": 1
+		},
+		"Voice bus, volume, mute and replacement": {
+			"checks": 401,
+			"failures": 0
+		}
+	}
+}
