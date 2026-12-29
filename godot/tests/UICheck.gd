@@ -187,7 +187,7 @@ func _run() -> void:
 	check(root.msaa_3d == Viewport.MSAA_DISABLED and is_equal_approx(root.scaling_3d_scale, 0.75), "Low preset reaches the viewport")
 	check(not main.level.env.volumetric_fog_enabled and not main.level.env.ssao_enabled, "Low preset reaches the environment")
 	Settings.apply_preset(3)    # High, the original look
-	check(root.msaa_3d == Viewport.MSAA_2X and main.level.env.ssr_enabled, "High preset applies")
+	check(root.msaa_3d == Viewport.MSAA_2X and main.level.env.ssr_enabled == Perf.forward_plus(), "High preset applies")
 	Settings.set_v("sfx", 0.5)
 	check(absf(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("SFX")) - linear_to_db(0.5)) < 0.1, "effects volume drives its bus")
 	Settings.set_v("ambience", 0.0)
@@ -198,6 +198,7 @@ func _run() -> void:
 	Settings.values["sfx"] = 1.0
 	Settings.load_settings()
 	check(is_equal_approx(Settings.values["sfx"], saved["sfx"]) and is_equal_approx(Settings.values["ui_scale"], 1.2), "settings persist")
+	await frames(3)
 	await click("Controls")
 	var page: Control = UI.screens.get_child(UI.screens.get_child_count() - 1)
 	check(page.page == "Controls", "mouse click lands at UI scale 1.2 (page is %s)" % page.page)
