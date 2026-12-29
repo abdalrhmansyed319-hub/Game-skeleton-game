@@ -22,8 +22,14 @@ var _loaded_clips := 0
 var _required_clips := 0
 var _optional_clips := 0
 var _sections := {}
+var _active_section := ""
+var _section_start_checks := 0
+var _section_start_failures := 0
 var _report_path := ""
 var _original_values := {}
+var _capture_path := ""
+var _voice_capture_start := 0
+var _voice_capture_end := 0
 
 func check(ok: bool, what: String) -> void:
 	checks += 1
@@ -38,9 +44,21 @@ func frames(n: int) -> void:
 func seconds(value: float) -> void:
 	await get_tree().create_timer(value, true, false, true).timeout
 
+func _close_section() -> void:
+	if _active_section == "":
+		return
+	_sections[_active_section] = {
+		"checks": checks - _section_start_checks,
+		"failures": failures - _section_start_failures,
+	}
+	_active_section = ""
+
 func section(name: String) -> void:
+	_close_section()
+	_active_section = name
+	_section_start_checks = checks
+	_section_start_failures = failures
 	print("== ", name)
-	_sections[name] = {"checks": checks, "failures": failures}
 
 func active_voice_players() -> Array:
 	var result: Array = []
@@ -55,6 +73,16 @@ func silence_background() -> void:
 	Sfx.mood("")
 	for p in Sfx._pool:
 		p.stop()
+
+func capture_size() -> int:
+	if _capture_path == "" or not FileAccess.file_exists(_capture_path):
+		return 0
+	var f := FileAccess.open(_capture_path, FileAccess.READ)
+	if f == null:
+		return 0
+	var length := f.get_length()
+	f.close()
+	return length
 
 func stream_for_clip(clip_id: String) -> AudioStream:
 	var folder := "voice_optional" if clip_id in Catalogue.OPTIONAL_CLIPS else "voice"
@@ -75,28 +103,28 @@ func wait_for_stream_change(old_stream: AudioStream, timeout: float) -> bool:
 	return Sfx._voice.stream != old_stream
 
 func row_control(root: Node, label_text: String, control_type: String):
+	# Settings rows are direct HBox children. Do not match an ancestor row whose
+	# recursive descendants happen to contain the same label.
 	for row in root.find_children("*", "HBoxContainer", true, false):
-		var labels := row.find_children("*", "Label", true, false)
 		var matches := false
-		for label in labels:
-			if label.text == label_text:
+		for child in row.get_children():
+			if child is Label and child.text == label_text:
 				matches = true
 		if not matches:
 			continue
-		for control in row.find_children("*", control_type, true, false):
-			return control
+		for child in row.get_children():
+			if child.is_class(control_type):
+				return child
 	return null
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	for key in _original_values:
-		Settings.values[key] = _original_values[key]
-	Settings.changed.emit()
 	for p in FILES:
 		if FileAccess.file_exists(p):
 			_backup[p] = FileAccess.get_file_as_bytes(p)
 			DirAccess.remove_absolute(p)
 	_report_path = OS.get_environment("LSB_RUNTIME_REPORT")
+	_capture_path = OS.get_environment("LSB_AUDIO_CAPTURE")
 	for key in Settings.values:
 		_original_values[key] = Settings.values[key]
 	main = load("res://scenes/Main.tscn").instantiate()
@@ -209,12 +237,19 @@ func test_bus_and_playback() -> void:
 	var clip_id := str(entry.get("id", ""))
 	var expected := stream_for_clip(clip_id)
 	silence_background()
+	# Isolate the representative Voice segment from SFX and ambience in the
+	# PulseAudio monitor capture. The original settings are restored below.
+	Settings.values["sfx"] = 0.0
+	Settings.values["ambience"] = 0.0
+	Settings.changed.emit()
+	_voice_capture_start = capture_size()
 	var started := Sfx.play_dialogue(text, speaker)
 	check(started, "recorded dialogue starts through Sfx.play_dialogue")
 	check(Sfx._voice.playing, "recorded AudioStreamPlayer is playing")
 	check(Sfx._voice.stream == expected, "correct recording is assigned")
 	check(active_voice_players().size() == 1, "exactly one Voice player is active")
 	await seconds(0.2)
+	_voice_capture_end = capture_size()
 	check(Sfx._voice.playing, "recorded playback remains active after audio frames")
 
 	var second := {}
@@ -447,11 +482,14 @@ func finish() -> void:
 	UI.clear_dialogue()
 	get_tree().paused = false
 	silence_background()
+	_close_section()
 	var report := {
 		"engine_version": Engine.get_version_info().get("string", "unknown"),
 		"display_server": DisplayServer.get_name(),
 		"audio_output_device": str(AudioServer.get_output_device()),
 		"audio_mix_rate": AudioServer.get_mix_rate(),
+		"voice_capture_start_bytes": _voice_capture_start,
+		"voice_capture_end_bytes": _voice_capture_end,
 		"checks": checks,
 		"failures": failures,
 		"required_clips": _required_clips,

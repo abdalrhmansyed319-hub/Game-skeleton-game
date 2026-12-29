@@ -246,6 +246,7 @@ func _process(_delta: float) -> void:
 ## Stop both recorded dialogue and any system-TTS fallback before a line/scene
 ## changes. This prevents a previous character speaking over the next one.
 func stop_dialogue() -> void:
+	var had_system_voice := _system_text != ""
 	_voice_queue.clear()
 	_voice_duration = 0.0
 	_system_text = ""
@@ -254,7 +255,10 @@ func stop_dialogue() -> void:
 	if _voice != null:
 		_voice.stream_paused = false
 		_voice.stop()
-	if DisplayServer.get_name() != "headless":
+	# Linux TTS can report a null synth when no speech engine is installed.
+	# Only stop a fallback line that was actually started; recorded playback
+	# must not produce unrelated TTS errors on every stop/scene transition.
+	if had_system_voice and DisplayServer.get_name() != "headless":
 		DisplayServer.tts_stop()
 
 func _on_voice_finished() -> void:

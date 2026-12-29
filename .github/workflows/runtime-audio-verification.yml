@@ -35,7 +35,7 @@ jobs:
         run: |
           set -euxo pipefail
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri
+          sudo apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri pulseaudio pulseaudio-utils libpulse0
 
       - name: Download and verify Godot 4.4.1
         env:
@@ -79,6 +79,26 @@ jobs:
           set -euo pipefail
           "$GODOT" --headless --path godot --import 2>&1 | tee "$RUNNER_TEMP/godot-import.log"
 
+      - name: Start PulseAudio null sink
+        run: |
+          set -euxo pipefail
+          export XDG_RUNTIME_DIR=/tmp/lsb-pulse
+          mkdir -p "$XDG_RUNTIME_DIR"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          pulseaudio --daemonize=yes --exit-idle-time=-1
+          export PULSE_SERVER="unix:$XDG_RUNTIME_DIR/pulse/native"
+          echo "XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR" >> "$GITHUB_ENV"
+          echo "PULSE_SERVER=$PULSE_SERVER" >> "$GITHUB_ENV"
+          for attempt in {1..20}; do
+            if pactl info >/dev/null 2>&1; then
+              break
+            fi
+            sleep 0.25
+          done
+          pactl load-module module-null-sink sink_name=lsb_null
+          pactl set-default-sink lsb_null
+          pactl info
+
       - name: Run UICheck inside Godot
         env:
           GODOT: ${{ runner.temp }}/godot/Godot_v4.4.1-stable_linux.x86_64
@@ -94,12 +114,53 @@ jobs:
         env:
           GODOT: ${{ runner.temp }}/godot/Godot_v4.4.1-stable_linux.x86_64
           LSB_RUNTIME_REPORT: ${{ runner.temp }}/runtime_audio_verification.json
+          LSB_AUDIO_CAPTURE: ${{ runner.temp }}/lsb-audio.raw
         shell: bash
         run: |
           set -o pipefail
+          rm -f "$LSB_AUDIO_CAPTURE"
+          parec --device=lsb_null.monitor --format=s16le --rate=44100 --channels=2 > "$LSB_AUDIO_CAPTURE" &
+          capture_pid=$!
+          set +e
           xvfb-run -a -s '-screen 0 1600x900x24' "$GODOT" \
-            --path godot --audio-driver Dummy --rendering-method gl_compatibility \
+            --path godot --audio-driver PulseAudio --rendering-method gl_compatibility \
             --disable-vsync --quit-after 12000 res://tests/AudioRuntimeCheck.tscn 2>&1 | tee "$RUNNER_TEMP/AudioRuntimeCheck.log"
+          status=${PIPESTATUS[0]}
+          kill "$capture_pid" 2>/dev/null || true
+          wait "$capture_pid" 2>/dev/null || true
+          exit "$status"
+
+      - name: Analyze captured voice PCM
+        if: always()
+        env:
+          CAPTURE: ${{ runner.temp }}/lsb-audio.raw
+          REPORT: ${{ runner.temp }}/runtime_audio_verification.json
+        run: |
+          python3 - <<'PY'
+          import array
+          import json
+          import os
+          from pathlib import Path
+          capture = Path(os.environ['CAPTURE'])
+          report_path = Path(os.environ['REPORT'])
+          metrics = {'capture_exists': capture.exists()}
+          if capture.exists() and report_path.exists():
+              report = json.loads(report_path.read_text())
+              start = int(report.get('voice_capture_start_bytes', 0))
+              end = int(report.get('voice_capture_end_bytes', capture.stat().st_size))
+              data = capture.read_bytes()
+              segment = data[start:end] if end > start else data
+              samples = array.array('h')
+              samples.frombytes(segment[:len(segment) - (len(segment) % 2)])
+              nonzero = sum(sample != 0 for sample in samples)
+              peak = max((abs(sample) for sample in samples), default=0)
+              rms = (sum(sample * sample for sample in samples) / max(1, len(samples))) ** 0.5
+              metrics.update({'start_byte': start, 'end_byte': end, 'bytes': len(segment), 'samples': len(samples), 'nonzero_samples': nonzero, 'peak_abs': peak, 'rms': rms})
+          else:
+              metrics['error'] = 'capture or runtime report is missing'
+          Path(os.environ['RUNNER_TEMP'], 'pcm_capture.json').write_text(json.dumps(metrics, indent=2) + '\n')
+          print(json.dumps(metrics, indent=2))
+          PY
 
       - name: Publish runtime evidence to repository
         if: always()
@@ -108,7 +169,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p godot/docs/audio/runtime
-          for file in godot-import.log UICheck.log AudioRuntimeCheck.log runtime_audio_verification.json; do
+          for file in godot-import.log UICheck.log AudioRuntimeCheck.log runtime_audio_verification.json pcm_capture.json; do
             if [ -f "$RUNNER_TEMP/$file" ]; then
               cp "$RUNNER_TEMP/$file" "godot/docs/audio/runtime/$file"
             fi
@@ -143,6 +204,7 @@ jobs:
             ${{ runner.temp }}/UICheck.log
             ${{ runner.temp }}/AudioRuntimeCheck.log
             ${{ runner.temp }}/runtime_audio_verification.json
+            ${{ runner.temp }}/pcm_capture.json
             ${{ runner.temp }}/runtime_log_audit.txt
           if-no-files-found: ignore
           retention-days: 14
