@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: runtime-audio-verification
+  group: runtime-audio-verification-${{ github.run_id }}
   cancel-in-progress: true
 
 jobs:
