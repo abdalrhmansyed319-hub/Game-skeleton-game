@@ -1,7 +1,7 @@
 name: Fish Audio voices
 
 # Manual runs can consume Fish Audio API credit. Push runs verify only and never call TTS.
-# Requires a repository secret named FISH_API_KEY.
+# Requires a repository secret named FISH_API_KEY_2.
 on:
   workflow_dispatch:
     inputs:
@@ -79,13 +79,13 @@ jobs:
 
       - name: Validate configuration without network requests
         env:
-          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY_2 }}
         run: python godot/tools/fish_audio_batch.py --check
 
       - name: Verify Fish Audio account and selected voices
         if: ${{ github.event_name == 'push' || inputs.verify_only }}
         env:
-          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY_2 }}
         shell: bash
         run: |
           set +e
@@ -106,7 +106,7 @@ jobs:
       - name: Generate the requested batch
         if: ${{ github.event_name == 'workflow_dispatch' && !inputs.verify_only }}
         env:
-          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY_2 }}
           LIMIT: ${{ inputs.limit }}
           ALL: ${{ inputs.all }}
           PROFILE: ${{ inputs.profile }}
