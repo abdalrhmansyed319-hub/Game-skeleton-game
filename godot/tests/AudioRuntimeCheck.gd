@@ -419,7 +419,8 @@ func test_cinematics_and_scenes() -> void:
 	await frames(2)
 	var cards := Endings.opening()
 	UI.cine.play(cards)
-	await frames(3)
+	# play()/next() start their streams synchronously. Check before software
+	# rendering frames can take longer than a short recording.
 	check(UI.cine.visible and get_tree().paused, "story cards enter cinematic pause state")
 	check(Sfx._voice.playing, "story card starts recorded narration: " + voice_debug())
 	check(not Sfx._voice.stream_paused, "unpaused story card narration plays")
@@ -432,8 +433,8 @@ func test_cinematics_and_scenes() -> void:
 			check(Sfx._voice.stream == stream_for_clip(ids[0]), "opening card plays mapped recording")
 			check(active_voice_players().size() == 1, "opening card has one active voice: " + voice_debug())
 		UI.cine.next()
-		await frames(2)
 		card_count += 1
+	await frames(3)
 	check(not UI.cine.visible and not get_tree().paused, "finishing story cards restores game tree")
 	check(not Sfx._voice.playing, "finishing story cards stops dialogue")
 
