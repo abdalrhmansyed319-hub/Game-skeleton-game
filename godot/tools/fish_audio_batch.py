@@ -378,7 +378,7 @@ def main(argv: Optional[list[str]] = None) -> int:
             + (f" [{details['code']}]" if details.get("code") else "")
         )
         print(message)
-        print(f"::error ::{message}")
+        print(f"::error::{message}")
         return 1
 
     try:
@@ -394,7 +394,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                 )
                 print(message)
                 # GitHub annotations provide a safe, retrievable diagnostic without logs.
-                print(f"::error ::{message}")
+                print(f"::error::{message}")
                 return 1
 
         reconcile_existing_audio(clips, state, args.output_dir, args.state_file)
