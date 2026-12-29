@@ -5,10 +5,10 @@
 	"clip_failures": [],
 	"display_server": "X11",
 	"engine_version": "4.4.1-stable (official)",
-	"executed": "Godot import/load, Sfx playback state, UI dialogue, dynamic/optional resolution, pause/resume, settings, cinematics, director, and scene changes",
+	"executed": "Godot import/load, Sfx playback state, UI dialogue, real combined-sequence finished signal, dynamic/optional lines, pause/resume, settings, cinematics, director, scene changes, and PulseAudio monitor capture",
 	"failures": 0,
 	"loaded_clips": 395,
-	"not_proven": "No human listening test; playback state and stream routing are not proof of audible speaker output.",
+	"not_proven": "No human listening test; measured PCM confirms non-silent output for the representative segment, not subjective quality or audibility of every clip.",
 	"optional_clips": 9,
 	"required_clips": 386,
 	"sections": {
@@ -41,6 +41,6 @@
 			"failures": 0
 		}
 	},
-	"voice_capture_end_bytes": 1447936,
-	"voice_capture_start_bytes": 1419264
+	"voice_capture_end_bytes": 1093632,
+	"voice_capture_start_bytes": 1067008
 }
