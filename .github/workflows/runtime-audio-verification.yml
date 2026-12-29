@@ -4,6 +4,12 @@ name: Runtime audio verification
 # generates or regenerates recordings.
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - arena/19c57ff0-game-skeleton-game
+    paths:
+      - .github/workflows/runtime-audio-verification.yml
+      - godot/**
 
 permissions:
   contents: read
