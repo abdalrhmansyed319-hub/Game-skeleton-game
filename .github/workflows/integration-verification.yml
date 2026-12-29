@@ -4,6 +4,9 @@ name: Integration verification
 # project import, every logic test suite, the occlusion pixel check,
 # and a real exported Linux build with a smoke run.
 # Recorded-audio runtime checks stay in runtime-audio-verification.yml.
+# Logs are also published to godot/docs/integration/ on the branch
+# (same evidence pattern as the audio workflow), because CI run logs
+# and artifacts are not readable from every environment.
 on:
   workflow_dispatch: {}
   push:
@@ -15,7 +18,7 @@ on:
       - "godot/**"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: integration-verification-${{ github.ref }}
@@ -80,7 +83,7 @@ jobs:
             --path godot --editor --import --rendering-method gl_compatibility \
             --rendering-driver opengl3 --audio-driver Dummy 2>&1 | tee "$RUNNER_TEMP/logs/import.log"
           if grep -qE 'SCRIPT ERROR|Parse Error|Failed to load script' "$RUNNER_TEMP/logs/import.log"; then
-            echo "::error::Script errors during project import (see import.log artifact)"
+            echo "::error::Script errors during project import (see godot/docs/integration evidence)"
             exit 1
           fi
 
@@ -94,11 +97,10 @@ jobs:
           echo "|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
           failed=0
           run_suite() {
-            local name="$1" scene="$2" timeout_s="$3"
+            local name="$1" scene="$2" timeout_s="$3"; shift 3
             local log="$RUNNER_TEMP/logs/${name}.log"
             echo "=== ${name} (${scene}) ==="
-            if timeout "${timeout_s}s" "$GODOT" --headless --path godot --audio-driver Dummy \
-                 --fixed-fps 60 "$scene" > "$log" 2>&1; then
+            if timeout "${timeout_s}s" "$@" > "$log" 2>&1; then
               status=0
             else
               status=$?
@@ -109,26 +111,34 @@ jobs:
             if [ "$status" -ne 0 ] || ! echo "$line" | grep -qE ', 0 failures'; then
               result="FAIL (exit ${status})"
               failed=1
-              grep -E 'FAIL:|SCRIPT ERROR|ERROR:' "$log" | head -n 40 || true
+              echo "::error title=${name} suite failed::${line:-no checks line in log}"
+              grep -E 'FAIL:|SCRIPT ERROR' "$log" | head -n 25 | while IFS= read -r hit; do
+                echo "::error title=${name}::${hit}"
+              done
             fi
             echo "| ${name} | ${result} | ${line} |" >> "$GITHUB_STEP_SUMMARY"
             tail -n 3 "$log"
           }
-          run_suite Playthrough res://tests/Playthrough.tscn 900
-          run_suite Systems     res://tests/Systems.tscn     900
-          run_suite Combat      res://tests/Combat.tscn      600
-          run_suite Enjoyment   res://tests/Enjoyment.tscn   600
-          run_suite Overhaul    res://tests/Overhaul.tscn    600
-          run_suite Pass2       res://tests/Pass2.tscn       600
-          run_suite PerfSystems res://tests/PerfSystems.tscn 600
-          run_suite SaveCompat  res://tests/SaveCompat.tscn  600
-          run_suite SetPieces   res://tests/SetPieces.tscn   600
-          run_suite Wings2      res://tests/Wings2.tscn      600
-          run_suite Expansion   res://tests/Expansion.tscn   900
-          run_suite UICheck     res://tests/UICheck.tscn     600
+          G="$GODOT --path godot --audio-driver Dummy --fixed-fps 60"
+          run_suite Playthrough res://tests/Playthrough.tscn 900 $G --headless res://tests/Playthrough.tscn
+          run_suite Systems     res://tests/Systems.tscn     900 $G --headless res://tests/Systems.tscn
+          run_suite Combat      res://tests/Combat.tscn      600 $G --headless res://tests/Combat.tscn
+          run_suite Enjoyment   res://tests/Enjoyment.tscn   600 $G --headless res://tests/Enjoyment.tscn
+          run_suite Overhaul    res://tests/Overhaul.tscn    600 $G --headless res://tests/Overhaul.tscn
+          run_suite Pass2       res://tests/Pass2.tscn       600 $G --headless res://tests/Pass2.tscn
+          run_suite PerfSystems res://tests/PerfSystems.tscn 600 $G --headless res://tests/PerfSystems.tscn
+          run_suite SaveCompat  res://tests/SaveCompat.tscn  600 $G --headless res://tests/SaveCompat.tscn
+          run_suite SetPieces   res://tests/SetPieces.tscn   600 $G --headless res://tests/SetPieces.tscn
+          run_suite Wings2      res://tests/Wings2.tscn      600 $G --headless res://tests/Wings2.tscn
+          run_suite Expansion   res://tests/Expansion.tscn   900 $G --headless res://tests/Expansion.tscn
+          # UICheck drives real layout/rendering, so it runs windowed under Xvfb
+          # exactly like runtime-audio-verification.yml (229 checks there on the
+          # unified branch), not headless.
+          run_suite UICheck     res://tests/UICheck.tscn     600 xvfb-run -a -s '-screen 0 1600x900x24' $G --rendering-method gl_compatibility --rendering-driver opengl3 res://tests/UICheck.tscn
           exit "$failed"
 
       - name: Run occlusion pixel check
+        if: ${{ !cancelled() }}
         env:
           GODOT: ${{ runner.temp }}/godot/Godot_v4.4.1-stable_linux.x86_64
         run: |
@@ -139,15 +149,40 @@ jobs:
             res://tests/OcclusionCheck.tscn 2>&1 | tee "$RUNNER_TEMP/logs/OcclusionCheck.log"
 
       - name: Audit logs for script errors
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           found=0
+          : > "$RUNNER_TEMP/logs/script-error-audit.txt"
           for f in "$RUNNER_TEMP"/logs/*.log; do
             hits="$(grep -cE 'SCRIPT ERROR|Parse Error' "$f" || true)"
-            echo "$(basename "$f"): ${hits} script errors"
+            echo "$(basename "$f"): ${hits} script errors" | tee -a "$RUNNER_TEMP/logs/script-error-audit.txt"
             if [ "$hits" != "0" ]; then found=1; fi
           done
           exit "$found"
+
+      - name: Publish test evidence to repository
+        if: ${{ !cancelled() }}
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          git config user.name "integration-verification[bot]"
+          git config user.email "integration-verification[bot]@users.noreply.github.com"
+          BRANCH="${{ github.ref_name }}"
+          git fetch origin "$BRANCH"
+          if ! git merge-base --is-ancestor "origin/$BRANCH" HEAD; then
+            git merge --no-edit "origin/$BRANCH"
+          fi
+          DEST="godot/docs/integration/run-${RUN_ID}"
+          mkdir -p "$DEST"
+          cp "$RUNNER_TEMP"/logs/*.log "$RUNNER_TEMP"/logs/*.txt "$DEST"/ 2>/dev/null || true
+          echo "Run: https://github.com/${{ github.repository }}/actions/runs/${RUN_ID}" > "$DEST/README.txt"
+          echo "Commit: ${{ github.sha }}" >> "$DEST/README.txt"
+          git add "$DEST"
+          if ! git diff --cached --quiet; then
+            git commit -m "Record integration test evidence $RUN_ID"
+            git push origin "HEAD:$BRANCH"
+          fi
 
       - name: Upload test logs
         if: always()
@@ -175,7 +210,7 @@ jobs:
           GODOT_VERSION: 4.4.1-stable
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/godot"
+          mkdir -p "$RUNNER_TEMP/godot" "$RUNNER_TEMP/logs"
           curl -fL --retry 5 --retry-all-errors \
             "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v4.4.1-stable_linux.x86_64.zip" \
             -o "$RUNNER_TEMP/godot/editor.zip"
@@ -184,48 +219,80 @@ jobs:
             -o "$RUNNER_TEMP/godot/templates.tpz"
           unzip -q "$RUNNER_TEMP/godot/editor.zip" -d "$RUNNER_TEMP/godot"
           unzip -q "$RUNNER_TEMP/godot/templates.tpz" -d "$RUNNER_TEMP/godot/templates"
+          echo "--- tpz contents ---" | tee "$RUNNER_TEMP/logs/export.log"
+          find "$RUNNER_TEMP/godot/templates" -maxdepth 2 | tee -a "$RUNNER_TEMP/logs/export.log"
           mkdir -p ~/.local/share/godot/export_templates/4.4.1.stable
-          cp -r "$RUNNER_TEMP/godot/templates/templates/"* ~/.local/share/godot/export_templates/4.4.1.stable/
-          ls ~/.local/share/godot/export_templates/4.4.1.stable/ | head
+          if [ -d "$RUNNER_TEMP/godot/templates/templates" ]; then
+            cp -r "$RUNNER_TEMP/godot/templates/templates/"* ~/.local/share/godot/export_templates/4.4.1.stable/
+          else
+            cp -r "$RUNNER_TEMP/godot/templates/"* ~/.local/share/godot/export_templates/4.4.1.stable/
+          fi
+          ls ~/.local/share/godot/export_templates/4.4.1.stable/ | tee -a "$RUNNER_TEMP/logs/export.log"
+          if [ ! -f ~/.local/share/godot/export_templates/4.4.1.stable/linux_release.x86_64 ]; then
+            echo "::error::Linux export template missing after tpz install (see export evidence log)"
+            exit 1
+          fi
           "$RUNNER_TEMP/godot/Godot_v4.4.1-stable_linux.x86_64" --version
 
-      - name: Import project for export
+      - name: Import and export the Linux build
         env:
           GODOT: ${{ runner.temp }}/godot/Godot_v4.4.1-stable_linux.x86_64
         run: |
-          set -o pipefail
-          xvfb-run -a -s '-screen 0 1600x900x24' "$GODOT" \
-            --path godot --editor --import --rendering-method gl_compatibility \
-            --rendering-driver opengl3 --audio-driver Dummy 2>&1 | tail -n 20
-
-      - name: Export the Linux build
-        env:
-          GODOT: ${{ runner.temp }}/godot/Godot_v4.4.1-stable_linux.x86_64
-        run: |
-          set -euo pipefail
-          mkdir -p build/linux
-          xvfb-run -a -s '-screen 0 1600x900x24' "$GODOT" \
-            --path godot --export-release "Linux" "build/linux/LastShiftBelow.x86_64" 2>&1 | tail -n 30
-          test -s build/linux/LastShiftBelow.x86_64
-          chmod +x build/linux/LastShiftBelow.x86_64
-          file build/linux/LastShiftBelow.x86_64
-          du -h build/linux/LastShiftBelow.x86_64
+          set -uo pipefail
+          mkdir -p "$RUNNER_TEMP/logs"
+          # Same invocation as the repo's own tools/export_builds.sh.
+          ( cd godot && "$GODOT" --headless --import ) >> "$RUNNER_TEMP/logs/export.log" 2>&1 || true
+          mkdir -p godot/build/linux
+          if ( cd godot && "$GODOT" --headless --export-release "Linux" "build/linux/LastShiftBelow.x86_64" ) >> "$RUNNER_TEMP/logs/export.log" 2>&1; then
+            echo "Export succeeded" | tee -a "$RUNNER_TEMP/logs/export.log"
+          else
+            echo "::error::Godot Linux export failed (see godot/docs/integration evidence)"
+            tail -n 30 "$RUNNER_TEMP/logs/export.log"
+            exit 1
+          fi
+          test -s godot/build/linux/LastShiftBelow.x86_64
+          chmod +x godot/build/linux/LastShiftBelow.x86_64
+          file godot/build/linux/LastShiftBelow.x86_64 | tee -a "$RUNNER_TEMP/logs/export.log"
 
       - name: Smoke-run the exported build
         run: |
           set -o pipefail
           timeout 60s xvfb-run -a -s '-screen 0 1600x900x24' \
-            ./build/linux/LastShiftBelow.x86_64 \
+            ./godot/build/linux/LastShiftBelow.x86_64 \
             --rendering-method gl_compatibility --rendering-driver opengl3 \
-            --audio-driver Dummy --quit-after 300 2>&1 | tee "$RUNNER_TEMP/export-smoke.log"
-          if grep -qE 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/export-smoke.log"; then
+            --audio-driver Dummy --quit-after 300 2>&1 | tee "$RUNNER_TEMP/logs/export-smoke.log"
+          if grep -qE 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/logs/export-smoke.log"; then
             echo "::error::Script errors in exported build smoke run"
             exit 1
           fi
 
+      - name: Publish export evidence to repository
+        if: ${{ !cancelled() }}
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          git config user.name "integration-verification[bot]"
+          git config user.email "integration-verification[bot]@users.noreply.github.com"
+          BRANCH="${{ github.ref_name }}"
+          git fetch origin "$BRANCH"
+          if ! git merge-base --is-ancestor "origin/$BRANCH" HEAD; then
+            git merge --no-edit "origin/$BRANCH"
+          fi
+          DEST="godot/docs/integration/export-${RUN_ID}"
+          mkdir -p "$DEST"
+          cp "$RUNNER_TEMP"/logs/*.log "$DEST"/ 2>/dev/null || true
+          echo "Run: https://github.com/${{ github.repository }}/actions/runs/${RUN_ID}" > "$DEST/README.txt"
+          git add "$DEST"
+          if ! git diff --cached --quiet; then
+            git commit -m "Record integration export evidence $RUN_ID"
+            git push origin "HEAD:$BRANCH"
+          fi
+
       - name: Upload exported Linux build
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: last-shift-below-linux-${{ github.run_id }}
           retention-days: 14
-          path: build/linux/LastShiftBelow.x86_64
+          path: godot/build/linux/LastShiftBelow.x86_64
