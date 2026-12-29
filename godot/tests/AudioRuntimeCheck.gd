@@ -60,6 +60,17 @@ func section(name: String) -> void:
 	_section_start_failures = failures
 	print("== ", name)
 
+func voice_debug() -> String:
+	var length := 0.0
+	var position := 0.0
+	if Sfx._voice.stream != null:
+		length = Sfx._voice.stream.get_length()
+		position = Sfx._voice.get_playback_position()
+	return "playing=%s stream_paused=%s tree_paused=%s modal=%s cine=%s/%s pos=%.3f len=%.3f queue=%d" % [
+		Sfx._voice.playing, Sfx._voice.stream_paused, get_tree().paused,
+		UI.modal_open(), UI.cine.visible, UI.cine.paused, position, length, Sfx._voice_queue.size(),
+	]
+
 func active_voice_players() -> Array:
 	var result: Array = []
 	for p in get_tree().root.find_children("*", "AudioStreamPlayer", true, false):
@@ -191,6 +202,8 @@ func test_clip_imports() -> void:
 
 func test_bus_and_playback() -> void:
 	section("Voice bus, volume, mute and replacement")
+	UI.close_all()
+	get_tree().paused = false
 	var voice_index := AudioServer.get_bus_index(&"Voice")
 	check(voice_index >= 0, "Voice bus exists")
 	if voice_index < 0:
@@ -250,7 +263,7 @@ func test_bus_and_playback() -> void:
 	check(active_voice_players().size() == 1, "exactly one Voice player is active")
 	await seconds(0.2)
 	_voice_capture_end = capture_size()
-	check(Sfx._voice.playing, "recorded playback remains active after audio frames")
+	check(Sfx._voice.playing, "recorded playback remains active after audio frames: " + voice_debug())
 
 	var second := {}
 	for candidate in manifest.get("voice_clips", []):
@@ -408,7 +421,7 @@ func test_cinematics_and_scenes() -> void:
 	UI.cine.play(cards)
 	await frames(3)
 	check(UI.cine.visible and get_tree().paused, "story cards enter cinematic pause state")
-	check(Sfx._voice.playing, "story card starts recorded narration")
+	check(Sfx._voice.playing, "story card starts recorded narration: " + voice_debug())
 	check(not Sfx._voice.stream_paused, "unpaused story card narration plays")
 	var card_count := 0
 	while UI.cine.visible and card_count < cards.size():
@@ -417,7 +430,7 @@ func test_cinematics_and_scenes() -> void:
 		check(not ids.is_empty(), "opening card has a recorded mapping: " + str(card.get("text", "")))
 		if not ids.is_empty():
 			check(Sfx._voice.stream == stream_for_clip(ids[0]), "opening card plays mapped recording")
-			check(active_voice_players().size() == 1, "opening card has one active voice")
+			check(active_voice_players().size() == 1, "opening card has one active voice: " + voice_debug())
 		UI.cine.next()
 		await frames(2)
 		card_count += 1
