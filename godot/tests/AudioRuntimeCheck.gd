@@ -164,6 +164,7 @@ func _run() -> void:
 	await test_clip_imports()
 	await test_bus_and_playback()
 	await test_ui_dialogue()
+	await test_combined_sequence()
 	await test_dynamic_and_optional()
 	await test_pause_and_menus()
 	await test_cinematics_and_scenes()
@@ -317,6 +318,34 @@ func test_ui_dialogue() -> void:
 	check(UI._queue.is_empty() and UI._current.is_empty(), "clear_dialogue empties UI queue")
 	check(not Sfx._voice.playing, "clear_dialogue stops old dialogue")
 	check(not UI._sub_panel.visible, "clear_dialogue hides subtitle")
+
+func test_combined_sequence() -> void:
+	section("Combined recorded sequence")
+	UI.close_all()
+	get_tree().paused = false
+	UI.clear_dialogue()
+	silence_background()
+	var text := "A child laughs. Someone calls: 'Elly.'"
+	var ids := Sfx.resolve_voice_ids(text)
+	check(ids == ["ch1_red_shoe_01", "ch1_red_shoe_02"], "combined source resolves both clips")
+	if ids.size() != 2:
+		return
+	var first := stream_for_clip(ids[0])
+	var second := stream_for_clip(ids[1])
+	var started := Sfx.play_dialogue(text, "Narrator")
+	check(started, "combined sequence starts through recorded playback")
+	check(Sfx._voice.stream == first, "combined sequence starts with first clip")
+	check(Sfx._voice_queue.size() == 1, "combined sequence queues exactly one remaining clip")
+	check(is_equal_approx(Sfx._voice_duration, first.get_length() + second.get_length()), "combined duration includes both clips")
+	var changed := await wait_for_stream_change(first, first.get_length() + 3.0)
+	check(changed, "combined sequence advances on the real finished signal")
+	check(Sfx._voice.stream == second, "combined sequence plays second clip next")
+	check(Sfx._voice_queue.is_empty(), "combined sequence has no stale queued clip")
+	check(active_voice_players().size() <= 1, "combined transition has no overlapping Voice player")
+	await seconds(second.get_length() + 1.0)
+	check(not Sfx._voice.playing, "combined sequence stops after its final clip")
+	check(is_zero_approx(Sfx._voice_duration), "combined sequence clears duration after final clip")
+	Sfx.stop_dialogue()
 
 func test_dynamic_and_optional() -> void:
 	section("Dynamic and optional recorded lines")

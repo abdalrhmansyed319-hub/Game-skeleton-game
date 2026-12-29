@@ -76,8 +76,10 @@ jobs:
         env:
           GODOT: ${{ runner.temp }}/godot/Godot_v4.4.1-stable_linux.x86_64
         run: |
-          set -euo pipefail
-          "$GODOT" --headless --path godot --import 2>&1 | tee "$RUNNER_TEMP/godot-import.log"
+          set -o pipefail
+          xvfb-run -a -s '-screen 0 1600x900x24' "$GODOT" \
+            --path godot --editor --import --rendering-method gl_compatibility \
+            --audio-driver Dummy 2>&1 | tee "$RUNNER_TEMP/godot-import.log"
 
       - name: Start PulseAudio null sink
         run: |
