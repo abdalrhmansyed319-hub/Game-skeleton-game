@@ -1164,20 +1164,17 @@ preload_reimporting_scene: end
 	reimport: step 3: BigShoulders.ttf
 	reimport: step 4: BigShouldersStencil.ttf
 	reimport: step 5: Caveat.ttf
-	reimport: step 6: CourierPrime-Bold.ttf
-	reimport: step 7: CourierPrime-Regular.ttf
 	reimport: step 8: IBMPlexMono-Regular.ttf
 	reimport: step 9: IBMPlexMono-SemiBold.ttf
 	reimport: step 10: IBMPlexSansArabic-Regular.ttf
 	reimport: step 11: Barlow-Medium.ttf
-	reimport: step 12: Barlow-Regular.ttf
 	reimport: step 14: BigShoulders.ttf
 	reimport: step 15: BigShouldersStencil.ttf
+	reimport: step 16: Caveat.ttf
 	reimport: step 17: CourierPrime-Bold.ttf
+	reimport: step 18: CourierPrime-Regular.ttf
+	reimport: step 19: IBMPlexMono-Regular.ttf
 	reimport: step 20: IBMPlexMono-SemiBold.ttf
-	reimport: step 21: IBMPlexSansArabic-Regular.ttf
-	reimport: step 22: epilogue_job_epilogue_02.ogg
-	reimport: step 23: epilogue_job_epilogue_03.ogg
 	reimport: step 24: epilogue_job_epilogue_04.ogg
 	reimport: step 25: epilogue_job_epilogue_05.ogg
 	reimport: step 26: epilogue_job_epilogue_06.ogg
@@ -1190,7 +1187,6 @@ preload_reimporting_scene: end
 	reimport: step 33: interlude_1_opening_02.ogg
 	reimport: step 34: interlude_1_opening_03.ogg
 	reimport: step 35: epilogue_job_epilogue_01.ogg
-	reimport: step 36: epilogue_epilogue_return_05.ogg
 	reimport: step 37: epilogue_epilogue_return_04.ogg
 	reimport: step 38: epilogue_epilogue_return_03.ogg
 	reimport: step 39: epilogue_epilogue_return_02.ogg
@@ -1218,8 +1214,10 @@ preload_reimporting_scene: end
 	reimport: step 61: interlude_3_opening_03.ogg
 	reimport: step 62: interlude_3_opening_02.ogg
 	reimport: step 63: interlude_3_opening_01.ogg
+	reimport: step 64: interlude_3_build_02.ogg
 	reimport: step 65: interlude_3_build_01.ogg
 	reimport: step 66: interlude_2_opening_05.ogg
+	reimport: step 67: interlude_2_opening_04.ogg
 	reimport: step 68: interlude_2_opening_03.ogg
 	reimport: step 69: interlude_2_opening_02.ogg
 	reimport: step 70: interlude_2_opening_01.ogg
@@ -1232,7 +1230,11 @@ preload_reimporting_scene: end
 	reimport: step 77: ch6_build_03.ogg
 	reimport: step 78: ch6_build_02.ogg
 	reimport: step 79: ch6_build_01.ogg
+	reimport: step 80: ch5_wing_wing_finish_03.ogg
+	reimport: step 81: ch5_wing_wing_finish_02.ogg
+	reimport: step 82: ch5_wing_wing_finish_01.ogg
 	reimport: step 83: ch5_wing_secret_02.ogg
+	reimport: step 84: ch5_wing_secret_01.ogg
 	reimport: step 85: ch5_wing_radio_hint_04.ogg
 	reimport: step 86: ch5_wing_radio_hint_03.ogg
 	reimport: step 87: ch5_wing_radio_hint_02.ogg
@@ -1243,8 +1245,8 @@ preload_reimporting_scene: end
 	reimport: step 92: ch5_vignette_08.ogg
 	reimport: step 93: ch5_vignette_07.ogg
 	reimport: step 94: ch5_vignette_06.ogg
-	reimport: step 95: ch5_vignette_05.ogg
 	reimport: step 96: ch5_vignette_04.ogg
+	reimport: step 97: ch5_vignette_03.ogg
 	reimport: step 98: ch5_vignette_02.ogg
 	reimport: step 99: ch5_vignette_01.ogg
 	reimport: step 100: ch5_timeline_done_04.ogg
@@ -1279,10 +1281,12 @@ preload_reimporting_scene: end
 	reimport: step 129: ch6_build_06.ogg
 	reimport: step 130: ch6_build_05.ogg
 	reimport: step 131: mood_safe.ogg
+	reimport: step 132: knock.ogg
 	reimport: step 133: hit.ogg
 	reimport: step 134: groan.ogg
 	reimport: step 135: gate.ogg
 	reimport: step 136: flood.ogg
+	reimport: step 137: drip_2.ogg
 	reimport: step 138: drip_1.ogg
 	reimport: step 139: drip_0.ogg
 	reimport: step 140: drag.ogg
@@ -1296,14 +1300,14 @@ preload_reimporting_scene: end
 	reimport: step 148: bones.ogg
 	reimport: step 149: bell_slam.ogg
 	reimport: step 150: bell.ogg
-	reimport: step 151: amb_prologue.ogg
 	reimport: step 152: amb_ch6.ogg
 	reimport: step 153: amb_ch5.ogg
-	reimport: step 154: amb_ch4.ogg
 	reimport: step 155: amb_ch3.ogg
 	reimport: step 156: amb_ch2.ogg
+	reimport: step 157: amb_ch1.ogg
 	reimport: step 158: wrong.ogg
 	reimport: step 159: whoosh.ogg
+	reimport: step 160: whisper.ogg
 	reimport: step 161: valve.ogg
 	reimport: step 162: ui.ogg
 	reimport: step 163: surge.ogg
@@ -1312,6 +1316,7 @@ preload_reimporting_scene: end
 	reimport: step 166: step_water.ogg
 	reimport: step 167: step_tile_2.ogg
 	reimport: step 168: step_tile_1.ogg
+	reimport: step 169: step_tile.ogg
 	reimport: step 170: step_metal_2.ogg
 	reimport: step 171: step_metal_1.ogg
 	reimport: step 172: step_metal.ogg
@@ -1330,6 +1335,7 @@ preload_reimporting_scene: end
 	reimport: step 185: mood_threat.ogg
 	reimport: step 186: prologue_keepsake_04.ogg
 	reimport: step 187: prologue_keepsake_03.ogg
+	reimport: step 188: prologue_keepsake_02.ogg
 	reimport: step 189: prologue_keepsake_01.ogg
 	reimport: step 190: prologue_intro_07.ogg
 	reimport: step 191: prologue_intro_06.ogg
@@ -1339,16 +1345,11 @@ preload_reimporting_scene: end
 	reimport: step 195: prologue_intro_02.ogg
 	reimport: step 196: prologue_intro_01.ogg
 	reimport: step 197: prologue_conclusion_01.ogg
-	reimport: step 198: prologue_build_07.ogg
-	reimport: step 199: prologue_build_06.ogg
 	reimport: step 200: prologue_build_05.ogg
-	reimport: step 201: prologue_build_04.ogg
 	reimport: step 202: prologue_build_03.ogg
 	reimport: step 203: prologue_build_02.ogg
-	reimport: step 204: prologue_build_01.ogg
 	reimport: step 205: opening_opening_04.ogg
 	reimport: step 206: opening_opening_03.ogg
-	reimport: step 207: opening_opening_02.ogg
 	reimport: step 208: opening_opening_01.ogg
 	reimport: step 209: interlude_5_relay_memory_06.ogg
 	reimport: step 214: journal_08.ogg
@@ -1411,8 +1412,6 @@ preload_reimporting_scene: end
 	reimport: step 271: ch3_build_01.ogg
 	reimport: step 272: ch2_wing_wing_finish_02.ogg
 	reimport: step 273: ch2_wing_wing_finish_01.ogg
-	reimport: step 274: ch2_wing_secret_01.ogg
-	reimport: step 275: ch2_wing_radio_hint_03.ogg
 	reimport: step 276: ch2_wing_radio_hint_02.ogg
 	reimport: step 277: ch2_wing_radio_hint_01.ogg
 	reimport: step 278: ch2_wing_intro_03.ogg
@@ -1433,21 +1432,22 @@ preload_reimporting_scene: end
 	reimport: step 293: ch2_turbine_count_02.ogg
 	reimport: step 294: ch2_turbine_count_01.ogg
 	reimport: step 295: ch2_rag_advice_02.ogg
-	reimport: step 296: ch2_rag_advice_01.ogg
-	reimport: step 297: ch2_keepsake_06.ogg
-	reimport: step 298: ch1_inspect_pump_04.ogg
 	reimport: step 300: ch1_inspect_pump_02.ogg
+	reimport: step 301: ch1_inspect_pump_01.ogg
+	reimport: step 302: ch1_conclusion_01.ogg
 	reimport: step 303: ch1_build_07.ogg
 	reimport: step 304: ch1_build_06.ogg
+	reimport: step 305: ch1_build_05.ogg
 	reimport: step 306: ch1_build_04.ogg
 	reimport: step 307: ch1_build_03.ogg
+	reimport: step 308: ch1_build_02.ogg
 	reimport: step 309: ch1_build_01.ogg
 	reimport: step 310: bell_chamber_start_phase_two_02.ogg
+	reimport: step 311: bell_chamber_start_phase_two_01.ogg
 	reimport: step 312: bell_chamber_start_phase_three_02.ogg
 	reimport: step 313: bell_chamber_start_phase_three_01.ogg
 	reimport: step 314: bell_chamber_sluice_opened_02.ogg
 	reimport: step 315: bell_chamber_sluice_opened_01.ogg
-	reimport: step 316: bell_chamber_ring_03.ogg
 	reimport: step 317: bell_chamber_ring_02.ogg
 	reimport: step 318: bell_chamber_ring_01.ogg
 	reimport: step 319: bell_chamber_opening_04.ogg
@@ -1455,62 +1455,36 @@ preload_reimporting_scene: end
 	reimport: step 321: bell_chamber_opening_02.ogg
 	reimport: step 322: bell_chamber_opening_01.ogg
 	reimport: step 323: bell_chamber_final_trap_02.ogg
-	reimport: step 324: bell_chamber_final_trap_01.ogg
-	reimport: step 325: bell_chamber_break_out_02.ogg
-	reimport: step 326: bell_chamber_break_out_01.ogg
 	reimport: step 327: ch1_vignette_04.ogg
 	reimport: step 328: ch1_vignette_03.ogg
 	reimport: step 329: ch1_vignette_02.ogg
 	reimport: step 330: ch1_vignette_01.ogg
 	reimport: step 331: ch1_toggle_02.ogg
-	reimport: step 332: ch1_toggle_01.ogg
 	reimport: step 333: ch1_red_shoe_02.ogg
 	reimport: step 334: ch1_red_shoe_01.ogg
-	reimport: step 335: ch1_pump_restart_05.ogg
-	reimport: step 336: ch1_pump_restart_04.ogg
-	reimport: step 337: ch1_pump_restart_03.ogg
-	reimport: step 338: ch1_pump_restart_02.ogg
-	reimport: step 340: ch1_lights_out_04.ogg
-	reimport: step 341: ch1_lights_out_03.ogg
-	reimport: step 342: ch1_lights_out_02.ogg
-	reimport: step 343: ch1_lights_out_01.ogg
+	reimport: step 339: ch1_pump_restart_01.ogg
 	reimport: step 344: ch1_keepsake_06.ogg
-	reimport: step 345: ch1_keepsake_05.ogg
-	reimport: step 346: ch1_keepsake_04.ogg
 	reimport: step 347: ch1_keepsake_03.ogg
 	reimport: step 348: ch1_keepsake_02.ogg
-	reimport: step 349: ch1_keepsake_01.ogg
 	reimport: step 350: ch1_intro_03.ogg
-	reimport: step 351: ch1_intro_02.ogg
 	reimport: step 352: ch1_intro_01.ogg
-	reimport: step 353: ch1_inspect_pump_07.ogg
-	reimport: step 354: ch1_inspect_pump_06.ogg
 	reimport: step 355: ch1_inspect_pump_05.ogg
 	reimport: step 356: ch4_wing_wing_finish_01.ogg
 	reimport: step 357: ch4_wing_secret_01.ogg
-	reimport: step 358: ch4_wing_radio_hint_03.ogg
-	reimport: step 359: ch4_wing_radio_hint_02.ogg
 	reimport: step 360: ch4_wing_radio_hint_01.ogg
-	reimport: step 361: ch4_wing_intro_03.ogg
-	reimport: step 363: ch4_wing_intro_01.ogg
-	reimport: step 364: ch4_vignette_08.ogg
-	reimport: step 366: ch4_vignette_06.ogg
-	reimport: step 367: ch4_vignette_05.ogg
+	reimport: step 365: ch4_vignette_07.ogg
 	reimport: step 368: ch4_vignette_04.ogg
-	reimport: step 369: ch4_vignette_03.ogg
 	reimport: step 370: ch4_vignette_02.ogg
 	reimport: step 371: ch4_vignette_01.ogg
 	reimport: step 372: ch4_vale_06.ogg
 	reimport: step 373: ch4_vale_05.ogg
 	reimport: step 374: ch4_vale_04.ogg
 	reimport: step 375: ch4_vale_03.ogg
-	reimport: step 376: ch4_vale_02.ogg
 	reimport: step 377: ch4_vale_01.ogg
 	reimport: step 378: ch4_orientation_10.ogg
 	reimport: step 379: ch4_orientation_09.ogg
 	reimport: step 380: ch4_orientation_08.ogg
 	reimport: step 381: ch4_orientation_07.ogg
-	reimport: step 382: ch4_orientation_06.ogg
 	reimport: step 383: ch4_orientation_05.ogg
 	reimport: step 384: ch4_orientation_04.ogg
 	reimport: step 385: ch5_timeline_done_01.ogg
@@ -1548,7 +1522,6 @@ preload_reimporting_scene: end
 	reimport: step 417: ch3_vignette_03.ogg
 	reimport: step 418: ch3_vignette_02.ogg
 	reimport: step 419: ch3_vignette_01.ogg
-	reimport: step 420: ch3_read_photo_06.ogg
 	reimport: step 421: ch3_read_photo_05.ogg
 	reimport: step 422: ch3_read_photo_04.ogg
 	reimport: step 423: ch3_read_photo_02.ogg
@@ -1557,11 +1530,11 @@ preload_reimporting_scene: end
 	reimport: step 426: ch3_keepsake_06.ogg
 	reimport: step 427: ch3_keepsake_05.ogg
 	reimport: step 428: ch3_keepsake_04.ogg
+	reimport: step 429: ch3_keepsake_03.ogg
 	reimport: step 430: ch3_keepsake_02.ogg
 	reimport: step 431: ch3_keepsake_01.ogg
 	reimport: step 432: ch3_intro_04.ogg
 	reimport: step 433: ch3_intro_03.ogg
-	reimport: step 434: ch3_intro_02.ogg
 	reimport: step 435: ch3_intro_01.ogg
 	reimport: step 436: ch3_false_dot_03.ogg
 	reimport: step 437: ch3_false_dot_02.ogg
@@ -1584,6 +1557,7 @@ preload_reimporting_scene: end
 	reimport: step 454: ch4_intro_04.ogg
 	reimport: step 455: ch4_intro_03.ogg
 	reimport: step 456: ch4_intro_02.ogg
+	reimport: step 457: ch3_vignette_07.ogg
 	reimport: step 458: ch3_vignette_08.ogg
 	reimport: step 459: ch3_wing_done_01.ogg
 	reimport: step 460: ch3_wing_radio_01.ogg

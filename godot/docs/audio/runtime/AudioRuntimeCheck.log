@@ -4,167 +4,17 @@ WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by 
      at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:360)
 OpenGL API 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 22.1.2, 256 bits)
 
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
 Godot 4.4.1-stable (official)
 DisplayServer=X11 output=Default mix_rate=44100.0
 == Godot import recognition
 Godot loaded 395/395 recorded OGGs
 == Voice bus, volume, mute and replacement
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
 FAIL: recorded playback remains active after audio frames
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
 == UI dialogue transitions
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
 == Dynamic and optional recorded lines
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
 == Pause, resume, menus and settings
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-FAIL: Audio settings slider mutes Voice bus
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-FAIL: recorded dialogue toggle changes setting
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
 == Cinematics, director and scene changes
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
 FAIL: story card starts recorded narration
 FAIL: opening card has one active voice
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
 Runtime report: /home/runner/work/_temp/runtime_audio_verification.json
-Audio runtime checks: 518 checks, 5 failures
-ERROR: Parameter "synth" is null.
-   at: stop (platform/linuxbsd/tts_linux.cpp:259)
+Audio runtime checks: 518 checks, 3 failures
