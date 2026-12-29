@@ -371,7 +371,19 @@ def main(argv: Optional[list[str]] = None) -> int:
     client = FishAudio(api_key=api_key)
     try:
         if args.verify_api:
-            return verify_api(client, voices, needed)
+            try:
+                return verify_api(client, voices, needed)
+            except Exception as error:
+                details = error_details(error)
+                message = (
+                    f"Fish Audio verification failed: {details['type']}"
+                    + (f" (HTTP {details['status']})" if details.get("status") else "")
+                    + (f" [{details['code']}]" if details.get("code") else "")
+                )
+                print(message, file=sys.stderr)
+                # GitHub annotations provide a safe, retrievable diagnostic without logs.
+                print(f"::error ::{message}", file=sys.stderr)
+                return 1
 
         reconcile_existing_audio(clips, state, args.output_dir, args.state_file)
         pending = select_clips(
