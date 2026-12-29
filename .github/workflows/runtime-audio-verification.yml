@@ -1,0 +1,224 @@
+name: Runtime audio verification
+
+# Runtime verification only: this workflow does not read Fish Audio credentials,
+# request recordings, or regenerate audio. It runs on integration-branch pushes.
+on:
+  workflow_dispatch: {}
+  push:
+    branches:
+      - arena/19c57ff0-game-skeleton-game
+    paths:
+      - .github/workflows/runtime-audio-verification.yml
+      - godot/scripts/**
+      - godot/tests/**
+      - godot/assets/**
+      - godot/default_bus_layout.tres
+      - godot/docs/audio/audio_manifest.json
+      - godot/docs/audio/voice_installation_validation.json
+
+permissions:
+  contents: write
+
+concurrency:
+  group: runtime-audio-verification-${{ github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  godot-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install display dependencies
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri pulseaudio pulseaudio-utils libpulse0 mesa-vulkan-drivers libvulkan1
+          VULKAN_ICD="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name 'lvp_icd*.json' -print -quit)"
+          if [ -n "$VULKAN_ICD" ]; then
+            echo "VK_ICD_FILENAMES=$VULKAN_ICD" >> "$GITHUB_ENV"
+          fi
+
+      - name: Download and verify Godot 4.4.1
+        env:
+          GODOT_VERSION: 4.4.1-stable
+          GODOT_ASSET: Godot_v4.4.1-stable_linux.x86_64.zip
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/godot"
+          curl -fL --retry 5 --retry-all-errors \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/SHA512-SUMS.txt" \
+            -o "$RUNNER_TEMP/godot/SHA512-SUMS.txt"
+          curl -fL --retry 5 --retry-all-errors \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/${GODOT_ASSET}" \
+            -o "$RUNNER_TEMP/godot/${GODOT_ASSET}"
+          python3 - <<'PY'
+          import hashlib
+          import os
+          from pathlib import Path
+          root = Path(os.environ['RUNNER_TEMP']) / 'godot'
+          name = os.environ['GODOT_ASSET']
+          expected = None
+          for line in (root / 'SHA512-SUMS.txt').read_text().splitlines():
+              fields = line.split(maxsplit=1)
+              if len(fields) == 2 and fields[1].replace('\\', '') == name:
+                  expected = fields[0]
+                  break
+          if expected is None:
+              raise SystemExit(f'No official SHA-512 entry for {name}')
+          actual = hashlib.sha512((root / name).read_bytes()).hexdigest()
+          if actual != expected:
+              raise SystemExit(f'Godot checksum mismatch: expected {expected}, got {actual}')
+          print(f'Verified official Godot asset SHA-512: {actual}')
+          PY
+          unzip -q "$RUNNER_TEMP/godot/${GODOT_ASSET}" -d "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot/Godot_v4.4.1-stable_linux.x86_64" --version
+
+      - name: Import the complete Godot project
+        env:
+          GODOT: ${{ runner.temp }}/godot/Godot_v4.4.1-stable_linux.x86_64
+        run: |
+          set -o pipefail
+          xvfb-run -a -s '-screen 0 1600x900x24' "$GODOT" \
+            --path godot --editor --import --rendering-method gl_compatibility \
+            --rendering-driver opengl3 --audio-driver Dummy 2>&1 | tee "$RUNNER_TEMP/godot-import.log"
+
+      - name: Start PulseAudio null sink
+        run: |
+          set -euxo pipefail
+          export XDG_RUNTIME_DIR=/tmp/lsb-pulse
+          mkdir -p "$XDG_RUNTIME_DIR"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          pulseaudio --daemonize=yes --exit-idle-time=-1
+          export PULSE_SERVER="unix:$XDG_RUNTIME_DIR/pulse/native"
+          echo "XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR" >> "$GITHUB_ENV"
+          echo "PULSE_SERVER=$PULSE_SERVER" >> "$GITHUB_ENV"
+          for attempt in {1..20}; do
+            if pactl info >/dev/null 2>&1; then
+              break
+            fi
+            sleep 0.25
+          done
+          pactl load-module module-null-sink sink_name=lsb_null
+          pactl set-default-sink lsb_null
+          pactl info
+
+      - name: Run UICheck inside Godot
+        env:
+          GODOT: ${{ runner.temp }}/godot/Godot_v4.4.1-stable_linux.x86_64
+        shell: bash
+        run: |
+          set -o pipefail
+          timeout 180s "$GODOT" \
+            --headless --path godot --audio-driver Dummy --fixed-fps 60 \
+            res://tests/UICheck.tscn 2>&1 | tee "$RUNNER_TEMP/UICheck.log"
+
+      - name: Run recorded-audio runtime checks
+        if: always()
+        env:
+          GODOT: ${{ runner.temp }}/godot/Godot_v4.4.1-stable_linux.x86_64
+          LSB_RUNTIME_REPORT: ${{ runner.temp }}/runtime_audio_verification.json
+          LSB_AUDIO_CAPTURE: ${{ runner.temp }}/lsb-audio.raw
+        shell: bash
+        run: |
+          set -o pipefail
+          rm -f "$LSB_AUDIO_CAPTURE"
+          parec --device=lsb_null.monitor --format=s16le --rate=44100 --channels=2 > "$LSB_AUDIO_CAPTURE" &
+          capture_pid=$!
+          set +e
+          xvfb-run -a -s '-screen 0 1600x900x24' "$GODOT" \
+            --path godot --audio-driver PulseAudio --rendering-method gl_compatibility \
+            --rendering-driver opengl3 --disable-vsync --quit-after 12000 res://tests/AudioRuntimeCheck.tscn 2>&1 | tee "$RUNNER_TEMP/AudioRuntimeCheck.log"
+          status=${PIPESTATUS[0]}
+          kill "$capture_pid" 2>/dev/null || true
+          wait "$capture_pid" 2>/dev/null || true
+          exit "$status"
+
+      - name: Analyze captured voice PCM
+        if: always()
+        env:
+          CAPTURE: ${{ runner.temp }}/lsb-audio.raw
+          REPORT: ${{ runner.temp }}/runtime_audio_verification.json
+        run: |
+          python3 - <<'PY'
+          import array
+          import json
+          import os
+          from pathlib import Path
+          capture = Path(os.environ['CAPTURE'])
+          report_path = Path(os.environ['REPORT'])
+          metrics = {'capture_exists': capture.exists()}
+          if capture.exists() and report_path.exists():
+              report = json.loads(report_path.read_text())
+              start = int(report.get('voice_capture_start_bytes', 0))
+              end = int(report.get('voice_capture_end_bytes', capture.stat().st_size))
+              data = capture.read_bytes()
+              segment = data[start:end] if end > start else data
+              samples = array.array('h')
+              samples.frombytes(segment[:len(segment) - (len(segment) % 2)])
+              nonzero = sum(sample != 0 for sample in samples)
+              peak = max((abs(sample) for sample in samples), default=0)
+              rms = (sum(sample * sample for sample in samples) / max(1, len(samples))) ** 0.5
+              metrics.update({'start_byte': start, 'end_byte': end, 'bytes': len(segment), 'samples': len(samples), 'nonzero_samples': nonzero, 'peak_abs': peak, 'rms': rms})
+          else:
+              metrics['error'] = 'capture or runtime report is missing'
+          Path(os.environ['RUNNER_TEMP'], 'pcm_capture.json').write_text(json.dumps(metrics, indent=2) + '\n')
+          print(json.dumps(metrics, indent=2))
+          PY
+
+      - name: Publish runtime evidence to repository
+        if: always()
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          git config user.name "runtime-audio-verification[bot]"
+          git config user.email "runtime-audio-verification[bot]@users.noreply.github.com"
+          BRANCH="${{ github.ref_name }}"
+          # Another commit may have been pushed while this job was running.
+          # Bring that commit in before publishing so the evidence push remains
+          # a fast-forward instead of overwriting or rejecting the branch update.
+          git fetch origin "$BRANCH"
+          if ! git merge-base --is-ancestor "origin/$BRANCH" HEAD; then
+            git merge --no-edit "origin/$BRANCH"
+          fi
+          mkdir -p godot/docs/audio/runtime
+          for file in godot-import.log UICheck.log AudioRuntimeCheck.log runtime_audio_verification.json pcm_capture.json; do
+            if [ -f "$RUNNER_TEMP/$file" ]; then
+              cp "$RUNNER_TEMP/$file" "godot/docs/audio/runtime/$file"
+            fi
+          done
+          git add godot/docs/audio/runtime
+          if ! git diff --cached --quiet; then
+            git commit -m "Record runtime audio evidence $RUN_ID"
+            git push origin "HEAD:$BRANCH"
+          fi
+
+      - name: Inspect runtime logs
+        if: always()
+        run: |
+          set +e
+          : > "$RUNNER_TEMP/runtime_log_audit.txt"
+          for file in godot-import.log UICheck.log AudioRuntimeCheck.log; do
+            if [ -f "$RUNNER_TEMP/$file" ]; then
+              echo "=== $file ===" | tee -a "$RUNNER_TEMP/runtime_log_audit.txt"
+              grep -E 'SCRIPT ERROR|ERROR:|FAIL:|WATCHDOG|checks,' "$RUNNER_TEMP/$file" | tee -a "$RUNNER_TEMP/runtime_log_audit.txt" || true
+            fi
+          done
+
+      - name: Upload runtime evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: runtime-audio-verification-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/godot-import.log
+            ${{ runner.temp }}/UICheck.log
+            ${{ runner.temp }}/AudioRuntimeCheck.log
+            ${{ runner.temp }}/runtime_audio_verification.json
+            ${{ runner.temp }}/pcm_capture.json
+            ${{ runner.temp }}/runtime_log_audit.txt
+          if-no-files-found: ignore
+          retention-days: 14

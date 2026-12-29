@@ -3,6 +3,7 @@ extends RefCounted
 
 const SURFACE := preload("res://shaders/surface.gdshader")
 const WATER := preload("res://shaders/water.gdshader")
+const WATER_LITE := preload("res://shaders/water_lite.gdshader")
 
 static var cache := {}
 
@@ -65,8 +66,15 @@ static func water(flow := Vector2(0.05, 0.12), alpha := 0.8, dark := false, body
 			m.set_shader_parameter("deep", Color(0.0, 0.015, 0.025))
 			m.set_shader_parameter("glow", 0.08)
 		cache[key] = m
-	cache[key].set_shader_parameter("reflections", bool(Settings.get_v("high_quality")) or OS.get_environment("LSB_FX") == "refl")
+	style_water(cache[key])
 	return cache[key]
+
+## Very Low swaps in a water shader that never copies the screen; otherwise reflections toggle.
+static func style_water(m: ShaderMaterial) -> void:
+	var want: Shader = WATER_LITE if Settings.get_v("water_lite") else WATER
+	if m.shader != want:
+		m.shader = want
+	m.set_shader_parameter("reflections", bool(Settings.get_v("high_quality")) or OS.get_environment("LSB_FX") == "refl")
 
 static func set_water_ripples(data: PackedVector4Array) -> void:
 	for key in cache:

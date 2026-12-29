@@ -187,7 +187,7 @@ func pressline() -> void:
 		var z: float = float(l.PRESSES[i])
 		await walk(Vector3(11, 0, z + 2.2), "approach press %d" % i)
 		var guard := 0
-		while guard < 600 and not (l.press_depth(i) == 0.0 and fmod(l._t + l._press[i][3], 3.6) < 0.25):
+		while guard < 600 and not l.press_safe(i):
 			# Lean into the belt to hold position between presses.
 			p.yaw = 0.0
 			if p.global_position.z > z + 2.3:

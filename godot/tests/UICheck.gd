@@ -77,8 +77,30 @@ func _run() -> void:
 	await frames(10)
 	print("== audio")
 	check(Sfx.bank.size() == Sfx.NAMES.size(), "every sound loads (%d/%d)" % [Sfx.bank.size(), Sfx.NAMES.size()])
-	for bus in ["SFX", "Ambience"]:
+	for bus in ["SFX", "Ambience", "Voice"]:
 		check(AudioServer.get_bus_index(bus) >= 0, "bus exists: " + bus)
+	var voice_cases := [
+		["Primed turbines: 0 of 3.", "ch2_turbine_count_01"],
+		["Primed turbines: 1 of 3.", "ch2_turbine_count_02"],
+		["Primed turbines: 2 of 3.", "ch2_turbine_count_03"],
+		["Three slots. I've got 0 of the tags.", "ch5_tag_count_01"],
+		["Three slots. I've got 1 of the tags.", "ch5_tag_count_02"],
+		["Three slots. I've got 2 of the tags.", "ch5_tag_count_03"],
+		["Not yet. The interlock on that route is still shut - deal with lantern district pressure first. I've marked it.", "system_interlock_01"],
+		["Not yet. The interlock on that route is still shut - deal with the float works first. I've marked it.", "system_interlock_02"],
+		["Not yet. The interlock on that route is still shut - deal with relay store first. I've marked it.", "system_interlock_03"],
+		["Not yet. The interlock on that route is still shut - deal with the lamp ward first. I've marked it.", "system_interlock_04"],
+		["Not yet. The interlock on that route is still shut - deal with the echo archive first. I've marked it.", "system_interlock_05"],
+	]
+	for case in voice_cases:
+		check(Sfx.resolve_voice_ids(case[0]) == [case[1]], "recorded voice resolves: " + str(case[1]))
+	check(
+		Sfx.resolve_voice_ids("A child laughs. Someone calls: 'Elly.'") == ["ch1_red_shoe_01", "ch1_red_shoe_02"],
+		"combined source line plays both recorded clips"
+	)
+	var optional_text := "A child laughing. Then someone calling, again and again: 'Elly? Elly.'"
+	check(Sfx.resolve_voice_ids(optional_text).is_empty(), "optional journal narration is not automatic")
+	check(Sfx.resolve_voice_ids(optional_text, true) == ["journal_01"], "optional journal narration can be enabled")
 
 	print("== title and keyboard navigation")
 	check(UI.modal_open() and find("Continue") == null, "no Continue without a save")
@@ -183,13 +205,15 @@ func _run() -> void:
 		check(visible_buttons().size() > 7, "settings page " + p)
 	var root := get_tree().root
 	var was := Settings.values.duplicate()
-	Settings.apply_preset(0)
+	Settings.apply_preset(1)    # Low (index 0 is now Very Low)
 	check(root.msaa_3d == Viewport.MSAA_DISABLED and is_equal_approx(root.scaling_3d_scale, 0.75), "Low preset reaches the viewport")
 	check(not main.level.env.volumetric_fog_enabled and not main.level.env.ssao_enabled, "Low preset reaches the environment")
-	Settings.apply_preset(2)
-	check(root.msaa_3d == Viewport.MSAA_2X and main.level.env.ssr_enabled, "High preset applies")
+	Settings.apply_preset(3)    # High, the original look
+	check(root.msaa_3d == Viewport.MSAA_2X and main.level.env.ssr_enabled == Perf.forward_plus(), "High preset applies")
 	Settings.set_v("sfx", 0.5)
 	check(absf(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("SFX")) - linear_to_db(0.5)) < 0.1, "effects volume drives its bus")
+	Settings.set_v("voice", 0.5)
+	check(absf(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Voice")) - linear_to_db(0.5)) < 0.1, "dialogue volume drives its bus")
 	Settings.set_v("ambience", 0.0)
 	check(AudioServer.is_bus_mute(AudioServer.get_bus_index("Ambience")), "ambience can be muted")
 	Settings.set_v("ui_scale", 1.2)
@@ -198,6 +222,7 @@ func _run() -> void:
 	Settings.values["sfx"] = 1.0
 	Settings.load_settings()
 	check(is_equal_approx(Settings.values["sfx"], saved["sfx"]) and is_equal_approx(Settings.values["ui_scale"], 1.2), "settings persist")
+	await frames(3)
 	await click("Controls")
 	var page: Control = UI.screens.get_child(UI.screens.get_child_count() - 1)
 	check(page.page == "Controls", "mouse click lands at UI scale 1.2 (page is %s)" % page.page)

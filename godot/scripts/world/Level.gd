@@ -9,6 +9,7 @@ const Rig := preload("res://scripts/actors/Rig.gd")
 const Player := preload("res://scripts/actors/Player.gd")
 const Enemy := preload("res://scripts/actors/Enemy.gd")
 const Senses := preload("res://scripts/actors/ai/Senses.gd")
+const PipGuide := preload("res://scripts/actors/PipGuide.gd")
 const Interactable := preload("res://scripts/world/Interactable.gd")
 const Wings := preload("res://scripts/levels/Wings.gd")
 const Vignettes := preload("res://scripts/levels/Vignettes.gd")
@@ -53,6 +54,7 @@ var electric_cells: Array = []
 var chasm_shapes := {}          # cell -> barrier, so bridges can open it
 var signals: Array = []
 var pip
+var pip_guide: Node
 var pip_home := Vector3.INF
 var objective_text := ""
 var water_cells := {}
@@ -271,6 +273,7 @@ func bake() -> void:
 						lintels.append(Transform3D(b, p + Vector3(d.x, 0, d.y) * 1.02 + Vector3(0, 0.98, 0)))
 
 	Architecture.build(self)
+	_build_occluders()
 	var theme := Architecture.theme(id)
 	_multi(_box_mesh(Vector3(CELL, HEIGHT - 0.95, CELL)), Architecture.mat(theme, "upper"), uppers)
 	_multi(_box_mesh(Vector3(CELL, 0.4, CELL)), M.flat(Color("101112"), 0.6, 0.5), grates)
@@ -278,6 +281,37 @@ func bake() -> void:
 	_multi(_box_mesh(Vector3(CELL, 0.14, 0.12)), M.flat(Color("b88a3a"), 0.3, 0.85), lintels)
 	_build_water(waters)
 	_make_environment()
+
+## Solid wall cells hide what is behind them (occlusion culling). Boxes are shrunk well inside the
+## walls so trim, lamps and signs fixed to a wall face are never culled by their own wall.
+func _build_occluders() -> void:
+	var verts := PackedVector3Array()
+	var tris := PackedInt32Array()
+	const IN := 0.35
+	for y in height:
+		var x := 0
+		while x < width:
+			if grid[y][x] != "#":
+				x += 1
+				continue
+			var end := x
+			while end < width and grid[y][end] == "#":
+				end += 1
+			var a := Vector3(x * CELL + IN, 0.0, y * CELL + IN)
+			var b := Vector3(end * CELL - IN, HEIGHT - 0.3, (y + 1) * CELL - IN)
+			var n := verts.size()
+			for i in 8:
+				verts.append(Vector3(b.x if i & 1 else a.x, b.y if i & 2 else a.y, b.z if i & 4 else a.z))
+			for i in [0,2,1, 1,2,3, 4,5,6, 5,7,6, 0,1,4, 1,5,4, 2,6,3, 3,6,7, 0,4,2, 2,4,6, 1,3,5, 3,7,5]:
+				tris.append(n + i)
+			x = end
+	if verts.is_empty():
+		return
+	var occ := ArrayOccluder3D.new()
+	occ.set_arrays(verts, tris)
+	var inst := OccluderInstance3D.new()
+	inst.occluder = occ
+	add_child(inst)
 
 ## Still and flowing water share one surface level; the bed beneath is lowered in Architecture.
 func _build_water(waters: Dictionary) -> void:
@@ -321,16 +355,11 @@ func _make_environment() -> void:
 	env.ambient_light_energy = style["ambient_energy"] * (2.2 if compat else 1.3)
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.tonemap_exposure = float(Settings.get_v("brightness")) * 1.1
-	env.glow_enabled = true
 	env.glow_intensity = 0.6
 	env.glow_bloom = 0.04
-	var fx := OS.get_environment("LSB_FX")
-	env.ssao_enabled = Settings.get_v("ssao") or fx == "ssao"
-	env.ssr_enabled = (Settings.get_v("ssr") or fx == "ssr") and fx != "nossr"
 	env.fog_enabled = true
 	env.fog_light_color = style["fog"]
 	env.fog_density = 0.009
-	env.volumetric_fog_enabled = Settings.get_v("fog") or fx == "fog"
 	env.volumetric_fog_density = 0.022
 	env.volumetric_fog_albedo = Color(0.85, 0.85, 0.82)
 	env.volumetric_fog_emission = style["fog"] * 0.12
@@ -340,6 +369,7 @@ func _make_environment() -> void:
 	env.adjustment_enabled = true
 	env.adjustment_contrast = 1.08
 	env.adjustment_saturation = 1.08
+	Settings.apply_env(env)
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
@@ -353,8 +383,8 @@ func lamp(p: Vector3, energy := -1.0, color = null, shadow := false, range := 10
 	l.light_energy = style["lamp_energy"] if energy < 0.0 else energy
 	l.omni_range = range
 	l.omni_attenuation = 1.3
-	l.shadow_enabled = shadow and Settings.get_v("high_quality")
-	l.omni_shadow_mode = OmniLight3D.SHADOW_DUAL_PARABOLOID
+	l.shadow_enabled = shadow  # Perf applies the shadow quality setting
+	l.omni_shadow_mode = OmniLight3D.SHADOW_CUBE if RenderingServer.get_current_rendering_method() == "gl_compatibility" else OmniLight3D.SHADOW_DUAL_PARABOLOID
 	l.distance_fade_enabled = true
 	l.distance_fade_begin = 34.0
 	l.distance_fade_shadow = 20.0
@@ -534,6 +564,7 @@ func collectible(cid: String, name: String) -> void:
 	interact("item_" + cid, n.position, "Pick up " + item[1], func():
 		Game.collect(cid)
 		Sfx.play("pickup")
+		UI.toast("Keepsake %d of %d in this district." % Game.district_keepsakes(Game.COLLECTIBLES[cid][0]))
 		collect_nodes.erase(cid)
 		n.queue_free()
 		UI.toast("Found: %s  (%d/18)" % [item[1], Game.collectibles.size()])
@@ -552,7 +583,7 @@ func job(jid: String, name: String, prompt: String, cb := Callable()) -> void:
 		Game.complete_job(jid)
 		led.material_override = M.flat(Color("7dffb0"), 0.3, 0.0, 3.0)
 		Sfx.play("solve", -5.0)
-		UI.toast("Maintenance job complete: " + Game.JOBS[jid][1])
+		UI.toast("Maintenance job complete: " + Game.JOBS[jid][1] + " (+1 brass fitting).")
 		if cb.is_valid():
 			cb.call()
 		main.checkpoint(), {"hold": 1.2, "cond": func(): return not jid in Game.jobs})
@@ -571,7 +602,7 @@ func tape(name: String) -> void:
 			Sfx.play("pickup")
 			n.queue_free()
 		else:
-			UI.toast("Four rolls is the limit. Union rules."), {"cond": func(): return not Game.has(flag)})
+			UI.toast("%d rolls is the limit. Union rules." % Game.max_tape()), {"cond": func(): return not Game.has(flag)})
 
 func can_pickup(name: String) -> void:
 	var n := M.node(self, pos(name, 0.12))
@@ -807,9 +838,10 @@ func pip_spot(p: Vector3) -> void:
 	pip_home = p
 	if Game.has("pip_rescued") and pip == null:
 		pip = npc("pip", p)
-		interact("pip", p, "Pet Pip", func():
-			Sfx.play("squeak")
-			UI.caption("Pip squeaks happily"), {"radius": 1.4})
+		pip_guide = PipGuide.new()
+		pip_guide.level = self
+		add_child(pip_guide)
+		interact("pip", p, "Pet Pip (he'll sniff around)", pip_guide.ask, {"radius": 1.4})
 
 func surge(seconds := 3.0) -> void:
 	UI.hud.surge_time = seconds
@@ -839,6 +871,9 @@ func begin() -> void:
 	add_child(player)
 	Wings.populate(self)
 	Vignettes.populate(self)
+	# Once rescued he comes along to every district, not only the ones with a spot for him.
+	if pip == null and sunk_floor and marks.has("start"):
+		pip_spot(pos("start"))
 	water_fx = WaterFX.new()
 	water_fx.level = self
 	add_child(water_fx)
@@ -935,6 +970,7 @@ func _process_hazards(delta: float, p: Vector3) -> void:
 		s["needle"].scale = Vector3.ONE * (1.0 if not warning else 1.0 + 0.6 * absf(sin(cycle * 12.0)))
 		s["label"].text = "STEAM !!!" if on else ("PRESSURE RISING" if warning else "STEAM (safe)")
 		if on and cycle > 0.25 and absf(p.x - s["pos"].x) < 1.1 and absf(p.z - s["pos"].z) < 0.55:
+			Game.death_cause = "steam"
 			player.hurt(1, s["pos"])
 	for g in purges:
 		g["cool"] = maxf(0.0, g["cool"] - delta)
@@ -942,6 +978,7 @@ func _process_hazards(delta: float, p: Vector3) -> void:
 			g["t"] -= delta
 			g["fx"].emitting = g["t"] > 0
 			if g["t"] > 0 and g["t"] < 2.7 and Vector2(p.x - g["pos"].x, p.z - g["pos"].z).length() < 1.1:
+				Game.death_cause = "steam"
 				player.hurt(1, g["pos"])
 	if not electric_cells.is_empty():
 		var live := electric_flag != "" and not Game.has(electric_flag)
@@ -956,6 +993,7 @@ func _process_hazards(delta: float, p: Vector3) -> void:
 		if live and to_cell(p) in electric_cells:
 			Sfx.play("hit")
 			UI.caption("electricity cracks")
+			Game.death_cause = "electric"
 			player.hurt(1, p)
 			player.teleport(player.last_safe)
 
@@ -1088,29 +1126,3 @@ func _process(_delta: float) -> void:
 					player.rig.look_target = c.global_position + Vector3(0, 1.6, 0)
 	if _dust and player:
 		_dust.position = Vector3(player.global_position.x, 0, player.global_position.z)
-	if pip != null:
-		var best := 8.0
-		var found := false
-		for cid in collect_nodes:
-			var d: float = player.global_position.distance_to(collect_nodes[cid].global_position)
-			if d < best:
-				best = d
-				found = true
-		if found and not pip.has_meta("sq"):
-			pip.set_meta("sq", true)
-			Sfx.play_at(self, pip.global_position, "squeak", 6.0, 40.0)
-			Sfx.play("squeak", -12.0)
-			UI.caption("Pip squeaks: something lost is close")
-			UI.toast("Pip has noticed something nearby.")
-		elif not found:
-			pip.remove_meta("sq")
-		if found or player.global_position.distance_to(pip_home) > 14.0:
-			# Pip scurries through gaps to stay near the worker.
-			var goal: Vector3 = player.global_position - player.facing() * 1.3 + player.facing().cross(Vector3.UP) * 0.8
-			if not walkable(to_cell(goal)):
-				goal = player.global_position
-			goal.y = 0.05
-			pip.position = pip.position.lerp(goal, 0.03)
-			var pi := find_interact("pip")
-			if pi:
-				pi.position = pip.position

@@ -18,6 +18,7 @@ const Scenes := preload("res://scripts/levels/Scenes.gd")
 var level
 var _playing := false
 var _fade: ColorRect
+var _report := ""      # shift report waiting to be shown in the next district
 
 func _ready() -> void:
 	UI.main = self
@@ -32,6 +33,10 @@ func _ready() -> void:
 	Game.died.connect(_on_death)
 	Settings.changed.connect(_on_settings)
 	to_title()
+	if "--benchmark" in OS.get_cmdline_user_args():
+		var bench = load("res://scripts/perf/Benchmark.gd").new()
+		bench.main = self
+		add_child(bench)
 
 func playing() -> bool:
 	return _playing
@@ -139,6 +144,7 @@ func next_level(id: String) -> void:
 	var between: String = Game.INTERLUDES.get(id, "")
 	if between != "" and level and level.id != between and not Game.has(between + "_done") and Game.LEVEL_IDS.find(level.id) == Game.LEVEL_IDS.find(id) - 1:
 		id = between
+	_report = Game.shift_report(level.id) if level else ""
 	Game.level_id = id
 	Game.checkpoint_pos = []
 	Game.explored = {}
@@ -171,10 +177,19 @@ func start_level(id: String, from_checkpoint: bool) -> void:
 		var scene: Array = Scenes.intro(level)
 		if scene.is_empty():
 			level.intro()
+			_post_report()
 		else:
 			UI.director.play(level, scene, func():
 				if level.id == "prologue":
-					UI.toast("Walk to your locker."))
+					UI.toast("Walk to your locker.")
+				_post_report())
+	else:
+		_post_report()
+
+func _post_report() -> void:
+	if _report != "":
+		UI.toast(_report, 9.0)
+		_report = ""
 
 func checkpoint() -> void:
 	if level == null or level.player == null:
@@ -197,7 +212,8 @@ func _recover() -> void:
 	reload_checkpoint()
 	Game.health = maxi(Game.health, 2)
 	Game.health_changed.emit()
-	UI.toast("Morrow pulls himself together at the last checkpoint.", 5.0)
+	var hint := Game.take_death_hint()
+	UI.toast("Morrow pulls himself together at the last checkpoint." + ("\n" + hint if hint != "" else ""), 8.0 if hint != "" else 5.0)
 
 func end_game(which: String) -> void:
 	Game.ending = which

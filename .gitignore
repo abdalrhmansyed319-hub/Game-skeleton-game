@@ -20,3 +20,14 @@ build/
 Thumbs.db
 *.tmp
 *.swp
+__pycache__/
+*.py[cod]
+
+# Local API keys and secret files (never commit these)
+.env
+.env.*
+!.env.example
+
+# Fish Audio batch temporary files (the checkpoint itself is safe to track)
+godot/docs/audio/.fish_audio_state.json.*
+godot/assets/audio/voice/*.mp3.*

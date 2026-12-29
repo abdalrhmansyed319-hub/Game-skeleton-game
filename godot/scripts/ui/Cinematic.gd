@@ -10,6 +10,7 @@ var on_done := Callable()
 var paused := false
 var _t := 0.0
 var _card_t := 0.0
+var _card_len := 7.0
 var stage: SubViewportContainer
 
 func _ready() -> void:
@@ -18,6 +19,7 @@ func _ready() -> void:
 
 
 func play(list: Array, done := Callable()) -> void:
+	Sfx.stop_dialogue()
 	cards = list
 	index = 0
 	on_done = done
@@ -27,8 +29,10 @@ func play(list: Array, done := Callable()) -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_start_card()
 
 func finish() -> void:
+	Sfx.stop_dialogue()
 	visible = false
 	if stage:
 		stage.clear()
@@ -43,6 +47,20 @@ func next() -> void:
 	_card_t = 0.0
 	if index >= cards.size():
 		finish()
+		return
+	_start_card()
+
+func _start_card() -> void:
+	_card_t = 0.0
+	if index >= cards.size():
+		return
+	var card: Dictionary = cards[index]
+	var text := str(card.get("text", ""))
+	var speaker := str(card.get("speaker", ""))
+	_card_len = float(card.get("time", 7.0))
+	var voice_length := Sfx.voice_duration(text, speaker)
+	if Sfx.play_dialogue(text, speaker):
+		_card_len = maxf(_card_len, voice_length + 0.25)
 
 func _process(delta: float) -> void:
 	if not visible:
@@ -52,7 +70,7 @@ func _process(delta: float) -> void:
 	if not paused:
 		_t += delta
 		_card_t += delta
-		if index < cards.size() and _card_t > float(cards[index].get("time", 7.0)):
+		if index < cards.size() and _card_t > _card_len:
 			next()
 		if visible and _card_t > 0.3 and (Input.is_action_just_pressed("skip") or Input.is_action_just_pressed("use") or Input.is_action_just_pressed("interact")):
 			next()

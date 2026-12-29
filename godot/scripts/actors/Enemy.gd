@@ -10,6 +10,12 @@ extends CharacterBody3D
 
 const Rig := preload("res://scripts/actors/Rig.gd")
 const Senses := preload("res://scripts/actors/ai/Senses.gd")
+const Impact := preload("res://scripts/world/Impact.gd")
+const Coats := preload("res://scripts/actors/Coats.gd")
+
+## A close dodge through a strike leaves the creature off balance this much longer.
+const OVERREACH := 1.6
+const FLINCH := 0.3
 
 const STATS := {
 	"ragpicker": {"patrol": 0.85, "alert": 1.7, "chase": 2.3, "reach": 1.35, "damage": 1, "radius": 0.4, "height": 1.7,
@@ -57,6 +63,16 @@ var _no_gain := 0.0
 var _lit := 0.0
 var _soak := 0.0
 var _cone: SpotLight3D
+var _wary_t := 0.0             # after being driven off, awareness decays slower for a while
+var _call_cd := 0.0            # knucklers: pause between rallying calls
+var _locker_goal := Vector3.INF  # a locker it watched Morrow climb into
+var _open := true            # false once a strike has landed: it recovers with its guard up
+var _overreach := false      # Morrow slipped the strike at the last moment
+var _flinch := 0.0
+var _hitstop := 0.0
+var coats: Node3D            # ragpickers only: shows whether a blow would fold it
+var _coats_said := 0.0
+var _deflections := 0        # blows swallowed in a row
 
 func _ready() -> void:
 	collision_layer = 8
@@ -71,6 +87,9 @@ func _ready() -> void:
 	add_child(shape)
 	rig = Rig.make("ragpicker" if kind == "lurker" else kind)
 	add_child(rig)
+	if kind == "ragpicker":
+		coats = Coats.new()
+		rig.parts.get("body", rig).add_child(coats)
 	if kind == "ragpicker" or kind == "knuckler":
 		# A faint beam shows where its eyes are pointing.
 		_cone = SpotLight3D.new()
@@ -102,6 +121,22 @@ func _set_state(s: String) -> void:
 		rig.head_tilt = 0.0
 		rig.stop()
 
+## Keeps the coats matching the combat rule, and says so when it changes mid-fight.
+func _process(delta: float) -> void:
+	if coats == null:
+		return
+	_coats_said = maxf(0.0, _coats_said - delta)
+	var up := braced()
+	if up == coats.raised:
+		return
+	coats.raised = up
+	if level == null or level.player == null or state == "dispersed" or global_position.distance_to(level.player.global_position) > 14.0:
+		return
+	Sfx.play_at(level, global_position + Vector3.UP, "creak" if up else "scuff", 2.0 if up else 6.0, 18.0)
+	if _coats_said <= 0.0 and state != "windup":
+		_coats_said = 4.0
+		UI.caption("its coats close up" if up else "its coats hang open")
+
 # ------------------------------------------------------------------ hearing
 func _on_noise(p: Vector3, radius: float) -> void:
 	if state in ["stagger", "stunned", "dispersed", "lurk", "retreat"] or state in ["windup", "strike"] or level.player == null:
@@ -114,6 +149,12 @@ func _on_noise(p: Vector3, radius: float) -> void:
 		return
 	if level.near_station(p) or not Senses.hears(level, global_position, p, radius):
 		return
+	# Noise Morrow makes right where he is (a swing, a footfall) tells a creature that is already
+	# fighting him nothing new. Before this, his own wrench broke its chase and restarted its
+	# reaction pause. Noises made elsewhere (cans, bells, steam) still lure it away.
+	if kind != "listener" and state in ["chase", "recover"] and p.distance_to(level.player.global_position) < 1.5:
+		goal = p
+		return
 	if state != "investigate" and state != "chase":
 		_tele = _by_difficulty([1.6, 0.9, 0.55])
 		rig.head_tilt = 0.45
@@ -125,6 +166,54 @@ func _on_noise(p: Vector3, radius: float) -> void:
 	_repath = 0.0
 	_timer = 20.0 if kind == "listener" and radius >= 16.0 else 15.0
 
+## Morrow climbed into a hiding locker while this creature was watching. It remembers where.
+func saw_hide(p: Vector3, vel := Vector3.ZERO) -> void:
+	if kind != "ragpicker" or state in ["stagger", "stunned", "dispersed", "lurk", "retreat", "windup", "strike"]:
+		return
+	var d := Vector2(p.x - global_position.x, p.z - global_position.z).length()
+	var watched: bool = hunting() or awareness > 0.25 or d < 6.0
+	if not watched or not _los(p):
+		return
+	_locker_goal = p
+	goal = p
+	heading = vel * Vector3(1, 0, 1)
+	_search = []
+	_path = []
+	_repath = 0.0
+	_timer = 20.0
+	_wary_t = 20.0
+	if state != "investigate":
+		_tele = _by_difficulty([1.2, 0.7, 0.4])
+	state = "investigate"
+	rig.head_tilt = 0.45
+	UI.caption("it saw the locker door move - it comes to check")
+	Sfx.play_at(level, global_position + Vector3.UP, "drag", 3.0, 16.0)
+
+## A knuckler that has found Morrow clicks for the others. They converge on its last known
+## place, not on wherever he has run to since.
+func _call_others() -> void:
+	if kind != "knuckler" or _call_cd > 0.0 or level == null:
+		return
+	_call_cd = 8.0
+	var rallied := false
+	for e in level.enemies:
+		if e == self or e.kind != "knuckler" or e.hunting():
+			continue
+		if e.state in ["dispersed", "stagger", "stunned", "lurk", "retreat"]:
+			continue
+		if e.global_position.distance_to(global_position) > 13.0:
+			continue
+		e.goal = goal
+		e.heading = heading
+		e._search = []
+		e._path = []
+		e._repath = 0.0
+		e._timer = maxf(e._timer, 12.0)
+		e.state = "investigate"
+		rallied = true
+	if rallied:
+		UI.caption("clicking answers clicking, from across the room")
+
 # ------------------------------------------------------------------ damage
 ## A wrench blow. Returns false when it cannot be harmed.
 func hit() -> bool:
@@ -133,21 +222,84 @@ func hit() -> bool:
 	if kind == "listener":
 		UI.toast("The wrench passes straight through.")
 		return false
-	Sfx.play("hit", -4.0)
+	if braced():
+		_deflect()
+		return false
+	_deflections = 0
+	Sfx.play("hit", -2.0)
+	Sfx.play("clank", -12.0, 1.35)
 	UI.hud.hit_marker = 0.25
+	_impact(true)
 	if kind == "knuckler":
 		disperse(30.0)
+		_burst_apart()
 	elif state == "lurk":
 		disperse(60.0)
+		_burst_apart()
 		UI.caption("the heap bursts into loose coats")
 	elif state == "stagger" or state == "stunned":
 		disperse(45.0)
+		_burst_apart()
 		UI.caption("the ragpicker falls apart, for now")
 		Game.make_noise(global_position, 10.0)
 	else:
+		UI.caption("the blow folds it back")
+		_shove(0.35)
 		stagger(5.0)
 		Sfx.play_at(level, global_position + Vector3.UP, "groan", 2.0, 16.0)
 	return true
+
+## An alerted ragpicker has its coats up and takes a blow without folding. It has to be caught
+## unaware, or just as it notices Morrow, or after a strike that missed, was blocked or parried,
+## or while something else has it helpless. Story difficulty keeps the old forgiving rule.
+func braced() -> bool:
+	if kind != "ragpicker" or Game.difficulty == 0:
+		return false
+	match state:
+		"chase":
+			return _tele <= 0.0
+		"windup", "strike":
+			return true
+		"recover":
+			return not _open
+	return false
+
+func _deflect() -> void:
+	Sfx.play("clank", -2.0, 0.62)
+	_impact(false)
+	UI.caption("the coats swallow the blow")
+	# A swing already coming cannot be stopped this way: that is the moment to dodge or guard.
+	if state == "chase":
+		_flinch = FLINCH
+		_shove(0.55)
+		rig.play("stagger", FLINCH)
+	_deflections += 1
+	if _deflections % 3 == 0:
+		UI.toast("Not while the coats are up. Wait for them to drop.")
+	if not Game.has("openings_taught"):
+		Game.set_flag("openings_taught")
+		UI.toast("Its coats are up. Make an opening: [%s] clear as it strikes, or guard with [%s] - then hit." % [Settings.key_label("dodge"), Settings.key_label("aim")], 6.0)
+
+func _impact(strong: bool) -> void:
+	var toward: Vector3 = Vector3.ZERO
+	if level.player:
+		toward = ((level.player.global_position - global_position) * Vector3(1, 0, 1)).normalized()
+		level.player.impact(strong)
+	var height: float = 1.1 if kind == "ragpicker" else 0.35
+	Impact.sparks(level, global_position + Vector3(0, height, 0) + toward * 0.35, strong)
+	_hitstop = 0.09 if strong else 0.05
+	rig.set_process(false)
+
+func _burst_apart() -> void:
+	Impact.scraps(level, global_position + Vector3(0, 0.9 if kind == "ragpicker" else 0.3, 0))
+	Sfx.play_at(level, global_position + Vector3.UP, "bones", 2.0, 16.0)
+
+## Knocked back along the line of the blow, never through walls.
+func _shove(distance: float) -> void:
+	if level.player == null:
+		return
+	var away: Vector3 = (global_position - level.player.global_position) * Vector3(1, 0, 1)
+	move_and_collide(away.normalized() * distance)
 
 func stagger(seconds: float) -> void:
 	state = "stagger"
@@ -189,6 +341,9 @@ func push(v: Vector3) -> void:
 		stagger(1.0)
 
 func reset() -> void:
+	_hitstop = 0.0
+	_flinch = 0.0
+	rig.set_process(true)
 	_set_state("lurk" if kind == "lurker" else "patrol")
 	awareness = 0.0
 	position = patrol[0]
@@ -225,9 +380,16 @@ func _lamp_on_me(player, reach: float) -> bool:
 # ------------------------------------------------------------------ frame
 func _physics_process(delta: float) -> void:
 	_attack_cd -= delta
+	_wary_t -= delta
+	_call_cd -= delta
 	_soak = maxf(0.0, _soak - delta * 0.6)
 	var player = level.player
 	if player == null:
+		return
+	if _hitstop > 0.0:
+		_hitstop -= delta
+		if _hitstop <= 0.0:
+			rig.set_process(true)
 		return
 	if state == "dispersed":
 		_timer -= delta
@@ -256,6 +418,10 @@ func _physics_process(delta: float) -> void:
 			_attack_cd = 0.8
 			state = "patrol"
 		return
+	if _flinch > 0.0 and state == "chase":
+		_flinch -= delta
+		rig.speed = 0.0
+		return
 	if state == "lurk":
 		_lurk(player, d)
 		return
@@ -281,15 +447,17 @@ func _physics_process(delta: float) -> void:
 			goal = pp
 			_search = []
 			_timer = 3.0
+			_call_others()
 		elif awareness > 0.4:
 			state = "investigate"
 			goal = pp
 			_timer = maxf(_timer, 6.0)
 	else:
-		awareness = maxf(0.0, awareness - delta * 0.45)
+		awareness = maxf(0.0, awareness - delta * (0.16 if _wary_t > 0.0 else 0.45))
 	if player.mode == "hidden" and state == "chase":
 		state = "investigate"
 		_timer = 6.0
+		_wary_t = 14.0
 	# A lurker never loses a Morrow who turns his back; it has no other sense.
 	if kind == "lurker":
 		if _lamp_on_me(player, 10.0):
@@ -355,6 +523,7 @@ func _physics_process(delta: float) -> void:
 				if _timer <= 0:
 					state = "investigate"
 					_timer = 15.0
+					_wary_t = 16.0
 	_wait -= delta
 	if _tele > 0:
 		_tele -= delta
@@ -457,6 +626,9 @@ func _begin_search() -> void:
 	_search = []
 	var guesses := [goal + heading.normalized() * 3.0 if heading.length() > 0.2 else Vector3.INF,
 		goal + Vector3(3.0, 0, 0), goal + Vector3(0, 0, -3.0), goal + Vector3(-2.0, 0, 2.0)]
+	if _locker_goal != Vector3.INF:
+		guesses.insert(0, _locker_goal)
+		_locker_goal = Vector3.INF
 	for g in guesses:
 		if g != Vector3.INF and level.walkable(level.to_cell(g)) and _search.size() < 3:
 			_search.append(g)
@@ -467,11 +639,21 @@ func _windup(player) -> void:
 	state = "windup"
 	_phase_t = STATS[kind]["windup"] * _by_difficulty([1.35, 1.0, 0.85])
 	_struck = false
+	_open = true
+	_overreach = false
 	rig.play("windup", _phase_t, true)
 	rig.head_tilt = 0.3
 	rig.speed = 0.0
 	Sfx.play_at(level, global_position + Vector3.UP, {"knuckler": "clicks", "listener": "whisper"}.get(kind, "groan"), 6.0, 20.0)
-	UI.caption({"knuckler": "clicking stops - it crouches", "listener": "every voice draws breath"}.get(kind, "coats heave up to strike"))
+	if not Game.has("combat_reminded"):
+		# Guard/dodge are taught in the prologue but first needed much later; re-teach once, here.
+		Game.set_flag("combat_reminded")
+		if kind == "listener":
+			UI.toast("It draws breath — [%s] clear of the line. A guard won't stop it." % [Settings.key_label("dodge")], 4.5)
+		else:
+			UI.toast("It rears back — [%s] sideways, or hold [%s] to guard." % [Settings.key_label("dodge"), Settings.key_label("aim")], 4.5)
+	else:
+		UI.caption({"knuckler": "clicking stops - it crouches", "listener": "every voice draws breath"}.get(kind, "coats heave up to strike"))
 	_turn(player.global_position - global_position, 1.0)
 
 func _combat(delta: float, player, d: float, s: Dictionary, safe: bool) -> void:
@@ -500,7 +682,9 @@ func _combat(delta: float, player, d: float, s: Dictionary, safe: bool) -> void:
 					_land(player)
 			if state == "strike" and _phase_t <= 0:
 				state = "recover"
-				_phase_t = s["recover"]
+				_phase_t = s["recover"] * (OVERREACH if _overreach else 1.0)
+				if _cone and _open:
+					_cone.light_color = Color("e8f4ff")   # eyes wash out: it is open
 		"recover":
 			if _phase_t <= 0:
 				rig.head_tilt = 0.0
@@ -510,6 +694,7 @@ func _combat(delta: float, player, d: float, s: Dictionary, safe: bool) -> void:
 				_timer = 6.0
 
 func _land(player) -> void:
+	Game.death_cause = kind
 	var result: String = player.receive_attack(STATS[kind]["damage"], global_position, kind == "listener")
 	match result:
 		"parried":
@@ -520,8 +705,16 @@ func _land(player) -> void:
 			_phase_t = 1.5
 			rig.play("stagger", 0.5)
 			return
-		"dodged", "immune":
+		"dodged":
+			_overreach = true
+			if level.player:
+				level.player.ready_counter()
+			UI.caption("it overreaches - now")
 			return
+		"immune":
+			_open = false
+			return
+	_open = false
 	_attack_cd = 3.0
 	if player.mode == "hand":
 		player.exit_hand()

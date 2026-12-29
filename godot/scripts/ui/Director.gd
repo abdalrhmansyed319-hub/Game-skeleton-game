@@ -24,6 +24,7 @@ var _sway := 0.0
 var _key: OmniLight3D   # soft fill that travels with the lens so faces always read
 
 func play(lvl, list: Array, done := Callable()) -> void:
+	Sfx.stop_dialogue()
 	if active:
 		finish()
 	if list.is_empty() or lvl == null or lvl.player == null or (DisplayServer.get_name() == "headless" and not force):
@@ -108,11 +109,10 @@ func _next() -> void:
 		Sfx.play("radio", -12.0)
 	elif who == "Undertone":
 		Sfx.play("whisper", -4.0)
-	if Settings.get_v("tts") and text != "" and DisplayServer.get_name() != "headless":
-		var voices := DisplayServer.tts_get_voices_for_language("en")
-		if not voices.is_empty():
-			DisplayServer.tts_stop()
-			DisplayServer.tts_speak(text, voices[0], 70)
+	var voice_length := Sfx.voice_duration(text, who)
+	var voice_started := Sfx.play_dialogue(text, who)
+	if voice_started:
+		_len = maxf(_len, voice_length + 0.25)
 	_place_camera(0.0)
 
 func _place_camera(k: float) -> void:
@@ -189,6 +189,7 @@ func skip_all() -> void:
 func finish() -> void:
 	if not active:
 		return
+	Sfx.stop_dialogue()
 	active = false
 	visible = false
 	for w in _walks:

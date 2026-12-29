@@ -1,5 +1,8 @@
 extends "res://scripts/world/Level.gd"
 const Scenes := preload("res://scripts/levels/Scenes.gd")
+const RelayRules := preload("res://scripts/levels/RelayRules.gd")
+## Extra seconds between sweeps once the relay carries a true signal.
+const CALM := 3.0
 ## What We Keep: rescue Vale, stabilise the reservoir, choose.
 
 var _vale: Node3D
@@ -11,6 +14,7 @@ var _sweep_t := 6.0
 var _sweep_rect := Rect2()
 var _sweep_warn := false
 var _sweep_axis := 0
+var _relay := {"state": RelayRules.START.duplicate(), "wrong": 0}
 
 func build() -> void:
 	style["ceiling"] = false
@@ -92,9 +96,7 @@ func build() -> void:
 	sign_at(rp + Vector3(0, 2.2, 0), "SIGNAL RELAY", Color("ffc52f"), 34)
 	_collider(world_body, rp + Vector3(0.6, 0.7, 0), Vector3(0.5, 1.4, 1.2))
 	interact("relay", rp + Vector3(-0.3, 0, 0), "Tune the signal relay", func():
-		UI.menus.relay_panel([1, 2, 1], func():
-			stage("relay")
-			UI.toast("Signal matched. (%d/3)" % _count())),
+		UI.menus.relay_panel(_relay, _relay_done),
 		{"cond": func(): return Game.has("vale_safe") and not Game.has("relay")})
 	for i in 2:
 		var cp := pos("crack%d" % (i + 1), 0.6)
@@ -120,6 +122,19 @@ func build() -> void:
 	_sweep = M.box(self, Vector3(1, 0.04, 1), M.flat(Color(0.12, 0.75, 0.7, 0.24), 0.2, 0.0, 0.35), Vector3.ZERO)
 	_sweep.visible = false
 	pip_spot(pos("pip"))
+
+func _relay_done() -> void:
+	stage("relay")
+	UI.toast("Signal matched. (%d/3)" % _count())
+	UI.caption("the relay steadies: the sweep slows")
+	_sweep_t = sweep_pause()
+	_sweep_warn = false
+	_sweep.visible = false
+	UI.say([["", "The carrier catches. Under the hiss, very far off, thousands of people are humming the same song - in tune."], ["Dot", "That is the municipal signal. That is us."]])
+
+## Seconds between a surge and the next warning.
+func sweep_pause() -> float:
+	return (6.5 if Game.difficulty < 2 else 5.0) + (CALM if Game.has("relay") else 0.0)
 
 func _count() -> int:
 	return int(Game.has("pressure")) + int(Game.has("relay")) + int(Game.has("barrier"))
@@ -194,10 +209,11 @@ func _physics_process(delta: float) -> void:
 	else:
 		_sweep_warn = false
 		_sweep.visible = false
-		_sweep_t = 6.5 if Game.difficulty < 2 else 5.0
+		_sweep_t = sweep_pause()
 		Sfx.play("surge", 3.0)
 		var p: Vector3 = player.global_position
 		if _sweep_rect.has_point(Vector2(p.x, p.z)) and not near_station(p):
+			Game.death_cause = "sweep"
 			player.hurt(1, p + Vector3(0, 0, -1))
 
 func intro() -> void:
