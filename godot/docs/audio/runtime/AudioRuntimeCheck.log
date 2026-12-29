@@ -10,8 +10,9 @@ DisplayServer=X11 output=Default mix_rate=44100.0
 Godot loaded 395/395 recorded OGGs
 == Voice bus, volume, mute and replacement
 == UI dialogue transitions
+== Combined recorded sequence
 == Dynamic and optional recorded lines
 == Pause, resume, menus and settings
 == Cinematics, director and scene changes
 Runtime report: /home/runner/work/_temp/runtime_audio_verification.json
-Audio runtime checks: 518 checks, 0 failures
+Audio runtime checks: 529 checks, 0 failures

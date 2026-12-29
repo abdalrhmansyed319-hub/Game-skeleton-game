@@ -1,7 +1,7 @@
 {
 	"audio_mix_rate": 44100.0,
 	"audio_output_device": "Default",
-	"checks": 518,
+	"checks": 529,
 	"clip_failures": [],
 	"display_server": "X11",
 	"engine_version": "4.4.1-stable (official)",
@@ -14,6 +14,10 @@
 	"sections": {
 		"Cinematics, director and scene changes": {
 			"checks": 32,
+			"failures": 0
+		},
+		"Combined recorded sequence": {
+			"checks": 11,
 			"failures": 0
 		},
 		"Dynamic and optional recorded lines": {
@@ -37,6 +41,6 @@
 			"failures": 0
 		}
 	},
-	"voice_capture_end_bytes": 1204224,
-	"voice_capture_start_bytes": 1181696
+	"voice_capture_end_bytes": 1447936,
+	"voice_capture_start_bytes": 1419264
 }
