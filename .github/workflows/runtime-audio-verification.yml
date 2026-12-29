@@ -35,7 +35,11 @@ jobs:
         run: |
           set -euxo pipefail
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri pulseaudio pulseaudio-utils libpulse0
+          sudo apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri pulseaudio pulseaudio-utils libpulse0 mesa-vulkan-drivers libvulkan1
+          VULKAN_ICD="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name 'lvp_icd*.json' -print -quit)"
+          if [ -n "$VULKAN_ICD" ]; then
+            echo "VK_ICD_FILENAMES=$VULKAN_ICD" >> "$GITHUB_ENV"
+          fi
 
       - name: Download and verify Godot 4.4.1
         env:
