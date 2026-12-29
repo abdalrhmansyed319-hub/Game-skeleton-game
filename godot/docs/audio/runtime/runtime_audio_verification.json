@@ -6,7 +6,7 @@
 	"display_server": "X11",
 	"engine_version": "4.4.1-stable (official)",
 	"executed": "Godot import/load, Sfx playback state, UI dialogue, dynamic/optional resolution, pause/resume, settings, cinematics, director, and scene changes",
-	"failures": 2,
+	"failures": 0,
 	"loaded_clips": 395,
 	"not_proven": "No human listening test; playback state and stream routing are not proof of audible speaker output.",
 	"optional_clips": 9,
@@ -14,7 +14,7 @@
 	"sections": {
 		"Cinematics, director and scene changes": {
 			"checks": 32,
-			"failures": 2
+			"failures": 0
 		},
 		"Dynamic and optional recorded lines": {
 			"checks": 37,
@@ -37,6 +37,6 @@
 			"failures": 0
 		}
 	},
-	"voice_capture_end_bytes": 2141944,
-	"voice_capture_start_bytes": 2117368
+	"voice_capture_end_bytes": 1204224,
+	"voice_capture_start_bytes": 1181696
 }
