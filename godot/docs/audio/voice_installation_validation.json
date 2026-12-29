@@ -1,0 +1,63 @@
+{
+  "date_utc": "2026-12-29",
+  "status": "static_validation_passed_godot_import_and_playback_pending",
+  "archive": {
+    "file": "google_drive/Last_Shift_Below_VoiceFiles_FINAL.zip",
+    "sha256": "3660dbf43ddf08c8db1c377403a02cef6e9d3f82a52793cffc1396c4ddee6bfe",
+    "zip_crc_valid": true,
+    "unsafe_or_duplicate_paths": 0
+  },
+  "installed_runtime_audio": {
+    "required_ogg": 386,
+    "optional_ogg": 9,
+    "ogg_byte_identical_to_archive": 395,
+    "import_sidecars": 395,
+    "mp3_masters_copied_to_runtime": 0,
+    "existing_sfx_files_preserved": 55
+  },
+  "archive_audio_validation": {
+    "mp3_masters_parsed": 395,
+    "mp3_parse_errors": 0,
+    "note": "MP3 master headers/streams were parsed with Mutagen; this is not a full audio decode. MP3 masters remain in the supplied archive, not in the runtime folders."
+  },
+  "catalogue": {
+    "text_entries": 395,
+    "source_aliases": 45,
+    "optional_journal_clips": 9,
+    "dynamic_formatted_cases_checked": 11,
+    "ragpicker_variant_cases_checked": 2,
+    "optional_narration_is_opt_in": true
+  },
+  "godot_resource_metadata": {
+    "uid_alphabet": "Godot 4.4.1 ResourceUID 34-character alphabet",
+    "uid_round_trip_verified": 395,
+    "uid_collisions_across_project": 0,
+    "voice_catalogue_script_uid_added": true,
+    "note": "This is source-level validation of sidecars, not a Godot editor import."
+  },
+  "static_checks": {
+    "gdtoolkit_parser": "All 95 GDScript files under scripts/ and tests/ parsed successfully.",
+    "gdscript_analyzer": "@gdscript-analyzer/core 0.6.1: 227 diagnostics before and 227 after; no new diagnostic group versus HEAD. Existing findings remain.",
+    "python_helpers": "py_compile passed; mock request used model=s3-pro-free, language=en, format=mp3.",
+    "workflow_yaml": "Parsed successfully; default model is s3-pro-free.",
+    "diff_check": "git diff --check passed."
+  },
+  "fish_audio": {
+    "real_api_requests_made_during_installation": 0,
+    "real_generation_attempted": false,
+    "mock_generation_test": "passed with a fake SDK; no network or real key",
+    "model_default": "s3-pro-free",
+    "checkpoint_preserved": true,
+    "checkpoint_last_attempt": "bell_chamber_break_out_01",
+    "checkpoint_completed_clips": 0,
+    "checkpoint_http_status": 402,
+    "note": "Installed OGG files are recognized by the batch helper, so a dry run requests zero clips. No API key is stored in this report."
+  },
+  "not_yet_validated": [
+    "Godot editor import and UID cache regeneration",
+    "actual AudioStreamOggVorbis loading and audible playback",
+    "subtitle timing against real audio",
+    "pause/resume and skip behavior in the running game",
+    "full UICheck.gd runtime test"
+  ]
+}

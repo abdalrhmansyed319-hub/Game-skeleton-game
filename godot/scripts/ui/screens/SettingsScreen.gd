@@ -352,6 +352,7 @@ func _page_audio() -> void:
 	_section("Volume")
 	_slider("Master", "volume", 0.0, 1.0, 0.05)
 	_slider("Sound effects", "sfx", 0.0, 1.0, 0.05)
+	_slider("Dialogue voices", "voice", 0.0, 1.0, 0.05)
 	_slider("Environment (ambience)", "ambience", 0.0, 1.0, 0.05)
 	_note("Last Shift Below has no music by design. What you hear is the works.")
 
@@ -391,7 +392,8 @@ func _page_subtitles() -> void:
 	var b := _slider("Background strength", "subtitle_bg", 0.0, 1.0, 0.05)
 	_check("Speaker names", "speaker_names")
 	_check("Sound descriptions", "sound_captions")
-	_check("Read dialogue aloud (system text-to-speech)", "tts")
+	_check("Recorded dialogue voices", "dialogue_voice")
+	_check("System text-to-speech fallback", "tts")
 	_section("Preview")
 	_body.add_child(sample)
 	var l := T.wrapped(sample, "DOT   Morrow, if you can read this, the settings work.", T.MEDIUM, 22, T.BONE)

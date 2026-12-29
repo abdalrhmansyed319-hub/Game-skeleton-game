@@ -1,0 +1,159 @@
+name: Runtime audio verification
+
+# Manual only. This workflow does not read Fish Audio credentials and never
+# generates or regenerates recordings.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: runtime-audio-verification
+  cancel-in-progress: false
+
+jobs:
+  godot-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install display and audio dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb xauth libasound2 libgl1-mesa-dri
+
+      - name: Download and verify Godot 4.4.1
+        env:
+          GODOT_VERSION: 4.4.1-stable
+          GODOT_ASSET: Godot_v4.4.1-stable_linux.x86_64.zip
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/godot"
+          curl -fL --retry 5 --retry-all-errors \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/SHA512-SUMS.txt" \
+            -o "$RUNNER_TEMP/godot/SHA512-SUMS.txt"
+          curl -fL --retry 5 --retry-all-errors \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/${GODOT_ASSET}" \
+            -o "$RUNNER_TEMP/godot/${GODOT_ASSET}"
+          python3 - <<'PY'
+import hashlib
+import os
+from pathlib import Path
+root = Path(os.environ['RUNNER_TEMP']) / 'godot'
+name = os.environ['GODOT_ASSET']
+expected = None
+for line in (root / 'SHA512-SUMS.txt').read_text().splitlines():
+    fields = line.split(maxsplit=1)
+    if len(fields) == 2 and fields[1].replace('\\', '') == name:
+        expected = fields[0]
+        break
+if expected is None:
+    raise SystemExit(f'No official SHA-512 entry for {name}')
+actual = hashlib.sha512((root / name).read_bytes()).hexdigest()
+if actual != expected:
+    raise SystemExit(f'Godot checksum mismatch: expected {expected}, got {actual}')
+print(f'Verified official Godot asset SHA-512: {actual}')
+PY
+          unzip -q "$RUNNER_TEMP/godot/${GODOT_ASSET}" -d "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot/Godot_v4.4.1-stable_linux.x86_64" --version
+
+      - name: Import the complete Godot project
+        env:
+          GODOT: ${{ runner.temp }}/godot/Godot_v4.4.1-stable_linux.x86_64
+        run: |
+          set -euo pipefail
+          "$GODOT" --headless --path godot --import 2>&1 | tee "$RUNNER_TEMP/godot-import.log"
+
+      - name: Configure ALSA raw capture
+        env:
+          CAPTURE: ${{ runner.temp }}/lsb-audio.raw
+        run: |
+          set -euo pipefail
+          cat > "$HOME/.asoundrc" <<EOF
+          pcm.!default {
+              type file
+              slave.pcm "null"
+              file "$CAPTURE"
+              format "raw"
+          }
+          EOF
+          cat "$HOME/.asoundrc"
+
+      - name: Run UICheck inside Godot
+        env:
+          GODOT: ${{ runner.temp }}/godot/Godot_v4.4.1-stable_linux.x86_64
+        shell: bash
+        run: |
+          set -o pipefail
+          xvfb-run -a -s '-screen 0 1600x900x24' "$GODOT" \
+            --path godot --audio-driver ALSA --rendering-method gl_compatibility \
+            --fixed-fps 60 res://tests/UICheck.tscn 2>&1 | tee "$RUNNER_TEMP/UICheck.log"
+
+      - name: Run recorded-audio runtime checks
+        env:
+          GODOT: ${{ runner.temp }}/godot/Godot_v4.4.1-stable_linux.x86_64
+          LSB_RUNTIME_REPORT: ${{ runner.temp }}/runtime_audio_verification.json
+        shell: bash
+        run: |
+          set -o pipefail
+          xvfb-run -a -s '-screen 0 1600x900x24' "$GODOT" \
+            --path godot --audio-driver ALSA --rendering-method gl_compatibility \
+            --disable-vsync res://tests/AudioRuntimeCheck.tscn 2>&1 | tee "$RUNNER_TEMP/AudioRuntimeCheck.log"
+
+      - name: Inspect runtime logs and captured PCM
+        if: always()
+        env:
+          CAPTURE: ${{ runner.temp }}/lsb-audio.raw
+        run: |
+          python3 - <<'PY'
+import array
+import json
+import os
+from pathlib import Path
+root = Path(os.environ['RUNNER_TEMP'])
+results = {}
+for name in ('godot-import.log', 'UICheck.log', 'AudioRuntimeCheck.log'):
+    path = root / name
+    text = path.read_text(errors='replace') if path.exists() else ''
+    results[name] = {
+        'script_errors': [line for line in text.splitlines() if 'SCRIPT ERROR' in line or 'Parse Error' in line],
+        'godot_errors': [line for line in text.splitlines() if line.startswith('ERROR:')],
+    }
+    print(name, json.dumps(results[name], indent=2))
+capture = Path(os.environ['CAPTURE'])
+if capture.exists():
+    data = capture.read_bytes()
+    samples = array.array('h')
+    samples.frombytes(data[:len(data) - (len(data) % 2)])
+    nonzero = sum(sample != 0 for sample in samples)
+    peak = max((abs(sample) for sample in samples), default=0)
+    results['pcm_capture'] = {'bytes': len(data), 'samples': len(samples), 'nonzero_samples': nonzero, 'peak_abs': peak}
+    print('PCM capture:', json.dumps(results['pcm_capture'], indent=2))
+    (root / 'pcm_capture.json').write_text(json.dumps(results['pcm_capture'], indent=2) + '\n')
+else:
+    results['pcm_capture'] = {'error': 'capture file was not created'}
+    print('PCM capture was not created')
+(root / 'runtime_log_audit.json').write_text(json.dumps(results, indent=2) + '\n')
+for name, result in results.items():
+    if name.endswith('.log') and (result['script_errors'] or result['godot_errors']):
+        raise SystemExit(f'Godot errors found in {name}')
+PY
+
+      - name: Upload runtime evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: runtime-audio-verification-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/godot-import.log
+            ${{ runner.temp }}/UICheck.log
+            ${{ runner.temp }}/AudioRuntimeCheck.log
+            ${{ runner.temp }}/runtime_audio_verification.json
+            ${{ runner.temp }}/runtime_log_audit.json
+            ${{ runner.temp }}/pcm_capture.json
+            ${{ runner.temp }}/lsb-audio.raw
+          if-no-files-found: ignore
+          retention-days: 14

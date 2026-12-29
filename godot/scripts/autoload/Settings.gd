@@ -49,12 +49,12 @@ var bindings := {}
 
 var values := {
 	"subtitle_size": 22, "subtitle_bg": 0.65, "speaker_names": true, "sound_captions": true,
-	"tts": false, "mouse_sens": 1.0, "pad_sens": 1.0, "invert_y": false, "camera_shake": 1.0,
+	"tts": false, "dialogue_voice": true, "mouse_sens": 1.0, "pad_sens": 1.0, "invert_y": false, "camera_shake": 1.0,
 	"outlines": false, "toggle_hold": false, "nav_assist": false, "objective_marker": true,
 	"tuner_visual": true, "volume": 0.8, "ambience": 0.8, "fullscreen": false, "brightness": 1.0,
 	"high_quality": true,
 	"fog": true, "ssao": true, "ssr": true, "msaa": 1, "render_scale": 1.0, "shadow_size": 4096,
-	"vsync": true, "resolution": "1600 × 900", "sfx": 1.0, "ui_scale": 1.0,
+	"vsync": true, "resolution": "1600 × 900", "sfx": 1.0, "voice": 1.0, "ui_scale": 1.0,
 	"high_contrast": false, "reduce_motion": false, "flash_strength": 1.0,
 	"gfx_mode": "auto", "shadow_quality": 3, "texture_quality": 2, "fxaa": false, "ssil": false,
 	"water_lite": false, "effects": 2, "vsync_mode": 1, "fps_limit": 0, "show_fps": false,
