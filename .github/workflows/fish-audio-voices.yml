@@ -141,7 +141,8 @@ jobs:
           if [ -n "$MODEL" ]; then
             args+=(--model "$MODEL")
           fi
-          python godot/tools/fish_audio_batch.py "${args[@]}"
+          printf '::notice::Fish Audio args limit=%s resume=%s all=%s\n' "$LIMIT" "$RESUME" "$ALL"
+          python godot/tools/fish_audio_batch.py --check "${args[@]}"
 
       - name: Upload audio and checkpoint
         if: always()
