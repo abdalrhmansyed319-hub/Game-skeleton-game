@@ -91,16 +91,15 @@ jobs:
           set +e
           output="$(python godot/tools/fish_audio_batch.py --verify-api 2>&1)"
           status=$?
-          set -e
-          if [ "$status" -ne 0 ]; then
-            safe_message="$(printf '%s\n' "$output" | grep -E '^Fish Audio (verification|client|command)' | head -n 1 | sed -E 's/[A-Za-z0-9_-]{24,}/[redacted]/g')"
-            if [ -z "$safe_message" ]; then
-              safe_message="Fish Audio verification command exited with status $status"
-            fi
-            printf '::error::%s\n' "$safe_message"
-          else
+          if [ "$status" -eq 0 ]; then
             printf '%s\n' "$output"
+            exit 0
           fi
+          safe_message="$(printf '%s\n' "$output" | grep -E '^Fish Audio (verification|client|command)' | head -n 1 | sed -E 's/[A-Za-z0-9_-]{24,}/[redacted]/g' || true)"
+          if [ -z "$safe_message" ]; then
+            safe_message="Fish Audio verification command exited with status $status"
+          fi
+          printf '::error::%s\n' "$safe_message"
           exit "$status"
 
       - name: Generate the requested batch
