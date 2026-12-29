@@ -6,7 +6,7 @@
 	"display_server": "X11",
 	"engine_version": "4.4.1-stable (official)",
 	"executed": "Godot import/load, Sfx playback state, UI dialogue, dynamic/optional resolution, pause/resume, settings, cinematics, director, and scene changes",
-	"failures": 3,
+	"failures": 2,
 	"loaded_clips": 395,
 	"not_proven": "No human listening test; playback state and stream routing are not proof of audible speaker output.",
 	"optional_clips": 9,
@@ -34,9 +34,9 @@
 		},
 		"Voice bus, volume, mute and replacement": {
 			"checks": 25,
-			"failures": 1
+			"failures": 0
 		}
 	},
-	"voice_capture_end_bytes": 1698692,
-	"voice_capture_start_bytes": 1672068
+	"voice_capture_end_bytes": 2141944,
+	"voice_capture_start_bytes": 2117368
 }

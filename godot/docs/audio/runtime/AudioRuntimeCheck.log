@@ -9,12 +9,11 @@ DisplayServer=X11 output=Default mix_rate=44100.0
 == Godot import recognition
 Godot loaded 395/395 recorded OGGs
 == Voice bus, volume, mute and replacement
-FAIL: recorded playback remains active after audio frames
 == UI dialogue transitions
 == Dynamic and optional recorded lines
 == Pause, resume, menus and settings
 == Cinematics, director and scene changes
-FAIL: story card starts recorded narration
-FAIL: opening card has one active voice
+FAIL: story card starts recorded narration: playing=false stream_paused=false tree_paused=true modal=false cine=true/false pos=0.000 len=4.693 queue=0
+FAIL: opening card has one active voice: playing=false stream_paused=false tree_paused=true modal=false cine=true/false pos=0.000 len=4.693 queue=0
 Runtime report: /home/runner/work/_temp/runtime_audio_verification.json
-Audio runtime checks: 518 checks, 3 failures
+Audio runtime checks: 518 checks, 2 failures
