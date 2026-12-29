@@ -1,7 +1,11 @@
 # Last Shift Below
 
 Third-person survival horror adventure for PC, built with **Godot 4.4** (GDScript, Forward+).
-Version 0.9.0: a substantial development build, **not a finished commercial release**.
+Version 1.0.0 (developed from the 0.9.0 project): enemy memory and rallying, bell learning,
+the Press Line die block / reversible belt / double-stamping press, and Relay Gallery power
+routing with an insulated parking pad. See `DEVELOPMENT_REPORT_1.0.0.md` for what changed and
+`QA_REPORT_1.0.0.md` for what was and was not tested in this environment - still a development
+build, not a finished commercial release.
 See `docs/GAMEPLAY_DESIGN.md` for the variety matrix, design reasoning and real playtime position.
 See `docs/DEVELOPMENT_REPORT.md` for what changed and what is not done, and `docs/QA_REPORT.md` for test results.
 
@@ -27,6 +31,7 @@ in this download.
 | Action | Keyboard / mouse | Gamepad |
 |---|---|---|
 | Move / run / crouch | WASD / Shift / Ctrl or C | Left stick / L3 / B |
+| Dodge | Space | Left bumper |
 | Interact, hide, leave hiding | E | A |
 | Aim / use tool | RMB / LMB | LT / RT |
 | Tools | 1–5, wheel | D-pad right |
@@ -125,4 +130,8 @@ Prologue → Ch1 → **The Overflow** → Ch2 → **The Great Cistern** → Ch3 
 
 ## 0.9.0 reports
 `ERROR_REPAIR_REPORT_0.9.0.md`, `UI_UX_DESIGN_REPORT_0.9.0.md`, `CHANGELOG_0.9.0.md`, `QA_REPORT_0.9.0.md`.
+## 1.0.0 reports
+`DEVELOPMENT_REPORT_1.0.0.md`, `ENEMY_COMBAT_REPORT_1.0.0.md`, `BOSS_ENCOUNTER_REPORT_1.0.0.md`,
+`LEVEL_DESIGN_REPORT_1.0.0.md`, `QA_REPORT_1.0.0.md`, `COMPLETE_DEVELOPMENT_LOG_1.0.0.md`, `CHANGELOG_1.0.0.md`.
+Screenshots for 1.0.0 are in `docs/screenshots/1.0.0/` (see `SOURCE.md` there for provenance).
 The files in `docs/` other than screenshots describe 0.7.0.

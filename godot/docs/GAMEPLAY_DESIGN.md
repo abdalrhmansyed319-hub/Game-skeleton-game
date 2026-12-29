@@ -55,3 +55,25 @@ repeated sessions with real players. A workable order:
 3. One new act per chapter, each a second stage of that chapter's mechanic (two-channel crate yards
    with sluice heights; moving floodlights; echoes that repeat actions, not only steps).
 4. Reassess the target from measured playtimes, not estimates.
+
+## Post-1.0.0 design update (2026-12-28)
+
+The matrix above is the 0.7.0 plan and is now partly historical: the Press Line die-block/jam/belt
+redesign and the Relay Gallery pad/routing redesign shipped in 1.0.0, so "weakest section" and the
+Relay verb notes above no longer describe the build. Minute figures remain unmeasured guesses.
+
+Design pillars that still hold, re-verified against current source:
+
+- One verb is taught by a problem, then used immediately (hand/port → latch; hose → sludge;
+  tuner → speakers; sealant → crack). The exception — guard/dodge taught in the Prologue but first
+  needed in Ch2 — is now reinforced by a one-time, kind-aware reminder at the first enemy windup.
+- Every threat has a tell (cone/caption/hum/flicker/sweep line); failure is cheap (checkpoint,
+  −1 segment, respawn at last safe point). "Fair in code" is not the same as "feels fair" — both
+  need playtests.
+- Wings are mandatory interlocks but each is a different problem (manifold, crates/currents,
+  patrolled vault, light routing, echo recording); completion now states the route release.
+- Optional jobs pay 1 brass fitting (once each); the journal/workbench loop is: explore → salvage,
+  secrets, jobs → fittings → station upgrades.
+- The opening work order now also teaches camera look and the journal key (gear pickup line).
+
+See `../SCIENCE_BASED_DESIGN_OVERHAUL.md` for the full audit, roadmap, and playtesting plan.

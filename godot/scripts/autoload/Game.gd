@@ -78,6 +78,71 @@ var explored := {}       # "x,y" -> true for the current level
 var ending := ""
 var parts := 0
 var upgrades: Array = []
+var death_cause := ""    # what last harmed Morrow; read once by the recovery message
+
+## Plain-language answer to "what got me, and what do I do about it?"
+const DEATH_HINTS := {
+	"ragpicker": "A ragpicker's swing landed. Dodge sideways as it strikes, or guard late to parry, then hit back.",
+	"knuckler": "A knuckler pounced. Keep the lamp on it to hold it off; one blow scatters it.",
+	"listener": "The Listener found him. It only hears: go slowly, and give it something else to listen to.",
+	"lurker": "Something rose behind him. Watch the heaps; it cannot bear the lamp.",
+	"steam": "Scalded. The gauge twitches and reads PRESSURE RISING before every burst.",
+	"electric": "Live water. Look for the breaker before wading.",
+	"press": "Caught under a press. A red lamp burns just before it drops.",
+	"fall": "The plate gave way. Only the bright-riveted plates hold.",
+	"sweep": "Caught by the sweep. Step out of the lit strip before the surge.",
+	"choir": "Too close to the voices. It hunts by ear: use the falling water as cover.",
+	"bell": "The bell came down on him. Get clear of the brass ring before it lands.",
+	"dark": "Something in the dark reached him. Stay where the light falls.",
+	"burst": "A seal blew. Read the gauges before turning the next valve.",
+}
+
+## Returns the hint for the last harm, then forgets it.
+func take_death_hint() -> String:
+	var hint: String = DEATH_HINTS.get(death_cause, "")
+	death_cause = ""
+	return hint
+
+## [found, total] keepsakes for one district.
+func district_keepsakes(id: String) -> Array:
+	var found := 0
+	var total := 0
+	for k in COLLECTIBLES:
+		if COLLECTIBLES[k][0] == id:
+			total += 1
+			found += int(k in collectibles)
+	return [found, total]
+
+## The nearest thing brass can buy, so fittings always point somewhere.
+func next_upgrade_text() -> String:
+	var best := ""
+	for u in UPGRADES:
+		if not u in upgrades and (best == "" or UPGRADES[u][1] < UPGRADES[best][1]):
+			best = u
+	if best == "":
+		return ""
+	var short: int = UPGRADES[best][1] - parts
+	if short <= 0:
+		return "%s: affordable at a maintenance station" % UPGRADES[best][0]
+	return "%d more brass for %s" % [short, UPGRADES[best][0]]
+
+## One line on leaving a chapter: what was found, what was left, what the brass is for.
+func shift_report(id: String) -> String:
+	if not id in LEVEL_IDS:
+		return ""
+	var bits: Array = []
+	var k := district_keepsakes(id)
+	if k[1] > 0:
+		bits.append("keepsakes %d/%d" % k)
+	for j in JOBS:
+		if JOBS[j][0] == id:
+			bits.append("optional job %s" % ("done" if j in jobs else "left undone"))
+	var next := next_upgrade_text()
+	if next != "":
+		bits.append(next)
+	if bits.is_empty():
+		return ""
+	return "SHIFT REPORT - %s: %s." % [LEVEL_NAMES[id].get_slice(":", 0), " / ".join(bits)]
 
 # id: [name, cost, what it does]
 const UPGRADES := {
@@ -116,6 +181,7 @@ func new_game(diff := 1) -> void:
 	difficulty = diff
 	health = max_health()
 	tape = 0
+	death_cause = ""
 	tools = []
 	current_tool = ""
 	charges = MAX_CHARGES
@@ -217,6 +283,7 @@ func collect(id: String) -> void:
 func complete_job(id: String) -> void:
 	if not id in jobs:
 		jobs.append(id)
+		add_parts(1)
 
 # ---------------------------------------------------------------- persistence
 func snapshot() -> Dictionary:

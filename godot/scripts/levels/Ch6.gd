@@ -94,7 +94,8 @@ func build() -> void:
 	interact("relay", rp + Vector3(-0.3, 0, 0), "Tune the signal relay", func():
 		UI.menus.relay_panel([1, 2, 1], func():
 			stage("relay")
-			UI.toast("Signal matched. (%d/3)" % _count())),
+			UI.toast("Signal matched. (%d/3)" % _count())
+			UI.caption("the relay steadies under the sweep light")),
 		{"cond": func(): return Game.has("vale_safe") and not Game.has("relay")})
 	for i in 2:
 		var cp := pos("crack%d" % (i + 1), 0.6)
@@ -198,6 +199,7 @@ func _physics_process(delta: float) -> void:
 		Sfx.play("surge", 3.0)
 		var p: Vector3 = player.global_position
 		if _sweep_rect.has_point(Vector2(p.x, p.z)) and not near_station(p):
+			Game.death_cause = "sweep"
 			player.hurt(1, p + Vector3(0, 0, -1))
 
 func intro() -> void:

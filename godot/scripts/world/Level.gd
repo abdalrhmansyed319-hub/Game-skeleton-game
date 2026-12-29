@@ -534,6 +534,7 @@ func collectible(cid: String, name: String) -> void:
 	interact("item_" + cid, n.position, "Pick up " + item[1], func():
 		Game.collect(cid)
 		Sfx.play("pickup")
+		UI.toast("Keepsake %d of %d in this district." % Game.district_keepsakes(Game.COLLECTIBLES[cid][0]))
 		collect_nodes.erase(cid)
 		n.queue_free()
 		UI.toast("Found: %s  (%d/18)" % [item[1], Game.collectibles.size()])
@@ -552,7 +553,7 @@ func job(jid: String, name: String, prompt: String, cb := Callable()) -> void:
 		Game.complete_job(jid)
 		led.material_override = M.flat(Color("7dffb0"), 0.3, 0.0, 3.0)
 		Sfx.play("solve", -5.0)
-		UI.toast("Maintenance job complete: " + Game.JOBS[jid][1])
+		UI.toast("Maintenance job complete: " + Game.JOBS[jid][1] + " (+1 brass fitting).")
 		if cb.is_valid():
 			cb.call()
 		main.checkpoint(), {"hold": 1.2, "cond": func(): return not jid in Game.jobs})
@@ -571,7 +572,7 @@ func tape(name: String) -> void:
 			Sfx.play("pickup")
 			n.queue_free()
 		else:
-			UI.toast("Four rolls is the limit. Union rules."), {"cond": func(): return not Game.has(flag)})
+			UI.toast("%d rolls is the limit. Union rules." % Game.max_tape()), {"cond": func(): return not Game.has(flag)})
 
 func can_pickup(name: String) -> void:
 	var n := M.node(self, pos(name, 0.12))
@@ -935,6 +936,7 @@ func _process_hazards(delta: float, p: Vector3) -> void:
 		s["needle"].scale = Vector3.ONE * (1.0 if not warning else 1.0 + 0.6 * absf(sin(cycle * 12.0)))
 		s["label"].text = "STEAM !!!" if on else ("PRESSURE RISING" if warning else "STEAM (safe)")
 		if on and cycle > 0.25 and absf(p.x - s["pos"].x) < 1.1 and absf(p.z - s["pos"].z) < 0.55:
+			Game.death_cause = "steam"
 			player.hurt(1, s["pos"])
 	for g in purges:
 		g["cool"] = maxf(0.0, g["cool"] - delta)
@@ -942,6 +944,7 @@ func _process_hazards(delta: float, p: Vector3) -> void:
 			g["t"] -= delta
 			g["fx"].emitting = g["t"] > 0
 			if g["t"] > 0 and g["t"] < 2.7 and Vector2(p.x - g["pos"].x, p.z - g["pos"].z).length() < 1.1:
+				Game.death_cause = "steam"
 				player.hurt(1, g["pos"])
 	if not electric_cells.is_empty():
 		var live := electric_flag != "" and not Game.has(electric_flag)
@@ -956,6 +959,7 @@ func _process_hazards(delta: float, p: Vector3) -> void:
 		if live and to_cell(p) in electric_cells:
 			Sfx.play("hit")
 			UI.caption("electricity cracks")
+			Game.death_cause = "electric"
 			player.hurt(1, p)
 			player.teleport(player.last_safe)
 

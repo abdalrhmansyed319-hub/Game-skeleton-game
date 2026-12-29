@@ -220,6 +220,7 @@ func _physics_process(delta: float) -> void:
 				_struck = true
 				var front := (-rig.global_transform.basis.z).dot(to.normalized()) > 0.15
 				if d < SWEEP_REACH and (front or d < 1.4) and player.mode == "body":
+					Game.death_cause = "choir"
 					player.receive_attack(1, global_position, true)
 			if _t <= 0.0:
 				_enter("recover", 1.5)
@@ -301,6 +302,7 @@ func _shout(player) -> void:
 	player.shake = 0.8
 	UI.caption("every voice at once")
 	if player.mode == "body" and exposed(player.global_position):
+		Game.death_cause = "choir"
 		player.hurt(1, global_position)
 		goal = player.global_position * Vector3(1, 0, 1)
 		_memory = 8.0

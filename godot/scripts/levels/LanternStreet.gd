@@ -12,6 +12,7 @@ const FLOODS := [Rect2(10, 41, 9, 4), Rect2(13, 29, 9, 4), Rect2(10, 17, 7, 4)]
 
 var fuses := 0
 var _wet_step := 0.0
+var _bell_rings := {}          # bell id -> times rung: the Listener learns each cord
 
 func build() -> void:
 	next_chapter = "ch4"
@@ -60,7 +61,8 @@ func build() -> void:
 	interact("can_street", Vector3(20.0, 0, 50.0), "Pick up empty cans", func():
 		Game.cans = mini(Game.cans + 3, 5)
 		Game.select_tool("can")
-		Sfx.play("pickup"), {"cond": func(): return Game.cans == 0})
+		Sfx.play("pickup")
+		UI.toast("Empty cans. Aim and use to throw - they make noise where they land."), {"cond": func(): return Game.cans == 0})
 	Models.piece(self, "tool_can", Vector3(20.0, 0.15, 50.0), 0.0, Vector3.ONE * 2.0)
 	sign_at(Vector3(20.0, 1.0, 50.0), "CANS", Color("ddd9c9"), 26)
 	interact("exit", Vector3(16, 0, 5.2), "Fit the three fuses and start the tram", func():
@@ -143,6 +145,17 @@ func _fuse(flag: String, p: Vector3, where: String) -> void:
 		main.checkpoint()
 		UI.toast("Fuse from %s. (%d/3)" % [where, _count()]), {"radius": 1.7, "hold": 0.8, "cond": func(): return not Game.has(flag)})
 
+## The Listener learns a bell. The first ring carries across the street; the same cord
+## again carries less far, and a third time barely at all - ring a different shop.
+func bell_rings(iid: String) -> int:
+	return int(_bell_rings.get(iid, 0))
+
+func bell_radius(iid: String) -> float:
+	return [60.0, 26.0, 10.0][mini(bell_rings(iid), 2)]
+
+func bell_cooldown(iid: String) -> float:
+	return [9.0, 14.0, 20.0][mini(bell_rings(iid), 2)]
+
 func _bell(iid: String, cord: Vector3, at: Vector3) -> void:
 	var brass := M.flat(Color("b88a3a"), 0.25, 0.95)
 	M.cyl(self, 0.012, 3.0, M.flat(Color("8c1a12"), 0.6), cord + Vector3(0, 2.6, 0))
@@ -151,13 +164,20 @@ func _bell(iid: String, cord: Vector3, at: Vector3) -> void:
 	sign_at(cord + Vector3(0, 1.75, 0), "BELL CORD", Color("ffc52f"), 24)
 	var ready_at := [0.0]
 	interact(iid, cord, "Pull the bell cord (rings across the street)", func():
-		ready_at[0] = _time + 9.0
+		var heard := bell_rings(iid)
+		var radius := bell_radius(iid)
+		ready_at[0] = _time + bell_cooldown(iid)
+		_bell_rings[iid] = heard + 1
 		Sfx.play_at(self, at, "bell", 8.0, 60.0)
 		UI.caption("a shop bell rings across the street")
+		if heard == 1:
+			UI.caption("it turns, slower this time - it has heard that bell before")
+		elif heard >= 2:
+			UI.caption("the same bell again; it barely turns")
 		var tw := bell.create_tween().set_loops(5)
 		tw.tween_property(bell, "rotation:z", 0.5, 0.15)
 		tw.tween_property(bell, "rotation:z", -0.5, 0.15)
-		Game.make_noise(Vector3(at.x, 0, at.z), 60.0), {"radius": 1.6, "cond": func(): return _time >= ready_at[0]})
+		Game.make_noise(Vector3(at.x, 0, at.z), radius), {"radius": 1.6, "cond": func(): return _time >= ready_at[0]})
 
 func _count() -> int:
 	return int(Game.has("fuse_bakery")) + int(Game.has("fuse_chemist")) + int(Game.has("fuse_picture"))
@@ -168,10 +188,26 @@ func water_surface(p: Vector3) -> float:
 			return 0.05
 	return -1000.0
 
+## The nearest fuse Morrow has not taken yet (or the tram, once all three are fitted).
+func _fuse_target() -> Vector3:
+	if _count() == 3:
+		return Vector3(16, 0, 5)
+	var best: Vector3 = Vector3.INF
+	var best_d := INF
+	for f in ["fuse_bakery", "fuse_chemist", "fuse_picture"]:
+		if Game.has(f):
+			continue
+		var p: Vector3 = get_meta(f).global_position
+		var d := 0.0 if player == null else p.distance_to(player.global_position)
+		if best == Vector3.INF or d < best_d:
+			best = p
+			best_d = d
+	return best
+
 func refresh() -> void:
 	for f in ["fuse_bakery", "fuse_chemist", "fuse_picture"]:
 		get_meta(f).get_meta("glow").visible = not Game.has(f)
-	objective("Find three tram fuses (%d/3). It cannot see. It can hear." % _count(), Vector3(16, 0, 5) if _count() == 3 else null)
+	objective("Find three tram fuses (%d/3). It cannot see. It can hear." % _count(), _fuse_target())
 
 func intro() -> void:
 	UI.director.play(self, opening())

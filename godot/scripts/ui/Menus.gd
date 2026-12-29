@@ -22,8 +22,8 @@ const CHARACTERS := [
 const TUTORIALS := [
 	["Sight and hiding", "An eye at the top of the screen opens as something notices you. Crouch, switch the lamp off, keep behind walls, or climb into a locker.", ""],
 	["Pressure manifolds", "Every valve changes every gauge. Read the brass diagram: supply, branches and what each outlet draws. Bring all gauges into their bands, then commit. Too much pressure bursts a seal.", ""],
-	["Brass and the workbench", "Salvage fittings in side wings and finish a district's scenes for more. Spend them at any maintenance station.", ""],
-	["Moving", "Walking and crouching are quiet. Running is noticeable. There is no jump button: Morrow steps over low obstacles by himself.", ""],
+	["Brass and the workbench", "Salvage fittings in side wings, finish a district's scenes, and complete optional maintenance jobs for more. Spend them at any maintenance station.", ""],
+	["Moving", "Mouse or right stick looks around. Walking and crouching are quiet. Running is noticeable. There is no jump button: Morrow steps over low obstacles by himself.", ""],
 	["Noise", "Enemies investigate where they HEARD you, not where you are. The sound-wave icon warns when you are noticeable or loud.", ""],
 	["Repair", "Repair tape restores one bone segment. Maintenance stations restore everything, refill sealant and save.", ""],
 	["Pipe wrench", "Turns valves and opens panels. Use to swing: a second hit on a staggered Ragpicker disperses it. Hold aim to guard; guard just as a blow lands to parry. Dodge steps clear.", "wrench"],
@@ -252,7 +252,7 @@ func journal() -> void:
 ## Signal relay: match the target waveform with three labelled settings.
 func relay_panel(target: Array, on_solved: Callable) -> void:
 	var box: VBoxContainer = ui.open_modal("Signal Relay", 720, "PANEL R-5")
-	ui.text_line(box, "Match the TARGET wave (yellow) with your settings (turquoise). Every setting is also written out.")
+	ui.text_line(box, "Match the TARGET wave (yellow) with your settings (turquoise). Every setting is also written out. The sweep is held while this panel is open; stepping away lets it resume.")
 	var state := [0, 0, 0]
 	var names := [["Round", "Square", "Saw"], ["Slow", "Medium", "Fast"], ["Small", "Medium", "Tall"]]
 	var labels := ["Shape", "Speed", "Height"]
