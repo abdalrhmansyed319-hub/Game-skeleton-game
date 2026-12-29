@@ -2,8 +2,8 @@
 
 ## Executive status
 
-**Actual graphical playthrough completed: NO.**  
-**Endings reached by playing: 0 of 3.**  
+**Actual graphical playthrough completed: NO.**
+**Endings reached by playing: 0 of 3.**
 **Verified playable completion by a human-like session in this environment: 0%.**
 
 This audit attempted to start as a clean first-time player, but the sandbox could not launch the game through a graphical interface: no Godot binary was installed or obtainable, `DISPLAY` was unset, and no Xvfb/xdotool-style interaction tools were present. I therefore do **not** claim a human playthrough, do not invent playtime, and do not treat automated suites or source inspection as player experience.
