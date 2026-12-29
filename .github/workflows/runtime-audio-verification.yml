@@ -112,7 +112,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          timeout 120s xvfb-run -a -s '-screen 0 1600x900x24' "$GODOT" \
+          xvfb-run -a -s '-screen 0 1600x900x24' timeout 120s "$GODOT" \
             --path godot --audio-driver ALSA --rendering-method gl_compatibility \
             --disable-vsync res://tests/AudioRuntimeCheck.tscn 2>&1 | tee "$RUNNER_TEMP/AudioRuntimeCheck.log"
 
@@ -167,7 +167,6 @@ jobs:
             ${{ runner.temp }}/runtime_audio_verification.json
             ${{ runner.temp }}/runtime_log_audit.json
             ${{ runner.temp }}/pcm_capture.json
-            ${{ runner.temp }}/lsb-audio.raw
           if-no-files-found: ignore
           retention-days: 14
 
