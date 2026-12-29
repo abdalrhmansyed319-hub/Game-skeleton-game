@@ -7,9 +7,17 @@ on:
   push:
     branches:
       - arena/19c57ff0-game-skeleton-game
+    paths:
+      - .github/workflows/runtime-audio-verification.yml
+      - godot/scripts/**
+      - godot/tests/**
+      - godot/assets/**
+      - godot/default_bus_layout.tres
+      - godot/docs/audio/audio_manifest.json
+      - godot/docs/audio/voice_installation_validation.json
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: runtime-audio-verification-${{ github.run_id }}
@@ -104,7 +112,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          timeout 240s xvfb-run -a -s '-screen 0 1600x900x24' "$GODOT" \
+          timeout 120s xvfb-run -a -s '-screen 0 1600x900x24' "$GODOT" \
             --path godot --audio-driver ALSA --rendering-method gl_compatibility \
             --disable-vsync res://tests/AudioRuntimeCheck.tscn 2>&1 | tee "$RUNNER_TEMP/AudioRuntimeCheck.log"
 
@@ -162,3 +170,23 @@ jobs:
             ${{ runner.temp }}/lsb-audio.raw
           if-no-files-found: ignore
           retention-days: 14
+
+      - name: Publish runtime evidence to repository
+        if: always()
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          mkdir -p godot/docs/audio/runtime
+          for file in godot-import.log UICheck.log AudioRuntimeCheck.log runtime_audio_verification.json runtime_log_audit.json pcm_capture.json; do
+            if [ -f "$RUNNER_TEMP/$file" ]; then
+              cp "$RUNNER_TEMP/$file" "godot/docs/audio/runtime/$file"
+            fi
+          done
+          git config user.name "runtime-audio-verification[bot]"
+          git config user.email "runtime-audio-verification[bot]@users.noreply.github.com"
+          git add godot/docs/audio/runtime
+          if ! git diff --cached --quiet; then
+            git commit -m "Record runtime audio evidence $RUN_ID"
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi
