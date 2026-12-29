@@ -2,9 +2,9 @@
 
 - Date (UTC): 2026-12-29
 - Branch: `arena/19c57ff0-game-skeleton-game`
-- Tested commit: `35fae4985a1c7610a92d01fadd7c4b2f2b50af92`
-- GitHub Actions run: `52616702736`
-- Evidence commit: `167c973e54adf558b46e6d3f6eff62cff77251c5`
+- Tested commit: `91cdd80db2f17dfe98a35f490570915f36fcdea1`
+- GitHub Actions run: `52617390858`
+- Evidence commit: `c09369d6cc7272f4874ee34ea1b84489fbede69a`
 
 ## Result
 
@@ -46,10 +46,10 @@ The machine-readable results are in `godot/docs/audio/runtime/runtime_audio_veri
 
 PulseAudio's null-sink monitor captured the representative Voice segment while SFX and Ambience were muted for that segment:
 
-- Capture segment: **32,768 bytes / 16,384 samples**.
-- Nonzero samples: **14,970**.
-- Peak absolute sample: **4,082**.
-- RMS: **1058.75** (16-bit PCM scale).
+- Capture segment: **24,576 bytes / 12,288 samples**.
+- Nonzero samples: **10,876**.
+- Peak absolute sample: **4,951**.
+- RMS: **1117.89** (16-bit PCM scale).
 
 This demonstrates non-silent mixed audio output in the runner. It is not a physical-speaker/headphone listening test and does not establish subjective voice quality.
 
@@ -76,6 +76,6 @@ The runtime test harness was also corrected for GDScript Variant typing, setting
 - `godot/docs/audio/runtime/AudioRuntimeCheck.log`
 - `godot/docs/audio/runtime/runtime_audio_verification.json`
 - `godot/docs/audio/runtime/pcm_capture.json`
-- Workflow: https://github.com/abdalrhmansyed319-hub/Game-skeleton-game/actions/runs/52616702736
+- Workflow: https://github.com/abdalrhmansyed319-hub/Game-skeleton-game/actions/runs/52617390858
 
 The reusable manual/push workflow is `.github/workflows/runtime-audio-verification.yml`; it does not read Fish Audio credentials or generate recordings.

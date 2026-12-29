@@ -76,12 +76,7 @@
       "required_ogg": 386,
       "optional_ogg": 9
     },
-    "pcm_monitor": {
-      "nonzero_samples": 14970,
-      "samples": 16384,
-      "peak_abs": 4082,
-      "rms": 1058.745693834864
-    },
-    "human_listening_test": false
+    "human_listening_test": false,
+    "pcm_capture": "See godot/docs/audio/runtime_verification_report.md and godot/docs/audio/runtime/pcm_capture.json for the latest measured segment."
   }
 }
