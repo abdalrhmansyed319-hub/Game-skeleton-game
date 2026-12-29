@@ -1,0 +1,126 @@
+name: Fish Audio voices
+
+# Manual only: running this workflow can consume Fish Audio API credit.
+# Requires a repository secret named FISH_API_KEY.
+on:
+  workflow_dispatch:
+    inputs:
+      verify_only:
+        description: Verify the API key, credit and voice IDs without generating audio
+        required: true
+        default: true
+        type: boolean
+      limit:
+        description: Maximum new clips to generate (default 1 for a test)
+        required: true
+        default: "1"
+        type: string
+      all:
+        description: Generate every pending clip (overrides limit; may consume substantial credit)
+        required: false
+        default: false
+        type: boolean
+      profile:
+        description: Optional manifest voice_profile (for example narrator or morrow)
+        required: false
+        default: ""
+        type: string
+      chapter:
+        description: Optional manifest chapter (for example ch1 or prologue)
+        required: false
+        default: ""
+        type: string
+      resume:
+        description: Retry only a saved 402 after credit is restored; uncertain failures require review
+        required: false
+        default: false
+        type: boolean
+      model:
+        description: Optional Fish Audio model name; leave blank for the SDK default
+        required: false
+        default: ""
+        type: string
+
+concurrency:
+  group: fish-audio-voices
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Restore voice checkpoint and generated files
+        uses: actions/cache@v4
+        with:
+          path: |
+            godot/assets/audio/voice/
+            godot/docs/audio/.fish_audio_state.json
+          key: fish-audio-voices-${{ github.run_id }}
+          restore-keys: |
+            fish-audio-voices-
+
+      - name: Install Fish Audio SDK
+        run: python -m pip install "fish-audio-sdk>=1.23.3,<2"
+
+      - name: Validate configuration without network requests
+        env:
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+        run: python godot/tools/fish_audio_batch.py --check
+
+      - name: Verify Fish Audio account and selected voices
+        if: ${{ inputs.verify_only }}
+        env:
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+        run: python godot/tools/fish_audio_batch.py --verify-api
+
+      - name: Generate the requested batch
+        if: ${{ !inputs.verify_only }}
+        env:
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+          LIMIT: ${{ inputs.limit }}
+          ALL: ${{ inputs.all }}
+          PROFILE: ${{ inputs.profile }}
+          CHAPTER: ${{ inputs.chapter }}
+          RESUME: ${{ inputs.resume }}
+          MODEL: ${{ inputs.model }}
+        run: |
+          args=()
+          if [ "$ALL" = "true" ]; then
+            args+=(--all)
+          else
+            args+=(--limit "$LIMIT")
+          fi
+          if [ "$RESUME" = "true" ]; then
+            args+=(--resume)
+          fi
+          if [ -n "$PROFILE" ]; then
+            args+=(--profile "$PROFILE")
+          fi
+          if [ -n "$CHAPTER" ]; then
+            args+=(--chapter "$CHAPTER")
+          fi
+          if [ -n "$MODEL" ]; then
+            args+=(--model "$MODEL")
+          fi
+          python godot/tools/fish_audio_batch.py "${args[@]}"
+
+      - name: Upload audio and checkpoint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fish-audio-voices-${{ github.run_id }}
+          path: |
+            godot/assets/audio/voice/
+            godot/docs/audio/.fish_audio_state.json
+          if-no-files-found: ignore
