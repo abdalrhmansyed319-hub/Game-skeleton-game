@@ -489,10 +489,9 @@ func run() -> void:
 	await go("valve_pressure" if main.level.find_interact("valve_pressure") else "pressure")
 	await expect("pressure")
 	await go("relay")
-	await press_button("Shape:")
-	await press_button("Speed:")
-	await press_button("Speed:")
-	await press_button("Height:")
+	# Coils A once, B twice, C twice: low steady, middle pulsing, high silent.
+	for coil in ["Coil A", "Coil B", "Coil B", "Coil C", "Coil C"]:
+		await press_button(coil)
 	await press_button("Transmit")
 	await expect("relay")
 	await use_tool(4, main.level.pos("crack1") + Vector3(0, 0, 0.35), 0.1, 2.5, "crack 1")

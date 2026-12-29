@@ -1,0 +1,46 @@
+{
+	"audio_mix_rate": 44100.0,
+	"audio_output_device": "Default",
+	"checks": 529,
+	"clip_failures": [],
+	"display_server": "X11",
+	"engine_version": "4.4.1-stable (official)",
+	"executed": "Godot import/load, Sfx playback state, UI dialogue, real combined-sequence finished signal, dynamic/optional lines, pause/resume, settings, cinematics, director, scene changes, and PulseAudio monitor capture",
+	"failures": 0,
+	"loaded_clips": 395,
+	"not_proven": "No human listening test; measured PCM confirms non-silent output for the representative segment, not subjective quality or audibility of every clip.",
+	"optional_clips": 9,
+	"required_clips": 386,
+	"sections": {
+		"Cinematics, director and scene changes": {
+			"checks": 32,
+			"failures": 0
+		},
+		"Combined recorded sequence": {
+			"checks": 11,
+			"failures": 0
+		},
+		"Dynamic and optional recorded lines": {
+			"checks": 37,
+			"failures": 0
+		},
+		"Godot import recognition": {
+			"checks": 399,
+			"failures": 0
+		},
+		"Pause, resume, menus and settings": {
+			"checks": 12,
+			"failures": 0
+		},
+		"UI dialogue transitions": {
+			"checks": 11,
+			"failures": 0
+		},
+		"Voice bus, volume, mute and replacement": {
+			"checks": 25,
+			"failures": 0
+		}
+	},
+	"voice_capture_end_bytes": 987136,
+	"voice_capture_start_bytes": 962560
+}

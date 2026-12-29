@@ -169,7 +169,7 @@ static func _salvage(level, i: int) -> void:
 
 static func _reward(level) -> void:
 	Game.add_parts(4)
-	UI.toast("Wing secured. +4 brass fittings.")
+	UI.toast("Wing secured. +4 brass fittings. The route onward is released.")
 	level.stage("wing_" + level.id)
 
 # ---------------------------------------------------------------- pressure manifold
@@ -226,6 +226,7 @@ static func _manifold(level, info: Dictionary) -> void:
 					UI.caption("a pipe joint bursts")
 					UI.toast("%s went over %d and blew a seal. The valve slammed back." % [info["names"][g], int(info["limit"])])
 					_burst(level, n.position + n.basis * Vector3(0, 1.2, -0.5))
+					Game.death_cause = "burst"
 					level.player.hurt(1, n.position)
 					break
 			tag.text = "%s\n%s" % [info["valves"][i], state_names[net.positions[i]]]

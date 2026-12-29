@@ -15,6 +15,7 @@ var _blink := 2.0
 var _body_rest := {}
 var _phase := 0.0
 var _t := 0.0
+var _skipped := 0.0
 var mood := "neutral"   # neutral, angry, sad, surprised, worried, happy
 var look_target := Vector3.INF
 var _reset_joints: Array = []
@@ -195,6 +196,16 @@ func set_tool(t: String) -> void:
 		Models.piece(mount, "tool_" + t)
 
 func _process(delta: float) -> void:
+	# Hidden rigs are not posed; far ones are posed a few times a second (visual only).
+	if not is_visible_in_tree():
+		return
+	var cam := get_viewport().get_camera_3d()
+	if cam and cam.global_position.distance_squared_to(global_position) > 1600.0:
+		_skipped += delta
+		if _skipped < 0.1:
+			return
+		delta = _skipped
+	_skipped = 0.0
 	_t += delta
 	_blink -= delta
 	if parts.has("eye_l"):

@@ -23,7 +23,6 @@ func _init() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	view = SubViewport.new()
 	view.own_world_3d = true
-	view.msaa_3d = Viewport.MSAA_2X
 	view.size = Vector2i(1280, 720)
 	view.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	visible = false
@@ -67,7 +66,7 @@ func show_scene(name: String) -> void:
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.glow_enabled = true
 	env.glow_bloom = 0.06
-	env.ssao_enabled = true
+	env.ssao_enabled = Settings.get_v("ssao") and Perf.forward_plus()
 	env.fog_enabled = true
 	env.fog_density = 0.012
 	env.fog_light_color = Color(0.05, 0.09, 0.12)

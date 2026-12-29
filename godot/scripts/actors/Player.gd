@@ -43,6 +43,10 @@ const SWING_TIME := 0.55
 const SWING_HIT := 0.25        # seconds from button to contact: the anticipation
 const PARRY_WINDOW := 0.3
 const DODGE_TIME := 0.34
+const FOV := 68.0
+const RUN_FOV := 4.0
+const DODGE_IFRAMES := 0.12      # early dodge frames; covers the 0.10 s strike contact delay
+const BUFFER_TIME := 0.20        # a press this early still counts when recovery ends
 var guarding := false
 var _guard_age := 0.0
 var _guard_broken := 0.0
@@ -53,6 +57,11 @@ var _dodge_cd := 0.0
 var _dodge_dir := Vector3.ZERO
 var _stagger := 0.0
 var _quiet := 0.0          # Space also advances dialogue; never dodge off the last line
+var _buffer_use := 0.0
+var _buffer_dodge := 0.0
+var _buffer_dir := Vector3.ZERO
+var _kick := 0.0           # degrees of camera punch left after a blow connects
+var _freeze := 0.0         # seconds his swing holds at the point of contact
 
 func _ready() -> void:
 	collision_layer = 4
@@ -126,6 +135,10 @@ func hide_in(p: Vector3, face_yaw: float) -> void:
 			UI.toast("It's watching. Break its line of sight first.")
 			return
 	mode = "hidden"
+	var vel := velocity
+	for e in level.enemies:
+		if e.has_method("saw_hide"):
+			e.saw_hide(p, vel)
 	teleport(p, face_yaw)
 	yaw = face_yaw
 	rig.visible = false
@@ -143,6 +156,7 @@ func leave_hiding() -> void:
 func teleport(p: Vector3, face_yaw = null) -> void:
 	global_position = p + Vector3(0, 0.05, 0)
 	velocity = Vector3.ZERO
+	_clear_buffers()
 	last_safe = global_position
 	if face_yaw != null:
 		yaw = face_yaw
@@ -162,8 +176,10 @@ func disconnect_hose(msg := "") -> void:
 
 ## A creature's blow arrives. Returns "hit", "blocked", "parried", "dodged" or "immune".
 func receive_attack(amount: int, from: Vector3, unblockable := false) -> String:
-	if _dodge_t > DODGE_TIME - 0.28:
+	if _dodge_t > DODGE_TIME - DODGE_IFRAMES:
 		UI.caption("it cuts the air where Morrow was")
+		Sfx.play("whoosh", -10.0, 1.15)
+		shake = maxf(shake, 0.08)
 		return "dodged"
 	var to := (from - global_position) * Vector3(1, 0, 1)
 	if guarding and not unblockable and facing().dot(to.normalized()) > 0.3:
@@ -207,6 +223,19 @@ func dodge(dir: Vector3) -> bool:
 	Game.make_noise(global_position, 4.0 if crouching else 7.0)
 	return true
 
+## The wrench met something: hold the pose for a few frames and punch the camera in.
+func impact(strong: bool) -> void:
+	shake = maxf(shake, 0.22 if strong else 0.14)
+	_freeze = 0.08 if strong else 0.04
+	rig.set_process(false)
+	if not Settings.get_v("reduce_motion"):
+		_kick = 3.5 if strong else 1.5
+
+## A strike slipped at the last moment: the wrench is ready straight away.
+func ready_counter() -> void:
+	_use_cd = 0.0
+	_dodge_cd = minf(_dodge_cd, 0.45)
+
 func swing_wrench() -> void:
 	_use_cd = 0.75
 	_swing = 1.0
@@ -214,10 +243,34 @@ func swing_wrench() -> void:
 	rig.play("swing", SWING_TIME)
 	Sfx.play("whoosh", -6.0, randf_range(0.92, 1.08))
 
+## Short input buffering: a dodge/use pressed just before recovery ends is not dropped.
+func _buffer_action(kind: String, dir := Vector3.ZERO) -> void:
+	if kind == "use":
+		_buffer_use = BUFFER_TIME
+	elif kind == "dodge":
+		_buffer_dodge = BUFFER_TIME
+		_buffer_dir = dir
+
+func _take_buffer(kind: String) -> bool:
+	if kind == "use" and _buffer_use > 0.0:
+		_buffer_use = 0.0
+		return true
+	if kind == "dodge" and _buffer_dodge > 0.0:
+		_buffer_dodge = 0.0
+		return true
+	return false
+
+func _clear_buffers() -> void:
+	_buffer_use = 0.0
+	_buffer_dodge = 0.0
+	_buffer_dir = Vector3.ZERO
+
 func _update_combat(delta: float) -> void:
 	_dodge_cd -= delta
 	_stagger -= delta
 	_guard_broken -= delta
+	_buffer_use = maxf(0.0, _buffer_use - delta)
+	_buffer_dodge = maxf(0.0, _buffer_dodge - delta)
 	var was := guarding
 	guarding = mode == "body" and aiming and Game.current_tool == "wrench" and _guard_broken <= 0 and _dodge_t <= 0 and _hit_in < 0
 	_guard_age = _guard_age + delta if guarding and was else 0.0
@@ -239,6 +292,7 @@ func hurt(amount: int, from: Vector3) -> void:
 	_iframes = 1.8
 	_stagger = 0.4
 	_hit_in = -1.0
+	_clear_buffers()
 	guarding = false
 	rig.stance = ""
 	rig.play("hurt", 0.6)
@@ -267,6 +321,7 @@ func enter_hand(spawn: Vector3, look: float) -> void:
 	if mode != "body":
 		return
 	mode = "hand"
+	_clear_buffers()
 	velocity = Vector3.ZERO
 	UI.prompt("")
 	hand = Hand.new()
@@ -332,6 +387,15 @@ func _process(delta: float) -> void:
 	spring.position.x = lerpf(spring.position.x, offset * shoulder, minf(1.0, delta * 10.0))
 	spring.spring_length = lerpf(spring.spring_length, 1.6 if aiming else 2.8, minf(1.0, delta * 8.0))
 	shake = maxf(0.0, shake - delta)
+	_kick = move_toward(_kick, 0.0, delta * 18.0)
+	var fov := FOV - _kick
+	if running and velocity.length() > 3.5 and not Settings.get_v("reduce_motion"):
+		fov += RUN_FOV
+	cam.fov = lerpf(cam.fov, fov, minf(1.0, delta * 14.0))
+	if _freeze > 0.0:
+		_freeze -= delta
+		if _freeze <= 0.0:
+			rig.set_process(true)
 	var k: float = shake * 0.08 * float(Settings.get_v("camera_shake"))
 	cam.h_offset = randf_range(-k, k)
 	cam.v_offset = randf_range(-k, k)
@@ -352,7 +416,16 @@ func _physics_process(delta: float) -> void:
 		_shown_tool = Game.current_tool
 		rig.set_tool(_shown_tool)
 
-	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var raw_input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	if mode == "busy":
+		# A vault owns the body for half a second; presses made during it are buffered,
+		# not dropped, and are spent as soon as Morrow is back in body mode.
+		var raw_dir := Basis(Vector3.UP, yaw) * Vector3(raw_input.x, 0, raw_input.y)
+		if Input.is_action_just_pressed("dodge"):
+			_buffer_action("dodge", raw_dir)
+		if Input.is_action_just_pressed("use"):
+			_buffer_action("use")
+	var input := raw_input
 	if mode != "body":
 		input = Vector2.ZERO
 		aiming = false
@@ -379,8 +452,13 @@ func _physics_process(delta: float) -> void:
 		# Deep water carries Morrow; he can only drift sideways.
 		want = flow * 3.4 + (dir - flow * dir.dot(flow)) * 0.7
 	_quiet = 0.25 if UI.dialogue_active() else _quiet - delta
-	if mode == "body" and Input.is_action_just_pressed("dodge") and _quiet <= 0 and flow == Vector3.ZERO:
-		dodge(dir)
+	if mode == "body" and _quiet <= 0 and flow == Vector3.ZERO:
+		if Input.is_action_just_pressed("dodge"):
+			_buffer_action("dodge", dir)
+		if _buffer_dodge > 0.0:
+			var dodge_dir := dir if dir.length() > 0.1 else _buffer_dir
+			if dodge(dodge_dir):
+				_take_buffer("dodge")
 	if _dodge_t > 0:
 		_dodge_t -= delta
 		velocity.x = _dodge_dir.x * 7.2
@@ -395,7 +473,7 @@ func _physics_process(delta: float) -> void:
 	elif is_on_floor() and flow == Vector3.ZERO and terrain != "e":
 		last_safe = global_position
 
-	if mode == "body":
+	if mode == "body" and _dodge_t <= 0 and _stagger <= 0 and not guarding:
 		_check_obstacles(dir)
 
 	var hs := Vector2(velocity.x, velocity.z).length()
@@ -478,7 +556,9 @@ func _update_actions(delta: float) -> void:
 					Sfx.play("spray", -6.0)
 					Game.make_noise(global_position, 18.0)
 		return
-	if Input.is_action_just_pressed("use") and _use_cd <= 0:
+	if Input.is_action_just_pressed("use"):
+		_buffer_action("use")
+	if _buffer_use > 0.0 and _use_cd <= 0 and _take_buffer("use"):
 		match Game.current_tool:
 			"wrench":
 				rig.rotation.y = yaw
@@ -555,6 +635,7 @@ func _check_obstacles(dir: Vector3) -> void:
 func _update_interaction(delta: float) -> void:
 	var best = null
 	var best_score := INF
+	var target_score := INF
 	var look := aim_dir()
 	for i in level.interacts:
 		if not i.body_ok or not i.enabled():
@@ -572,9 +653,16 @@ func _update_interaction(delta: float) -> void:
 		var score := d - dot * 0.9
 		if i.id == "pip":
 			score += 5.0    # the rat follows Morrow; it must never steal another prompt
+		if i == target:
+			target_score = score
 		if score < best_score:
 			best = i
 			best_score = score
+	# Hysteresis: keep the prompt Morrow is already using unless another candidate is
+	# clearly better. This stops overlapping prompts (and held actions) flickering.
+	if best != null and target != null and target_score <= best_score + 0.35:
+		best = target
+		best_score = target_score
 	if best != target:
 		target = best
 		_hold = 0.0

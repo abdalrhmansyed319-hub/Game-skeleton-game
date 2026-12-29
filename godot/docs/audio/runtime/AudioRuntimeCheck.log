@@ -1,0 +1,18 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+libspeechd.so.2: cannot open shared object file: No such file or directory
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:360)
+OpenGL API 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 22.1.2, 256 bits)
+
+Godot 4.4.1-stable (official)
+DisplayServer=X11 output=Default mix_rate=44100.0
+== Godot import recognition
+Godot loaded 395/395 recorded OGGs
+== Voice bus, volume, mute and replacement
+== UI dialogue transitions
+== Combined recorded sequence
+== Dynamic and optional recorded lines
+== Pause, resume, menus and settings
+== Cinematics, director and scene changes
+Runtime report: /home/runner/work/_temp/runtime_audio_verification.json
+Audio runtime checks: 529 checks, 0 failures

@@ -28,6 +28,7 @@ var _cascades := {}             # "w"/"e"/"n" -> {fx, column, pos, snd}
 var _wheels := {}
 var _gauges: Array = []
 var _cord_cd := {}
+var _cord_rings := {}          # cord id -> times rung: the Choir learns each bell voice
 var _wade_t := 0.0
 var _creak_t := 0.0
 var _idle_t := 0.0
@@ -131,7 +132,7 @@ func build() -> void:
 		spot.spot_range = 18.0
 		spot.spot_angle = 30.0
 		spot.light_volumetric_fog_energy = 2.0
-		spot.shadow_enabled = Settings.get_v("high_quality")
+		spot.shadow_enabled = true
 		add_child(spot)
 		spot.look_at_from_position(spot.position, C + Vector3(0, 1.0, 0))
 	make_water(Vector2(16, 14.75), Vector2(28, 26.5), -0.25)
@@ -255,6 +256,18 @@ func flowing(k: String) -> bool:
 func _armed() -> bool:
 	return phase() == 2 or (phase() == 3 and Game.has("b1_n"))
 
+## The Choir learns a bell the way the Listener does: each cord lures it fully once,
+## then less. The clapper chain (dais) is exempt - it rings directly over the brass ring.
+func cord_radius(cid: String) -> float:
+	if cid == "dais":
+		return 34.0
+	return [34.0, 18.0, 9.0][mini(int(_cord_rings.get(cid, 0)), 2)]
+
+func cord_cooldown(cid: String) -> float:
+	if cid == "dais":
+		return 9.0
+	return [9.0, 13.0, 18.0][mini(int(_cord_rings.get(cid, 0)), 2)]
+
 func _cord(cid: String, at: Vector3, sound_at: Vector3, prompt: String) -> void:
 	var n := M.node(self, at)
 	var iron := M.flat(Color("2d3033"), 0.45, 0.8)
@@ -266,11 +279,16 @@ func _cord(cid: String, at: Vector3, sound_at: Vector3, prompt: String) -> void:
 	M.ring(b, 0.3, 0.46, M.flat(Color("b88a3a"), 0.28, 0.9), Vector3(0, -0.26, 0))
 	_cord_cd[cid] = 0.0
 	interact("cord_" + cid, at + Vector3(0, 0, -0.1), prompt, func():
-		_cord_cd[cid] = 9.0
+		var radius := cord_radius(cid)
+		_cord_cd[cid] = cord_cooldown(cid)
+		if cid != "dais":
+			_cord_rings[cid] = int(_cord_rings.get(cid, 0)) + 1
 		Sfx.play_at(self, sound_at, "bell", 12.0, 60.0)
 		UI.caption("a bell tolls")
+		if cid != "dais" and int(_cord_rings.get(cid, 0)) == 2:
+			UI.caption("that bell again - it hesitates")
 		create_tween().tween_property(b, "rotation:z", 0.5, 0.2).from(-0.5)
-		Game.make_noise(Vector3(sound_at.x, 0, sound_at.z), 34.0),
+		Game.make_noise(Vector3(sound_at.x, 0, sound_at.z), radius),
 		{"radius": 1.5, "cond": func(): return _cord_cd[cid] <= 0.0 and (phase() == 2 if cid == "dais" else phase() < 3)})
 
 # ------------------------------------------------------------ progress
@@ -326,6 +344,7 @@ func _bell_landed() -> void:
 		# Morrow was under it: he is thrown clear, and it hurts.
 		var out := away.normalized() if away.length() > 0.1 else Vector3(0, 0, 1)
 		player.teleport(C + out * 3.2)
+		Game.death_cause = "bell"
 		player.hurt(1, C)
 	var inside: bool = Vector2(boss.global_position.x - C.x, boss.global_position.z - C.z).length() < TRAP_RADIUS
 	if inside and boss.state != "quiet":

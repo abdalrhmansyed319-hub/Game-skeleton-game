@@ -50,7 +50,7 @@ func build() -> void:
 		l.spot_range = 16.0
 		l.spot_angle = 30.0
 		l.light_volumetric_fog_energy = 3.0
-		l.shadow_enabled = Settings.get_v("high_quality")
+		l.shadow_enabled = true
 		add_child(l)
 		for i in 5:
 			M.box(self, Vector3(0.12, 0.1, 2.2), iron, p + Vector3(-0.8 + i * 0.4, 0.9, 0))
@@ -222,6 +222,9 @@ func _physics_process(delta: float) -> void:
 		e[1].visible = not flush
 	for i in 3:
 		_gauge[i].visible = water_y >= LEVELS[i] - 0.05
+	if _target == LOW and absf(water_y - LOW) < 0.02 and not Game.has("i2_low_seen"):
+		Game.set_flag("i2_low_seen")
+		UI.caption("the basin gives up its bottom: wet stone, and names")
 	if submerged():
 		water_fx.splash(Vector3(player.global_position.x, water_y, player.global_position.z), 2.0)
 		var p := Vector3(23, DECK, 40)

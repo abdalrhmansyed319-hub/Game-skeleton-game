@@ -193,11 +193,17 @@ func build() -> void:
 	find_interact("job_turbine_intake").cond = func(): return false
 	sludge("intake_clear", pos("job") + Vector3(0, 0.1, -0.3), Vector3(1.4, 1.0, 0.6), func():
 		Game.complete_job("turbine_intake")
-		UI.toast("Maintenance job complete: " + Game.JOBS["turbine_intake"][1]))
+		UI.toast("Maintenance job complete: " + Game.JOBS["turbine_intake"][1] + " (+1 brass fitting)."))
 
 func _spawn_rag() -> void:
 	_coats.visible = false
 	spawn("ragpicker", [pos("coats"), Vector3(29.0, 0, 17.0), Vector3(41.0, 0, 18.0), Vector3(53.0, 0, 18.0), Vector3(41.0, 0, 20.0), Vector3(29.0, 0, 21.0)])
+
+## The rule as it actually works on this difficulty.
+func _rag_advice() -> String:
+	if Game.difficulty == 0:
+		return "One wrench hit staggers. A second disperses. Guard as it swings, or step clear. Or I could simply be elsewhere."
+	return "Coats up, it swallows a blow. Coats down, it folds: before it knows me, or after it misses. Or I could simply be elsewhere."
 
 func _wake_ragpicker() -> void:
 	_spawn_rag()
@@ -210,7 +216,7 @@ func _wake_ragpicker() -> void:
 		Sfx.play("clank", 2.0)
 		UI.caption("a metal can falls")
 		Game.make_noise(p, 16.0))
-	UI.say([["", "Through the observation window, a heap of workers' coats stands up."], ["Dot", "I have a note here: 'Ragpickers. They see light and hear noise. Watch the head.'"], ["Morrow", "One wrench hit staggers. A second disperses. Guard as it swings, or step clear. Or I could simply be elsewhere."], ["Dot", "There's a locker back there, and a purge lever on the steam main. Creatures come to noise. Steam doesn't care what they're made of."]])
+	UI.say([["", "Through the observation window, a heap of workers' coats stands up."], ["Dot", "I have a note here: 'Ragpickers. They see light and hear noise. Watch the head.'"], ["Morrow", _rag_advice()], ["Dot", "There's a locker back there, and a purge lever on the steam main. Creatures come to noise. Steam doesn't care what they're made of."]])
 
 func _check_prime() -> void:
 	var ch := int(Game.flags.get("channel", 0))
@@ -240,7 +246,7 @@ func refresh() -> void:
 		goal = "Set the channel selector to Turbine 1."
 		target = "selector"
 	elif not Game.has("has_coupling") and not Game.has("t2_fixed"):
-		goal = "Turbine 2 needs a coupling. Check stores, north of the spillway."
+		goal = "Turbine 2 needs a coupling. Check stores, north of the spillway.%s" % (" Preset the selector to 2 first." if ch != 2 else "")
 		target = "cabinet"
 	elif not Game.has("t2_fixed"):
 		goal = "Install the coupling on Turbine 2."
@@ -249,7 +255,7 @@ func refresh() -> void:
 		goal = "Set the channel selector to Turbine 2."
 		target = "selector"
 	elif not Game.has("breaker_off"):
-		goal = "Shut off power at the Turbine 3 breaker."
+		goal = "Shut off power at the Turbine 3 breaker.%s" % (" Preset the selector to 3 first, and Turbine 3 primes on reset." if ch != 3 else "")
 		target = "breaker"
 	elif not Game.has("t3_reset"):
 		goal = "Cross the puddle and reset Turbine 3."

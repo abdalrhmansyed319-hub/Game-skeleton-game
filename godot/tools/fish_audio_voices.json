@@ -1,0 +1,50 @@
+{
+  "language": "en",
+  "aliases": {
+    "skeleton": "morrow",
+    "municipal_recording": "municipal",
+    "unknown_echo": "archive_echo"
+  },
+  "profiles": {
+    "morrow": {
+      "label": "Skeleton / Morrow",
+      "reference_id": "b3d92feda7b34d2382a43bb5d86eba4d"
+    },
+    "dot": {
+      "label": "Dot",
+      "reference_id": "7e06539ec26b4db5ba3f11d102ead0ee"
+    },
+    "vale": {
+      "label": "Vale",
+      "reference_id": "4d651f632170479ea4d305ad7db6486a"
+    },
+    "undertone": {
+      "label": "Undertone",
+      "reference_id": "1b0534ea7ebe45088910d93501403e0d"
+    },
+    "elly": {
+      "label": "Elly",
+      "reference_id": "60ae5c99efb0425bb50586aff16d3c58"
+    },
+    "narrator": {
+      "label": "Narrator",
+      "reference_id": "69cea74eb8bb4a9c9403cdc795010229"
+    },
+    "radio": {
+      "label": "Radio",
+      "reference_id": "37ba9c63862845758bf6edc3c85256c9"
+    },
+    "municipal": {
+      "label": "Municipal Recording",
+      "reference_id": "5e2ce229bce247dcbe0bce186bc741d8"
+    },
+    "false_dot": {
+      "label": "False Dot",
+      "reference_id": "9aeeedf3016b48ddac2903336654c929"
+    },
+    "archive_echo": {
+      "label": "Unknown Echo",
+      "reference_id": "3c01410bba854673aea16c9273d24b51"
+    }
+  }
+}

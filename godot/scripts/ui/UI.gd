@@ -117,6 +117,7 @@ func clear_dialogue() -> void:
 	_current = []
 	_line_time = 0.0
 	_sub_panel.visible = false
+	Sfx.stop_dialogue()
 
 ## Who is speaking right now ("" when nobody is).
 func directing() -> bool:
@@ -138,6 +139,7 @@ func flush_dialogue() -> void:
 		_advance()
 
 func _advance() -> void:
+	Sfx.stop_dialogue()
 	var done := Callable()
 	if not _current.is_empty():
 		done = _current[2]
@@ -179,11 +181,10 @@ func _show_line(line: Array) -> void:
 	_line_time = 1.8 + text.length() * 0.055
 	if speaker != "" and speaker != "Morrow":
 		Sfx.play("radio" if speaker == "Dot" else ("whisper" if speaker == "Undertone" else "ui"), -10.0)
-	if Settings.get_v("tts") and DisplayServer.get_name() != "headless":
-		var voices := DisplayServer.tts_get_voices_for_language("en")
-		if not voices.is_empty():
-			DisplayServer.tts_stop()
-			DisplayServer.tts_speak(text, voices[0], 70)
+	var voice_length := Sfx.voice_duration(text, speaker)
+	var voice_started := Sfx.play_dialogue(text, speaker)
+	if voice_started:
+		_line_time = maxf(_line_time, voice_length + 0.25)
 
 # ---------------------------------------------------------------- HUD messages
 func toast(text: String, time := 3.5) -> void:
