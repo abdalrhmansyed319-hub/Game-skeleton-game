@@ -127,9 +127,12 @@ func _run() -> void:
 
 func test_clip_imports() -> void:
 	section("Godot import recognition")
-	var manifest := JSON.parse_string(FileAccess.get_file_as_string("res://docs/audio/audio_manifest.json"))
-	check(manifest is Dictionary, "audio manifest parses")
-	if not manifest is Dictionary:
+	var manifest: Dictionary = {}
+	var parsed_manifest = JSON.parse_string(FileAccess.get_file_as_string("res://docs/audio/audio_manifest.json"))
+	if parsed_manifest is Dictionary:
+		manifest = parsed_manifest
+	check(parsed_manifest is Dictionary, "audio manifest parses")
+	if not parsed_manifest is Dictionary:
 		return
 	var entries: Array = []
 	entries.append_array(manifest.get("voice_clips", []))
@@ -183,7 +186,10 @@ func test_bus_and_playback() -> void:
 	check(is_equal_approx(AudioServer.get_bus_volume_db(voice_index), linear_to_db(0.5)), "Voice bus volume follows setting")
 
 	var entry := {}
-	var manifest := JSON.parse_string(FileAccess.get_file_as_string("res://docs/audio/audio_manifest.json"))
+	var manifest: Dictionary = {}
+	var parsed_manifest = JSON.parse_string(FileAccess.get_file_as_string("res://docs/audio/audio_manifest.json"))
+	if parsed_manifest is Dictionary:
+		manifest = parsed_manifest
 	for candidate in manifest.get("voice_clips", []):
 		if candidate.get("id", "") == "prologue_build_01":
 			entry = candidate
