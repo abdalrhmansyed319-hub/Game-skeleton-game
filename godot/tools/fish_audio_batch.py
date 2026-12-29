@@ -368,7 +368,19 @@ def main(argv: Optional[list[str]] = None) -> int:
         print(f"Configuration OK: {len(clips)} clips, {len(needed)} voice profiles; key hidden.")
         return 0
 
-    client = FishAudio(api_key=api_key)
+    try:
+        client = FishAudio(api_key=api_key)
+    except Exception as error:
+        details = error_details(error)
+        message = (
+            f"Fish Audio client initialization failed: {details['type']}"
+            + (f" (HTTP {details['status']})" if details.get("status") else "")
+            + (f" [{details['code']}]" if details.get("code") else "")
+        )
+        print(message)
+        print(f"::error ::{message}")
+        return 1
+
     try:
         if args.verify_api:
             try:
@@ -380,9 +392,9 @@ def main(argv: Optional[list[str]] = None) -> int:
                     + (f" (HTTP {details['status']})" if details.get("status") else "")
                     + (f" [{details['code']}]" if details.get("code") else "")
                 )
-                print(message, file=sys.stderr)
+                print(message)
                 # GitHub annotations provide a safe, retrievable diagnostic without logs.
-                print(f"::error ::{message}", file=sys.stderr)
+                print(f"::error ::{message}")
                 return 1
 
         reconcile_existing_audio(clips, state, args.output_dir, args.state_file)
