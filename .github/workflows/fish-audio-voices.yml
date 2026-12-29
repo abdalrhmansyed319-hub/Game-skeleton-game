@@ -1,6 +1,6 @@
 name: Fish Audio voices
 
-# Manual only: running this workflow can consume Fish Audio API credit.
+# Manual runs can consume Fish Audio API credit. Push runs verify only and never call TTS.
 # Requires a repository secret named FISH_API_KEY.
 on:
   workflow_dispatch:
@@ -40,6 +40,9 @@ on:
         required: false
         default: ""
         type: string
+  push:
+    branches:
+      - arena/19c57ff0-game-skeleton-game
 
 concurrency:
   group: fish-audio-voices
@@ -61,6 +64,7 @@ jobs:
           python-version: "3.11"
 
       - name: Restore voice checkpoint and generated files
+        if: ${{ github.event_name == 'workflow_dispatch' }}
         uses: actions/cache@v4
         with:
           path: |
@@ -79,13 +83,13 @@ jobs:
         run: python godot/tools/fish_audio_batch.py --check
 
       - name: Verify Fish Audio account and selected voices
-        if: ${{ inputs.verify_only }}
+        if: ${{ github.event_name == 'push' || inputs.verify_only }}
         env:
           FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
         run: python godot/tools/fish_audio_batch.py --verify-api
 
       - name: Generate the requested batch
-        if: ${{ !inputs.verify_only }}
+        if: ${{ github.event_name == 'workflow_dispatch' && !inputs.verify_only }}
         env:
           FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
           LIMIT: ${{ inputs.limit }}
