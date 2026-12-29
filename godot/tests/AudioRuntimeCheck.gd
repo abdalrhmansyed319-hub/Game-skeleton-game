@@ -102,7 +102,12 @@ func _ready() -> void:
 	main = load("res://scenes/Main.tscn").instantiate()
 	main.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(main)
+	get_tree().create_timer(120.0, true, false, true).timeout.connect(_on_watchdog)
 	_run.call_deferred()
+
+func _on_watchdog() -> void:
+	print("WATCHDOG: audio runtime checks exceeded 120 seconds")
+	await Sfx.quit_game(2)
 
 func _run() -> void:
 	await frames(10)

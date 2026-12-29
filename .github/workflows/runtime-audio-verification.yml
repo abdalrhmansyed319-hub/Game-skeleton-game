@@ -112,9 +112,9 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          xvfb-run -a -s '-screen 0 1600x900x24' timeout 120s "$GODOT" \
+          xvfb-run -a -s '-screen 0 1600x900x24' "$GODOT" \
             --path godot --audio-driver ALSA --rendering-method gl_compatibility \
-            --disable-vsync res://tests/AudioRuntimeCheck.tscn 2>&1 | tee "$RUNNER_TEMP/AudioRuntimeCheck.log"
+            --disable-vsync --quit-after 12000 res://tests/AudioRuntimeCheck.tscn 2>&1 | tee "$RUNNER_TEMP/AudioRuntimeCheck.log"
 
       - name: Inspect runtime logs and captured PCM
         if: always()
