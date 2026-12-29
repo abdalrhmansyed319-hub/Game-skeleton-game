@@ -63,8 +63,17 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Check push production request
+        if: ${{ github.event_name == 'push' }}
+        id: push_request
+        run: |
+          if [ -f godot/docs/audio/.fish_audio_generate_one ]; then
+            echo "requested=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "requested=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Restore voice checkpoint and generated files
-        if: ${{ github.event_name == 'workflow_dispatch' }}
         uses: actions/cache@v4
         with:
           path: |
@@ -83,7 +92,7 @@ jobs:
         run: python godot/tools/fish_audio_batch.py --check
 
       - name: Verify Fish Audio account and selected voices
-        if: ${{ github.event_name == 'push' || inputs.verify_only }}
+        if: ${{ (github.event_name == 'push' && steps.push_request.outputs.requested != 'true') || (github.event_name == 'workflow_dispatch' && inputs.verify_only) }}
         env:
           FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
         shell: bash
@@ -104,14 +113,14 @@ jobs:
           exit "$status"
 
       - name: Generate the requested batch
-        if: ${{ github.event_name == 'workflow_dispatch' && !inputs.verify_only }}
+        if: ${{ (github.event_name == 'workflow_dispatch' && !inputs.verify_only) || (github.event_name == 'push' && steps.push_request.outputs.requested == 'true') }}
         env:
           FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
-          LIMIT: ${{ inputs.limit }}
+          LIMIT: ${{ github.event_name == 'push' && '1' || inputs.limit }}
           ALL: ${{ inputs.all }}
           PROFILE: ${{ inputs.profile }}
           CHAPTER: ${{ inputs.chapter }}
-          RESUME: ${{ inputs.resume }}
+          RESUME: ${{ github.event_name == 'push' && 'true' || inputs.resume }}
           MODEL: ${{ inputs.model }}
         run: |
           args=()
