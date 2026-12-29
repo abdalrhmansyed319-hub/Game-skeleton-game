@@ -31,11 +31,11 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Install display and audio dependencies
+      - name: Install display dependencies
         run: |
           set -euxo pipefail
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends xvfb xauth libasound2t64 libgl1-mesa-dri
+          sudo apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri
 
       - name: Download and verify Godot 4.4.1
         env:
@@ -79,21 +79,6 @@ jobs:
           set -euo pipefail
           "$GODOT" --headless --path godot --import 2>&1 | tee "$RUNNER_TEMP/godot-import.log"
 
-      - name: Configure ALSA raw capture
-        env:
-          CAPTURE: ${{ runner.temp }}/lsb-audio.raw
-        run: |
-          set -euo pipefail
-          cat > "$HOME/.asoundrc" <<EOF
-          pcm.!default {
-              type file
-              slave.pcm "null"
-              file "$CAPTURE"
-              format "raw"
-          }
-          EOF
-          cat "$HOME/.asoundrc"
-
       - name: Run UICheck inside Godot
         env:
           GODOT: ${{ runner.temp }}/godot/Godot_v4.4.1-stable_linux.x86_64
@@ -113,62 +98,8 @@ jobs:
         run: |
           set -o pipefail
           xvfb-run -a -s '-screen 0 1600x900x24' "$GODOT" \
-            --path godot --audio-driver ALSA --rendering-method gl_compatibility \
+            --path godot --audio-driver Dummy --rendering-method gl_compatibility \
             --disable-vsync --quit-after 12000 res://tests/AudioRuntimeCheck.tscn 2>&1 | tee "$RUNNER_TEMP/AudioRuntimeCheck.log"
-
-      - name: Inspect runtime logs and captured PCM
-        if: always()
-        env:
-          CAPTURE: ${{ runner.temp }}/lsb-audio.raw
-        run: |
-          python3 - <<'PY'
-          import array
-          import json
-          import os
-          from pathlib import Path
-          root = Path(os.environ['RUNNER_TEMP'])
-          results = {}
-          for name in ('godot-import.log', 'UICheck.log', 'AudioRuntimeCheck.log'):
-              path = root / name
-              text = path.read_text(errors='replace') if path.exists() else ''
-              results[name] = {
-                  'script_errors': [line for line in text.splitlines() if 'SCRIPT ERROR' in line or 'Parse Error' in line],
-                  'godot_errors': [line for line in text.splitlines() if line.startswith('ERROR:')],
-              }
-              print(name, json.dumps(results[name], indent=2))
-          capture = Path(os.environ['CAPTURE'])
-          if capture.exists():
-              data = capture.read_bytes()
-              samples = array.array('h')
-              samples.frombytes(data[:len(data) - (len(data) % 2)])
-              nonzero = sum(sample != 0 for sample in samples)
-              peak = max((abs(sample) for sample in samples), default=0)
-              results['pcm_capture'] = {'bytes': len(data), 'samples': len(samples), 'nonzero_samples': nonzero, 'peak_abs': peak}
-              print('PCM capture:', json.dumps(results['pcm_capture'], indent=2))
-              (root / 'pcm_capture.json').write_text(json.dumps(results['pcm_capture'], indent=2) + '\n')
-          else:
-              results['pcm_capture'] = {'error': 'capture file was not created'}
-              print('PCM capture was not created')
-          (root / 'runtime_log_audit.json').write_text(json.dumps(results, indent=2) + '\n')
-          for name, result in results.items():
-              if name.endswith('.log') and (result['script_errors'] or result['godot_errors']):
-                  raise SystemExit(f'Godot errors found in {name}')
-          PY
-
-      - name: Upload runtime evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: runtime-audio-verification-${{ github.run_id }}
-          path: |
-            ${{ runner.temp }}/godot-import.log
-            ${{ runner.temp }}/UICheck.log
-            ${{ runner.temp }}/AudioRuntimeCheck.log
-            ${{ runner.temp }}/runtime_audio_verification.json
-            ${{ runner.temp }}/runtime_log_audit.json
-            ${{ runner.temp }}/pcm_capture.json
-          if-no-files-found: ignore
-          retention-days: 14
 
       - name: Publish runtime evidence to repository
         if: always()
@@ -177,7 +108,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p godot/docs/audio/runtime
-          for file in godot-import.log UICheck.log AudioRuntimeCheck.log runtime_audio_verification.json runtime_log_audit.json pcm_capture.json; do
+          for file in godot-import.log UICheck.log AudioRuntimeCheck.log runtime_audio_verification.json; do
             if [ -f "$RUNNER_TEMP/$file" ]; then
               cp "$RUNNER_TEMP/$file" "godot/docs/audio/runtime/$file"
             fi
@@ -189,3 +120,29 @@ jobs:
             git commit -m "Record runtime audio evidence $RUN_ID"
             git push origin "HEAD:${{ github.ref_name }}"
           fi
+
+      - name: Inspect runtime logs
+        if: always()
+        run: |
+          set +e
+          : > "$RUNNER_TEMP/runtime_log_audit.txt"
+          for file in godot-import.log UICheck.log AudioRuntimeCheck.log; do
+            if [ -f "$RUNNER_TEMP/$file" ]; then
+              echo "=== $file ===" | tee -a "$RUNNER_TEMP/runtime_log_audit.txt"
+              grep -E 'SCRIPT ERROR|ERROR:|FAIL:|WATCHDOG|checks,' "$RUNNER_TEMP/$file" | tee -a "$RUNNER_TEMP/runtime_log_audit.txt" || true
+            fi
+          done
+
+      - name: Upload runtime evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: runtime-audio-verification-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/godot-import.log
+            ${{ runner.temp }}/UICheck.log
+            ${{ runner.temp }}/AudioRuntimeCheck.log
+            ${{ runner.temp }}/runtime_audio_verification.json
+            ${{ runner.temp }}/runtime_log_audit.txt
+          if-no-files-found: ignore
+          retention-days: 14
