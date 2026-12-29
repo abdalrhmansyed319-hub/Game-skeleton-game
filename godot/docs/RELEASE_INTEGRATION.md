@@ -7,7 +7,7 @@
 |---|---|---|
 | main | 615d7e8 | ancestor of everything |
 | arena/723a5ddb-game-skeleton-game | 3f3602b | already in main |
-| arena/85026586-game-skeleton-game | f3b6879 | 14 commits over main; base of the candidate |
+| arena/85026586-game-skeleton-game | f3b6879 | 15 commits over main; base of the candidate |
 | enjoyment/second-pass | 3fc4f98 | 2 commits over f3b6879; merged |
 | perf/adaptive-graphics | 657d5e8 | 8 commits over f3b6879; merged |
 | refs/pull/1/head, refs/pull/2/head | 3f3602b, f3b6879 | same commits as above |
