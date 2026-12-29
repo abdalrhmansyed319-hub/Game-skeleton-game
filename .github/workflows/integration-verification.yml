@@ -1,0 +1,231 @@
+name: Integration verification
+
+# Full-system verification for the unified integration branch:
+# project import, every logic test suite, the occlusion pixel check,
+# and a real exported Linux build with a smoke run.
+# Recorded-audio runtime checks stay in runtime-audio-verification.yml.
+on:
+  workflow_dispatch: {}
+  push:
+    branches:
+      - arena/e430ce11-game-skeleton-game
+      - main
+    paths:
+      - ".github/workflows/integration-verification.yml"
+      - "godot/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: integration-verification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  godot-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install display dependencies
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri mesa-vulkan-drivers libvulkan1
+
+      - name: Download and verify Godot 4.4.1
+        env:
+          GODOT_VERSION: 4.4.1-stable
+          GODOT_ASSET: Godot_v4.4.1-stable_linux.x86_64.zip
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/godot"
+          curl -fL --retry 5 --retry-all-errors \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/SHA512-SUMS.txt" \
+            -o "$RUNNER_TEMP/godot/SHA512-SUMS.txt"
+          curl -fL --retry 5 --retry-all-errors \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/${GODOT_ASSET}" \
+            -o "$RUNNER_TEMP/godot/${GODOT_ASSET}"
+          python3 - <<'PY'
+          import hashlib
+          import os
+          from pathlib import Path
+          root = Path(os.environ['RUNNER_TEMP']) / 'godot'
+          name = os.environ['GODOT_ASSET']
+          expected = None
+          for line in (root / 'SHA512-SUMS.txt').read_text().splitlines():
+              fields = line.split(maxsplit=1)
+              if len(fields) == 2 and fields[1].replace('\\', '') == name:
+                  expected = fields[0]
+                  break
+          if expected is None:
+              raise SystemExit(f'No official SHA-512 entry for {name}')
+          actual = hashlib.sha512((root / name).read_bytes()).hexdigest()
+          if actual != expected:
+              raise SystemExit(f'Godot checksum mismatch: expected {expected}, got {actual}')
+          print(f'Verified official Godot asset SHA-512: {actual}')
+          PY
+          unzip -q "$RUNNER_TEMP/godot/${GODOT_ASSET}" -d "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot/Godot_v4.4.1-stable_linux.x86_64" --version
+
+      - name: Import the complete Godot project
+        env:
+          GODOT: ${{ runner.temp }}/godot/Godot_v4.4.1-stable_linux.x86_64
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/logs"
+          xvfb-run -a -s '-screen 0 1600x900x24' "$GODOT" \
+            --path godot --editor --import --rendering-method gl_compatibility \
+            --rendering-driver opengl3 --audio-driver Dummy 2>&1 | tee "$RUNNER_TEMP/logs/import.log"
+          if grep -qE 'SCRIPT ERROR|Parse Error|Failed to load script' "$RUNNER_TEMP/logs/import.log"; then
+            echo "::error::Script errors during project import (see import.log artifact)"
+            exit 1
+          fi
+
+      - name: Run all logic test suites
+        env:
+          GODOT: ${{ runner.temp }}/godot/Godot_v4.4.1-stable_linux.x86_64
+        run: |
+          set -uo pipefail
+          mkdir -p "$RUNNER_TEMP/logs"
+          echo "| Suite | Result | Checks line |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          failed=0
+          run_suite() {
+            local name="$1" scene="$2" timeout_s="$3"
+            local log="$RUNNER_TEMP/logs/${name}.log"
+            echo "=== ${name} (${scene}) ==="
+            if timeout "${timeout_s}s" "$GODOT" --headless --path godot --audio-driver Dummy \
+                 --fixed-fps 60 "$scene" > "$log" 2>&1; then
+              status=0
+            else
+              status=$?
+            fi
+            local line
+            line="$(grep -E '[0-9]+ (checks|steps), [0-9]+ failures' "$log" | tail -n 1 || true)"
+            local result="PASS"
+            if [ "$status" -ne 0 ] || ! echo "$line" | grep -qE ', 0 failures'; then
+              result="FAIL (exit ${status})"
+              failed=1
+              grep -E 'FAIL:|SCRIPT ERROR|ERROR:' "$log" | head -n 40 || true
+            fi
+            echo "| ${name} | ${result} | ${line} |" >> "$GITHUB_STEP_SUMMARY"
+            tail -n 3 "$log"
+          }
+          run_suite Playthrough res://tests/Playthrough.tscn 900
+          run_suite Systems     res://tests/Systems.tscn     900
+          run_suite Combat      res://tests/Combat.tscn      600
+          run_suite Enjoyment   res://tests/Enjoyment.tscn   600
+          run_suite Overhaul    res://tests/Overhaul.tscn    600
+          run_suite Pass2       res://tests/Pass2.tscn       600
+          run_suite PerfSystems res://tests/PerfSystems.tscn 600
+          run_suite SaveCompat  res://tests/SaveCompat.tscn  600
+          run_suite SetPieces   res://tests/SetPieces.tscn   600
+          run_suite Wings2      res://tests/Wings2.tscn      600
+          run_suite Expansion   res://tests/Expansion.tscn   900
+          run_suite UICheck     res://tests/UICheck.tscn     600
+          exit "$failed"
+
+      - name: Run occlusion pixel check
+        env:
+          GODOT: ${{ runner.temp }}/godot/Godot_v4.4.1-stable_linux.x86_64
+        run: |
+          set -o pipefail
+          timeout 900s xvfb-run -a -s '-screen 0 1600x900x24' "$GODOT" \
+            --path godot --audio-driver Dummy --fixed-fps 60 --resolution 640x360 \
+            --rendering-method gl_compatibility --rendering-driver opengl3 \
+            res://tests/OcclusionCheck.tscn 2>&1 | tee "$RUNNER_TEMP/logs/OcclusionCheck.log"
+
+      - name: Audit logs for script errors
+        if: always()
+        run: |
+          found=0
+          for f in "$RUNNER_TEMP"/logs/*.log; do
+            hits="$(grep -cE 'SCRIPT ERROR|Parse Error' "$f" || true)"
+            echo "$(basename "$f"): ${hits} script errors"
+            if [ "$hits" != "0" ]; then found=1; fi
+          done
+          exit "$found"
+
+      - name: Upload test logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-test-logs-${{ github.run_id }}
+          retention-days: 30
+          path: ${{ runner.temp }}/logs
+
+  export-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install display dependencies
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri mesa-vulkan-drivers libvulkan1 file
+
+      - name: Download Godot 4.4.1 and export templates
+        env:
+          GODOT_VERSION: 4.4.1-stable
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/godot"
+          curl -fL --retry 5 --retry-all-errors \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v4.4.1-stable_linux.x86_64.zip" \
+            -o "$RUNNER_TEMP/godot/editor.zip"
+          curl -fL --retry 5 --retry-all-errors \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v4.4.1-stable_export_templates.tpz" \
+            -o "$RUNNER_TEMP/godot/templates.tpz"
+          unzip -q "$RUNNER_TEMP/godot/editor.zip" -d "$RUNNER_TEMP/godot"
+          unzip -q "$RUNNER_TEMP/godot/templates.tpz" -d "$RUNNER_TEMP/godot/templates"
+          mkdir -p ~/.local/share/godot/export_templates/4.4.1.stable
+          cp -r "$RUNNER_TEMP/godot/templates/templates/"* ~/.local/share/godot/export_templates/4.4.1.stable/
+          ls ~/.local/share/godot/export_templates/4.4.1.stable/ | head
+          "$RUNNER_TEMP/godot/Godot_v4.4.1-stable_linux.x86_64" --version
+
+      - name: Import project for export
+        env:
+          GODOT: ${{ runner.temp }}/godot/Godot_v4.4.1-stable_linux.x86_64
+        run: |
+          set -o pipefail
+          xvfb-run -a -s '-screen 0 1600x900x24' "$GODOT" \
+            --path godot --editor --import --rendering-method gl_compatibility \
+            --rendering-driver opengl3 --audio-driver Dummy 2>&1 | tail -n 20
+
+      - name: Export the Linux build
+        env:
+          GODOT: ${{ runner.temp }}/godot/Godot_v4.4.1-stable_linux.x86_64
+        run: |
+          set -euo pipefail
+          mkdir -p build/linux
+          xvfb-run -a -s '-screen 0 1600x900x24' "$GODOT" \
+            --path godot --export-release "Linux" "build/linux/LastShiftBelow.x86_64" 2>&1 | tail -n 30
+          test -s build/linux/LastShiftBelow.x86_64
+          chmod +x build/linux/LastShiftBelow.x86_64
+          file build/linux/LastShiftBelow.x86_64
+          du -h build/linux/LastShiftBelow.x86_64
+
+      - name: Smoke-run the exported build
+        run: |
+          set -o pipefail
+          timeout 60s xvfb-run -a -s '-screen 0 1600x900x24' \
+            ./build/linux/LastShiftBelow.x86_64 \
+            --rendering-method gl_compatibility --rendering-driver opengl3 \
+            --audio-driver Dummy --quit-after 300 2>&1 | tee "$RUNNER_TEMP/export-smoke.log"
+          if grep -qE 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/export-smoke.log"; then
+            echo "::error::Script errors in exported build smoke run"
+            exit 1
+          fi
+
+      - name: Upload exported Linux build
+        uses: actions/upload-artifact@v4
+        with:
+          name: last-shift-below-linux-${{ github.run_id }}
+          retention-days: 14
+          path: build/linux/LastShiftBelow.x86_64
