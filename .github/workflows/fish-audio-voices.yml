@@ -86,7 +86,22 @@ jobs:
         if: ${{ github.event_name == 'push' || inputs.verify_only }}
         env:
           FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
-        run: python godot/tools/fish_audio_batch.py --verify-api
+        shell: bash
+        run: |
+          set +e
+          output="$(python godot/tools/fish_audio_batch.py --verify-api 2>&1)"
+          status=$?
+          set -e
+          if [ "$status" -ne 0 ]; then
+            safe_message="$(printf '%s\n' "$output" | grep -E '^Fish Audio (verification|client|command)' | head -n 1 | sed -E 's/[A-Za-z0-9_-]{24,}/[redacted]/g')"
+            if [ -z "$safe_message" ]; then
+              safe_message="Fish Audio verification command exited with status $status"
+            fi
+            printf '::error::%s\n' "$safe_message"
+          else
+            printf '%s\n' "$output"
+          fi
+          exit "$status"
 
       - name: Generate the requested batch
         if: ${{ github.event_name == 'workflow_dispatch' && !inputs.verify_only }}

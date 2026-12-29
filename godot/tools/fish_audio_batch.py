@@ -492,4 +492,19 @@ def main(argv: Optional[list[str]] = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        exit_code = main()
+    except SystemExit as error:
+        if error.code not in (0, 1, None):
+            print(f"Fish Audio command failed with exit status {error.code}")
+        raise
+    except Exception as error:
+        details = error_details(error)
+        print(
+            "Fish Audio command failed: "
+            + details["type"]
+            + (f" (HTTP {details['status']})" if details.get("status") else "")
+            + (f" [{details['code']}]" if details.get("code") else "")
+        )
+        exit_code = 1
+    sys.exit(exit_code)
