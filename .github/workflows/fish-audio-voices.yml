@@ -1,6 +1,6 @@
 name: Fish Audio voices
 
-# Manual runs can consume Fish Audio API credit. Push runs verify only and never call TTS.
+# Manual only: running this workflow can consume Fish Audio API credit.
 # Requires a repository secret named FISH_API_KEY.
 on:
   workflow_dispatch:
@@ -26,7 +26,7 @@ on:
         default: ""
         type: string
       chapter:
-        description: Optional manifest chapter (for example ch1 or prologue)
+        description: Optional manifest chapter
         required: false
         default: ""
         type: string
@@ -40,9 +40,6 @@ on:
         required: false
         default: ""
         type: string
-  push:
-    branches:
-      - arena/19c57ff0-game-skeleton-game
 
 concurrency:
   group: fish-audio-voices
@@ -63,16 +60,6 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Check push production request
-        if: ${{ github.event_name == 'push' }}
-        id: push_request
-        run: |
-          if [ -f godot/docs/audio/.fish_audio_generate_one ]; then
-            echo "requested=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "requested=false" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Restore voice checkpoint and generated files
         uses: actions/cache@v4
         with:
@@ -92,7 +79,7 @@ jobs:
         run: python godot/tools/fish_audio_batch.py --check
 
       - name: Verify Fish Audio account and selected voices
-        if: ${{ (github.event_name == 'push' && steps.push_request.outputs.requested != 'true') || (github.event_name == 'workflow_dispatch' && inputs.verify_only) }}
+        if: ${{ inputs.verify_only }}
         env:
           FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
         shell: bash
@@ -109,19 +96,20 @@ jobs:
           if [ -z "$safe_message" ]; then
             safe_message="Fish Audio verification command exited with status $status"
           fi
-          printf '::error::%s | commit=%s bytes=%s | output=%s\n' "$safe_message" "$(git rev-parse --short HEAD)" "${#output}" "$safe_details"
+          printf '::error::%s | output=%s\n' "$safe_message" "$safe_details"
           exit "$status"
 
       - name: Generate the requested batch
-        if: ${{ (github.event_name == 'workflow_dispatch' && !inputs.verify_only) || (github.event_name == 'push' && steps.push_request.outputs.requested == 'true') }}
+        if: ${{ !inputs.verify_only }}
         env:
           FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
-          LIMIT: ${{ github.event_name == 'push' && '1' || inputs.limit }}
+          LIMIT: ${{ inputs.limit }}
           ALL: ${{ inputs.all }}
           PROFILE: ${{ inputs.profile }}
           CHAPTER: ${{ inputs.chapter }}
-          RESUME: ${{ github.event_name == 'push' && 'true' || inputs.resume }}
+          RESUME: ${{ inputs.resume }}
           MODEL: ${{ inputs.model }}
+        shell: bash
         run: |
           args=()
           if [ "$ALL" = "true" ]; then
@@ -141,6 +129,7 @@ jobs:
           if [ -n "$MODEL" ]; then
             args+=(--model "$MODEL")
           fi
+
           set +e
           output="$(python godot/tools/fish_audio_batch.py "${args[@]}" 2>&1)"
           status=$?

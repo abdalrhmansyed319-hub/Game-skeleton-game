@@ -28,7 +28,6 @@ __pycache__/
 .env.*
 !.env.example
 
-# Local Fish Audio batch checkpoint and temporary files
-godot/docs/audio/.fish_audio_state.json
+# Fish Audio batch temporary files (the checkpoint itself is safe to track)
 godot/docs/audio/.fish_audio_state.json.*
 godot/assets/audio/voice/*.mp3.*

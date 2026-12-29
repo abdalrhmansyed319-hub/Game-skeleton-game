@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "completed": [],
+  "failed": {
+    "bell_chamber_break_out_01": {
+      "type": "PaymentRequiredError",
+      "status": 402,
+      "code": null,
+      "retryable": true,
+      "uncertain": false,
+      "attempted": true
+    }
+  },
+  "in_progress": null,
+  "last_success": null,
+  "last_attempt": "bell_chamber_break_out_01",
+  "last_error": {
+    "clip_id": "bell_chamber_break_out_01",
+    "type": "PaymentRequiredError",
+    "status": 402,
+    "code": null,
+    "retryable": true,
+    "uncertain": false,
+    "attempted": true
+  },
+  "updated_at": "2026-12-29T16:48:17.784612+00:00",
+  "next_clip": "bell_chamber_break_out_01"
+}
