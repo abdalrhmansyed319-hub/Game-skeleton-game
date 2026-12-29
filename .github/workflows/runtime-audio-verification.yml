@@ -1,7 +1,7 @@
 name: Runtime audio verification
 
-# This workflow does not read Fish Audio credentials and never generates or
-# regenerates recordings. It runs manually or on integration-branch pushes.
+# Runtime verification only: this workflow does not read Fish Audio credentials,
+# request recordings, or regenerate audio. It runs on integration-branch pushes.
 on:
   workflow_dispatch: {}
   push:
