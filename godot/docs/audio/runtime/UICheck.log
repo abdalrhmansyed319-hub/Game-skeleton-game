@@ -8,39 +8,11 @@ WARNING: Save 'auto' is damaged; trying its backup.
 WARNING: Save 'auto' is damaged; trying its backup.
      at: push_warning (core/variant/variant_utility.cpp:1118)
 == overwrite protection (mouse)
-WARNING: Can't change the size of a `SubViewport` with a `SubViewportContainer` parent that has `stretch` enabled. Set `SubViewportContainer.stretch` to `false` to allow changing the size manually.
-     at: _internal_set_size (scene/main/viewport.cpp:5210)
-WARNING: Can't change the size of a `SubViewport` with a `SubViewportContainer` parent that has `stretch` enabled. Set `SubViewportContainer.stretch` to `false` to allow changing the size manually.
-     at: _internal_set_size (scene/main/viewport.cpp:5210)
-WARNING: Can't change the size of a `SubViewport` with a `SubViewportContainer` parent that has `stretch` enabled. Set `SubViewportContainer.stretch` to `false` to allow changing the size manually.
-     at: _internal_set_size (scene/main/viewport.cpp:5210)
-WARNING: Can't change the size of a `SubViewport` with a `SubViewportContainer` parent that has `stretch` enabled. Set `SubViewportContainer.stretch` to `false` to allow changing the size manually.
-     at: _internal_set_size (scene/main/viewport.cpp:5210)
-WARNING: Can't change the size of a `SubViewport` with a `SubViewportContainer` parent that has `stretch` enabled. Set `SubViewportContainer.stretch` to `false` to allow changing the size manually.
-     at: _internal_set_size (scene/main/viewport.cpp:5210)
-WARNING: Can't change the size of a `SubViewport` with a `SubViewportContainer` parent that has `stretch` enabled. Set `SubViewportContainer.stretch` to `false` to allow changing the size manually.
-     at: _internal_set_size (scene/main/viewport.cpp:5210)
-WARNING: Can't change the size of a `SubViewport` with a `SubViewportContainer` parent that has `stretch` enabled. Set `SubViewportContainer.stretch` to `false` to allow changing the size manually.
-     at: _internal_set_size (scene/main/viewport.cpp:5210)
 == pause, resume, settings from pause
 == journal
 == station overwrite
 == save / load round trip
 == settings apply and persist
 == layout fit
-WARNING: Can't change the size of a `SubViewport` with a `SubViewportContainer` parent that has `stretch` enabled. Set `SubViewportContainer.stretch` to `false` to allow changing the size manually.
-     at: _internal_set_size (scene/main/viewport.cpp:5210)
-WARNING: Can't change the size of a `SubViewport` with a `SubViewportContainer` parent that has `stretch` enabled. Set `SubViewportContainer.stretch` to `false` to allow changing the size manually.
-     at: _internal_set_size (scene/main/viewport.cpp:5210)
-WARNING: Can't change the size of a `SubViewport` with a `SubViewportContainer` parent that has `stretch` enabled. Set `SubViewportContainer.stretch` to `false` to allow changing the size manually.
-     at: _internal_set_size (scene/main/viewport.cpp:5210)
-WARNING: Can't change the size of a `SubViewport` with a `SubViewportContainer` parent that has `stretch` enabled. Set `SubViewportContainer.stretch` to `false` to allow changing the size manually.
-     at: _internal_set_size (scene/main/viewport.cpp:5210)
-WARNING: Can't change the size of a `SubViewport` with a `SubViewportContainer` parent that has `stretch` enabled. Set `SubViewportContainer.stretch` to `false` to allow changing the size manually.
-     at: _internal_set_size (scene/main/viewport.cpp:5210)
-WARNING: Can't change the size of a `SubViewport` with a `SubViewportContainer` parent that has `stretch` enabled. Set `SubViewportContainer.stretch` to `false` to allow changing the size manually.
-     at: _internal_set_size (scene/main/viewport.cpp:5210)
-WARNING: Can't change the size of a `SubViewport` with a `SubViewportContainer` parent that has `stretch` enabled. Set `SubViewportContainer.stretch` to `false` to allow changing the size manually.
-     at: _internal_set_size (scene/main/viewport.cpp:5210)
 
 459 checks, 0 failures
