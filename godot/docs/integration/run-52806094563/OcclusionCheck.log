@@ -1,0 +1,27 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+libspeechd.so.2: cannot open shared object file: No such file or directory
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:360)
+OpenGL API 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 22.1.2, 256 bits)
+
+OCC prologue view 0: changed 0.00% (noise 0.00%), draws 196 on / 227 off 
+OCC prologue view 1: changed 0.00% (noise 0.00%), draws 38 on / 123 off 
+OCC prologue view 2: changed 0.00% (noise 0.13%), draws 39 on / 124 off 
+OCC prologue view 3: changed 0.00% (noise 0.00%), draws 156 on / 120 off 
+OCC ch2 view 0: changed 0.00% (noise 0.00%), draws 927 on / 963 off 
+OCC ch2 view 1: changed 0.00% (noise 0.00%), draws 79 on / 168 off 
+OCC ch2 view 2: changed 0.00% (noise 0.00%), draws 34 on / 119 off 
+OCC ch2 view 3: changed 0.00% (noise 0.00%), draws 100 on / 114 off 
+OCC ch3 view 0: changed 0.00% (noise 0.01%), draws 403 on / 658 off 
+OCC ch3 view 1: changed 0.00% (noise 0.00%), draws 17 on / 102 off 
+OCC ch3 view 2: changed 0.00% (noise 0.01%), draws 17 on / 102 off 
+OCC ch3 view 3: changed 0.00% (noise 0.02%), draws 247 on / 952 off 
+OCC ch6 view 0: changed 0.00% (noise 0.00%), draws 314 on / 314 off 
+OCC ch6 view 1: changed 0.00% (noise 0.00%), draws 119 on / 119 off 
+OCC ch6 view 2: changed 0.00% (noise 0.00%), draws 26 on / 26 off 
+OCC ch6 view 3: changed 0.00% (noise 0.00%), draws 111 on / 111 off 
+OCC b1 view 0: changed 0.00% (noise 0.00%), draws 457 on / 457 off 
+OCC b1 view 1: changed 0.00% (noise 0.00%), draws 36 on / 36 off 
+OCC b1 view 2: changed 0.00% (noise 0.00%), draws 106 on / 16 off 
+OCC b1 view 3: changed 0.00% (noise 0.00%), draws 72 on / 72 off 
+OCC 0 views differ
