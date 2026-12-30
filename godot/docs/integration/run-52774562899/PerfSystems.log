@@ -1,0 +1,15 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+== hardware classification
+== automatic adaptation (synthetic frame times)
+== settings reach the running level
+== graphics menu, persistence and fallback
+ERROR: ConfigFile parse error at user://settings.cfg:0: Unexpected EOF while parsing simple tag.
+   at: _parse (core/io/config_file.cpp:303)
+WARNING: settings.cfg is damaged; kept as settings.cfg.broken and reset to defaults.
+     at: push_warning (core/variant/variant_utility.cpp:1118)
+== save safety
+WARNING: Save '1' is damaged; trying its backup.
+     at: push_warning (core/variant/variant_utility.cpp:1118)
+
+53 checks, 0 failures
