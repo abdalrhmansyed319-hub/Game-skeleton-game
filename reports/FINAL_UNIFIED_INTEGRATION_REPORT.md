@@ -140,3 +140,11 @@ monitors and 4K displays:
   unchanged (0 failures), import clean, on integration run 52780934401 and audio run
   52780934372. (One intermediate run showed the known intermittent exit-leak warning in
   two suites with all checks passing; the final run has none.)
+- **Subtitle readability** (follow-up): the gameplay subtitle panel is now measured from
+  the actual text so its backing always covers every line, the sound caption stacks above
+  it instead of overlapping, and the backing opacity is floored at 0.72 (default 0.8) with
+  a full border and shadow. Director cutscene letterbox bars grow to fit the measured
+  subtitle block, and story-card text gained outlines over a backing band sized to the
+  text — previously long lines spilled off the bar/band onto bright scenes. UICheck
+  asserts the text stays inside its panel and the caption never intersects it
+  (495 checks, 0 failures; integration run 52802089188, audio run 52802089149).
