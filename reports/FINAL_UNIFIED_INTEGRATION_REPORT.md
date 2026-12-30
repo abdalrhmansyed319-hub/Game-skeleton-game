@@ -94,9 +94,18 @@ capture measured non-silent. Evidence logs: `godot/docs/integration/run-52640974
 
 ## Remaining integration issues
 
-1. Voice quality is machine-measured only (PCM non-silent); no human listening pass (per audio report).
-2. Screenshot/visual suites (Shots, Capture, Viewer, Look, UIShots, WingShots, Cine) and the
-   Bench scene are not executed/gated in CI.
-3. `.fish_audio_state.json` is stale (0 completed vs 386 clips installed from archive);
-   harmless — the batch tool also checks for existing audio files before generating.
-4. Windows export preset exists but was not re-verified (export removed per instructions).
+1. Voice quality is machine-measured only; no human listening pass (per audio report).
+   (Automated integrity *was* verified for all 450 `.ogg` files: every file decodes,
+   none silent, none clipped, none truncated — 34.7 minutes total.)
+2. Screenshot/visual suites (Shots, Capture, Viewer, Look, UIShots, WingShots, Cine) are not
+   executed in CI. The Bench scene now runs in CI as an informational (non-gating) step.
+3. Windows export preset exists but was not re-verified (export removed per instructions).
+
+## Post-report fixes (follow-up pass)
+
+- `.fish_audio_state.json` synced with the 395 clips present on disk (was 0 completed + a
+  stale 402 failure for a clip that exists); `fish_audio_batch.py --dry-run` confirms 0 pending.
+- `Sfx.quit_game()` now awaits process frames around its settle timer so deferred frees flush
+  before exit — the intermittent "ObjectDB instances leaked at exit" warnings that moved
+  between suites across CI runs (all checks always passing) no longer appear
+  (verified in run 52648043070: 0 leak warnings and 0 failures across all suites, audio 529/0).
