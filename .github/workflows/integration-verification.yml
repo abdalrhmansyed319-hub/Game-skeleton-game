@@ -123,7 +123,7 @@ jobs:
           G="$GODOT --path godot --audio-driver Dummy --fixed-fps 60"
           run_suite Playthrough res://tests/Playthrough.tscn 900 $G --headless res://tests/Playthrough.tscn
           run_suite Systems     res://tests/Systems.tscn     900 $G --headless res://tests/Systems.tscn
-          run_suite Combat      res://tests/Combat.tscn      600 $G --headless res://tests/Combat.tscn
+          run_suite Combat      res://tests/Combat.tscn      600 $G --headless --verbose res://tests/Combat.tscn
           run_suite Enjoyment   res://tests/Enjoyment.tscn   600 $G --headless res://tests/Enjoyment.tscn
           run_suite Overhaul    res://tests/Overhaul.tscn    600 $G --headless res://tests/Overhaul.tscn
           run_suite Pass2       res://tests/Pass2.tscn       600 $G --headless res://tests/Pass2.tscn
