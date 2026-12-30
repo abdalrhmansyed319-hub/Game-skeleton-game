@@ -148,3 +148,12 @@ monitors and 4K displays:
   text — previously long lines spilled off the bar/band onto bright scenes. UICheck
   asserts the text stays inside its panel and the caption never intersects it
   (495 checks, 0 failures; integration run 52802089188, audio run 52802089149).
+- **Goal clarity** (follow-up): first-time players could not tell what each district's
+  job was — the current step was stated once and the HUD tag faded to 55%. The journal's
+  work-order page now opens with a per-district brief ("TONIGHT'S JOB") for all 13 levels,
+  the prologue objectives name the exact keys (move/mouse/interact/lamp) and why each step
+  matters, every fresh chapter intro ends with a 6-second toast of the first objective,
+  the HUD tag rests at 75% alpha, and the cryptic objectives (Bell Chamber lure, Lantern
+  Street fuses, Ch6 stabilise) were reworded into plain instructions. Recorded dialogue
+  is untouched. Verified: integration run 52806094563 and audio run 52806094397, both
+  success (UICheck 496 checks, 0 failures).
