@@ -39,6 +39,7 @@ var _current: Array = []
 var _caption_time := 0.0
 var _modals: Array = []
 var _sub_half := 420.0        # subtitle half-width, fitted to the window by _fit_adaptive()
+var _sub_h := 0.0             # measured subtitle panel height (0 when no line is showing)
 
 func _full(node: Control, parent: Node = null) -> Control:
 	node.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -63,8 +64,8 @@ func _ready() -> void:
 	_prompt.set_anchors_preset(Control.PRESET_CENTER)
 	_prompt.offset_left = -520
 	_prompt.offset_right = 520
-	_prompt.offset_top = 90
-	_prompt.offset_bottom = 150
+	_prompt.offset_top = 48
+	_prompt.offset_bottom = 108
 
 	_caption = T.label(root, "", T.MONO, 17, T.TEAL)
 	_caption.add_theme_color_override("font_outline_color", T.INK)
@@ -109,6 +110,25 @@ func _ready() -> void:
 	root.resized.connect(_fit_adaptive)
 	_fit_adaptive.call_deferred()
 
+## Sizes the subtitle panel exactly to its text — so the backing always covers every
+## line on any background — and stacks the sound caption right above the panel
+## instead of letting the two overlap on long lines or short screens.
+func _layout_sub_panel() -> void:
+	if _sub_label == null:
+		return
+	var bottom := 56.0
+	if _current.is_empty():
+		_sub_h = 0.0
+	else:
+		_sub_h = _sub_label.get_combined_minimum_size().y + 24.0
+	_sub_panel.offset_left = -_sub_half
+	_sub_panel.offset_right = _sub_half
+	_sub_panel.offset_bottom = -bottom
+	_sub_panel.offset_top = -bottom - maxf(_sub_h, 2.0)
+	var cap_bottom := bottom + _sub_h + (12.0 if _sub_h > 0.0 else 0.0)
+	_caption.offset_bottom = -cap_bottom
+	_caption.offset_top = -cap_bottom - 28.0
+
 ## Centred HUD strips (subtitles, captions, prompt) follow the window width: capped on
 ## ultrawide screens so they stay readable, pulled inside the edges on small ones.
 func _fit_adaptive() -> void:
@@ -126,6 +146,7 @@ func _fit_adaptive() -> void:
 	var prompt_half: float = minf(clampf(vw * 0.44, 180.0, 520.0), maxf(140.0, (vw - 24.0) * 0.5))
 	_prompt.offset_left = -prompt_half
 	_prompt.offset_right = prompt_half
+	_layout_sub_panel()
 
 # ---------------------------------------------------------------- dialogue
 ## lines: Array of [speaker, text]. on_done is called after the last line.
@@ -138,6 +159,7 @@ func clear_dialogue() -> void:
 	_current = []
 	_line_time = 0.0
 	_sub_panel.visible = false
+	_layout_sub_panel()
 	Sfx.stop_dialogue()
 
 ## Who is speaking right now ("" when nobody is).
@@ -166,6 +188,7 @@ func _advance() -> void:
 		done = _current[2]
 		_current = []
 	_sub_panel.visible = false
+	_layout_sub_panel()
 	if not _queue.is_empty():
 		_show_line(_queue.pop_front())
 	if done.is_valid():
@@ -185,21 +208,24 @@ func _show_line(line: Array) -> void:
 		prefix = "[color=#%s][b]%s[/b][/color]  " % [accent.to_html(false), who.to_upper()]
 	_sub_label.text = "[center]%s%s[/center]" % [prefix, text]
 	var bg := StyleBoxFlat.new()
-	bg.bg_color = Color(T.INK, 1.0 if Settings.get_v("high_contrast") else float(Settings.get_v("subtitle_bg")))
-	bg.border_color = Color(accent, 0.9)
+	# Never near-transparent: subtitles must stay readable on bright scenes too.
+	bg.bg_color = Color(T.INK, 1.0 if Settings.get_v("high_contrast") else clampf(float(Settings.get_v("subtitle_bg")), 0.72, 1.0))
+	bg.border_color = Color(accent, 0.75)
 	bg.border_width_left = 3
+	bg.border_width_top = 1
+	bg.border_width_right = 1
+	bg.border_width_bottom = 1
+	bg.shadow_color = Color(0, 0, 0, 0.4)
+	bg.shadow_size = 8
+	bg.shadow_offset = Vector2(0, 2)
 	bg.content_margin_left = 22
 	bg.content_margin_right = 22
 	bg.content_margin_top = 12
 	bg.content_margin_bottom = 12
 	_sub_panel.add_theme_stylebox_override("panel", bg)
+	_layout_sub_panel()
+	_layout_sub_panel.call_deferred()
 	_sub_panel.visible = true
-	# Keep the authored width: reset_size() here shrank the panel to a one-letter column.
-	# Zero height plus grow-upwards lets it fit however many lines the text needs.
-	_sub_panel.offset_left = -_sub_half
-	_sub_panel.offset_right = _sub_half
-	_sub_panel.offset_top = -90
-	_sub_panel.offset_bottom = -90
 	_line_time = 1.8 + text.length() * 0.055
 	if who != "" and who != "Morrow":
 		Sfx.play("radio" if who == "Dot" else ("whisper" if who == "Undertone" else "ui"), -10.0)

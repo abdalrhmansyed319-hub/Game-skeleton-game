@@ -48,7 +48,7 @@ var defaults := {
 var bindings := {}
 
 var values := {
-	"subtitle_size": 22, "subtitle_bg": 0.65, "speaker_names": true, "sound_captions": true,
+	"subtitle_size": 22, "subtitle_bg": 0.8, "speaker_names": true, "sound_captions": true,
 	"tts": false, "dialogue_voice": true, "mouse_sens": 1.0, "pad_sens": 1.0, "invert_y": false, "camera_shake": 1.0,
 	"outlines": false, "toggle_hold": false, "nav_assist": false, "objective_marker": true,
 	"tuner_visual": true, "volume": 0.8, "ambience": 0.8, "fullscreen": false, "brightness": 1.0,

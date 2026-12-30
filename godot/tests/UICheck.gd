@@ -299,6 +299,10 @@ func _run() -> void:
 		await frames(6)
 		var r: Rect2 = UI._sub_panel.get_global_rect()
 		check(r.size.x > minf(600.0, vp.size.x * 0.8) and r.size.y < 260 and vp.encloses(r), "subtitle fits %s x%.2f %s" % [res, scale, r])
+		UI.caption("a door creaks shut")
+		await frames(3)
+		check(r.encloses(UI._sub_label.get_global_rect().grow(2.0)), "subtitle text inside panel %s x%.2f" % [res, scale])
+		check(not r.intersects(UI._caption.get_global_rect()), "caption clear of subtitles %s x%.2f" % [res, scale])
 	Settings.set_v("ui_scale", 1.0)
 	# Story-card dioramas render at the window aspect, not a stretched 16:9 frame.
 	UI.cine.play([{"art": "city", "speaker": "Dot", "text": "Aspect check.", "time": 30.0}])

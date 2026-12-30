@@ -84,19 +84,33 @@ func _draw() -> void:
 	var card: Dictionary = cards[index]
 	var w := size.x
 	var h := size.y
-	# Letterbox and a short fade between cards.
-	draw_rect(Rect2(0, 0, w, h * 0.07), Color.BLACK)
-	draw_rect(Rect2(0, h * 0.77, w, h * 0.23), Color(0, 0, 0, 0.72))
-	draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, clampf(1.0 - _card_t * 1.6, 0.0, 1.0)))
 	var f: Font = T.MEDIUM
 	var fs := int(Settings.get_v("subtitle_size")) + 4
-	var y := h * 0.82
 	var speaker: String = card.get("speaker", "")
+	var body_text := str(card.get("text", ""))
+	# Measure the card text first so the backing band always covers every line,
+	# then outline the text so it stays readable on bright scenes.
+	var tw := minf(maxf(w * 0.76, 200.0), 1100.0)
+	tw = minf(tw, maxf(w - 24.0, 120.0))
+	var block_h := f.get_multiline_string_size(body_text, HORIZONTAL_ALIGNMENT_CENTER, tw, fs).y
 	if speaker != "":
-		draw_string(T.HEADING, Vector2(w * 0.12, y), speaker.to_upper(), HORIZONTAL_ALIGNMENT_CENTER, w * 0.76, fs, T.AMBER)
-		y += fs + 6
-	draw_multiline_string(f, Vector2(w * 0.12, y), card.get("text", ""), HORIZONTAL_ALIGNMENT_CENTER, w * 0.76, fs, 6, T.BONE)
+		block_h += fs + 8.0
+	var top := h - 44.0 - block_h - 14.0
+	var grad_top := maxf(top - 18.0, h * 0.3)
+	# Letterbox and a short fade between cards.
+	draw_rect(Rect2(0, 0, w, h * 0.07), Color.BLACK)
+	draw_rect(Rect2(0, grad_top, w, h - grad_top), Color(0, 0, 0, 0.8))
+	draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, clampf(1.0 - _card_t * 1.6, 0.0, 1.0)))
+	var x := (w - tw) * 0.5
+	var y := maxf(top, grad_top + 18.0)
+	if speaker != "":
+		draw_string_outline(T.HEADING, Vector2(x, y + T.HEADING.get_ascent(fs)), speaker.to_upper(), HORIZONTAL_ALIGNMENT_CENTER, tw, fs, 7, Color.BLACK)
+		draw_string(T.HEADING, Vector2(x, y + T.HEADING.get_ascent(fs)), speaker.to_upper(), HORIZONTAL_ALIGNMENT_CENTER, tw, fs, T.AMBER)
+		y += fs + 8.0
+	draw_multiline_string_outline(f, Vector2(x, y + f.get_ascent(fs)), body_text, HORIZONTAL_ALIGNMENT_CENTER, tw, fs, 6, 7, Color.BLACK)
+	draw_multiline_string(f, Vector2(x, y + f.get_ascent(fs)), body_text, HORIZONTAL_ALIGNMENT_CENTER, tw, fs, 6, T.BONE)
 	var hint := "PAUSED - press %s to resume" % Settings.key_label("pause") if paused else "[%s] continue    [%s] pause" % [Settings.key_label("skip"), Settings.key_label("pause")]
 	var hw := minf(520.0, w - 24.0)
+	draw_string_outline(T.MONO, Vector2(w - 12.0 - hw, h - 14), hint, HORIZONTAL_ALIGNMENT_RIGHT, hw, 13, 4, Color.BLACK)
 	draw_string(T.MONO, Vector2(w - 12.0 - hw, h - 14), hint, HORIZONTAL_ALIGNMENT_RIGHT, hw, 13, T.MUTED)
-	T.hazard(self, Rect2(w * 0.5 - 40, h * 0.77 - 3, 80, 6))
+	T.hazard(self, Rect2(w * 0.5 - 40, grad_top - 3, 80, 6))
