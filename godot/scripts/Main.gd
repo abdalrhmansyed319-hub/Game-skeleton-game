@@ -189,11 +189,13 @@ func start_level(id: String, from_checkpoint: bool) -> void:
 		var scene: Array = Scenes.intro(level)
 		if scene.is_empty():
 			level.intro()
+			if level.objective_text != "":
+				UI.toast(level.objective_text, 6.0)
 			_post_report()
 		else:
 			UI.director.play(level, scene, func():
-				if level.id == "prologue":
-					UI.toast("Walk to your locker.")
+				if level.objective_text != "":
+					UI.toast(level.objective_text, 6.0)
 				_post_report())
 	else:
 		_post_report()

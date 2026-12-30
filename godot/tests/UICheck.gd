@@ -242,6 +242,7 @@ func _run() -> void:
 
 	print("== layout fit")
 	check(Settings.RESOLUTIONS.has("3440 × 1440") and Settings.RESOLUTIONS.has("2560 × 1080") and Settings.RESOLUTIONS.has("1920 × 1200"), "window sizes cover ultrawide and 16:10")
+	check(Game.BRIEFS.size() == Game.LEVEL_NAMES.size(), "every district has a journal brief")
 	var cases: Array = []
 	for res in [Vector2i(1280, 720), Vector2i(1366, 768), Vector2i(1920, 1080), Vector2i(1920, 1200), Vector2i(2560, 1080), Vector2i(1024, 768)]:
 		for s in [1.0, 1.25]:

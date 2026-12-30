@@ -207,7 +207,7 @@ func _fuse_target() -> Vector3:
 func refresh() -> void:
 	for f in ["fuse_bakery", "fuse_chemist", "fuse_picture"]:
 		get_meta(f).get_meta("glow").visible = not Game.has(f)
-	objective("Find three tram fuses (%d/3). It cannot see. It can hear." % _count(), _fuse_target())
+	objective("Find the 3 tram fuses (%d/3). It is blind but hears everything — stay quiet." % _count(), _fuse_target())
 
 func intro() -> void:
 	UI.director.play(self, opening())

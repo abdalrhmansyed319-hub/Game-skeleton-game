@@ -23,6 +23,25 @@ const LEVEL_NAMES := {
 	"i5": "Chapter 5, Part Two: The Relay Gallery",
 	"b1": "Chapter 5, Part Three: The Bell Chamber",
 }
+## What tonight's job is in each district, shown at the top of the journal's work
+## order page so the chapter goal is never a mystery. The HUD tag only carries the
+## current step; this is the whole assignment.
+const BRIEFS := {
+	"prologue": "Your first rounds: gear up at Locker 7, read Dot's work order on the office desk, test the helmet lamp in the dark storage room, then open the sewer hatch and head down to Pump 3.",
+	"ch1": "Tonight's job (Dot's work order): inspect Pump 3 south-east of Lantern Junction, clear the junction blockage — close valve A, open the gates at B and C — and report the turquoise water to dispatch. Someone small is trapped behind the pipe-room grate. Get him out.",
+	"i1": "Between chapters: climb out of the surge shaft before the water fills it. Keep moving up.",
+	"ch2": "Job: restart the Floodworks lift by starting its three turbines, then ride it down. Couplings take a selector preset — follow the presets in your current order. The Listener below hunts by sound: keep moving quiet.",
+	"i2": "Cross the Great Cistern on the deck walkway to reach the Old City Drains.",
+	"ch3": "Job: reach the tram tunnel through the Old City Drains, cross past the Listener — walk the edges, start the fan, or throw a can — and search the Quiet Plant inspection office for equipment: the resonance tuner.",
+	"i4": "Job: find the 3 tram fuses so the tram will run. The thing here is blind but hears everything — stay quiet and keep your distance.",
+	"ch4": "Job: play the orientation recording in the Separator control room, fetch the breach kit at the east end of the plant floor, then shut the plant down safely: seal the white echo-flow pipe, disable the red power feed, close the blue coolant valve.",
+	"i3": "Get through the press line and across the span to the hub below.",
+	"ch5": "Job: recover the final day. Find the 3 maintenance tags, set them in order on the central timeline, then finish the three repair tasks — raise the walkway, free the locked ladder, seal the ruptured pipe — to reach the central console.",
+	"b1": "Job: ring the great bell. Open the west and east sluices to wind the winch, lure the Listener away by banging the big ring, pull the bell release, and strike the bell.",
+	"i5": "Job: throw the three relays to open the hatch route, then walk through to the reservoir.",
+	"ch6": "Job: free Vale from the brace, restart the lift, pull him clear, then stabilise the reservoir — Pressure, Signal and Barrier, in any order — and go to the console.",
+}
+
 ## Set-piece locations: the chapter they lead into -> the interlude played first.
 const INTERLUDES := {"ch2": "i1", "ch3": "i2", "ch4": "i4", "ch5": "i3", "ch6": "i5"}
 const TOOL_NAMES := {"wrench": "Pipe wrench", "hose": "Pressure hose", "tuner": "Resonance tuner", "sealant": "Sealant gun", "can": "Empty can"}

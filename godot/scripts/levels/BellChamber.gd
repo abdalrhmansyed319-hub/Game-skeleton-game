@@ -453,13 +453,13 @@ func refresh() -> void:
 	var p := phase()
 	if p == 1:
 		var next := Vector3(29, 0, 12.6) if Game.has("b1_w") else Vector3(3, 0, 12.6)
-		objective("Open the west and east sluices to wind the bell winch. It hunts by ear.", next)
+		objective("Open the west and east sluices — both are needed to wind the bell winch. It hunts by ear: stay quiet.", next)
 	elif p == 2:
 		objective("Get it onto the brass ring and pull the bell release.", Vector3(16, 0, 10.5))
 	elif p == 3 and not Game.has("b1_n"):
 		objective("Open the north sluice to re-wind the winch.", Vector3(12.6, 0, 3.0))
 	elif p == 3:
-		objective("Be the bait: make noise on the ring, get out, pull the release.", Vector3(16, 0, 10.5))
+		objective("Lure it off: bang the big ring to draw the Listener away, slip out, then pull the bell release.", Vector3(16, 0, 10.5))
 	elif not Game.has("b1_rung"):
 		objective("Strike the bell.", C + Vector3(0, 0, 2.9))
 	else:

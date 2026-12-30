@@ -34,7 +34,7 @@ func plate_size() -> Vector2:
 func _draw() -> void:
 	if text == "":
 		return
-	var a := clampf(1.0 - (_age - 9.0) / 2.0, 0.55, 1.0)
+	var a := clampf(1.0 - (_age - 9.0) / 2.0, 0.75, 1.0)
 	var w := plate_size().x - 34.0
 	var sz := T.MEDIUM.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, w, 18)
 	var h := sz.y + 40.0

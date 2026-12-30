@@ -175,7 +175,7 @@ func refresh() -> void:
 		objective("Pull Vale clear.", "vale")
 	elif _count() < 3:
 		var t := "pressure" if not Game.has("pressure") else ("relay" if not Game.has("relay") else "crack1")
-		objective("Stabilise the reservoir, any order: %d/3. (Pressure, Signal, Barrier)" % _count(), t)
+		objective("Stabilise the reservoir in any order — Pressure, Signal, Barrier: %d/3 done." % _count(), t)
 	else:
 		objective("Go to the console.", "console")
 
