@@ -227,7 +227,7 @@ func _draw() -> void:
 	var s: Dictionary = shots[index]
 	var who: String = s.get("speaker", "")
 	var text: String = s.get("text", "")
-	var show_speaker := text != "" and who != "" and Settings.get_v("speaker_names")
+	var show_speaker: bool = text != "" and who != "" and bool(Settings.get_v("speaker_names"))
 	# Measure first: the lower letterbox bar grows to fit the text instead of
 	# letting long lines (or large subtitle sizes) spill onto the scene.
 	var tw := minf(maxf(w * 0.8, 200.0), 1100.0)
