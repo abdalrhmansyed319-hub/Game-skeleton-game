@@ -281,7 +281,7 @@ func _run() -> void:
 		UI.hud.tuner_bands = ["steady", "pulsing", "silent"]
 		UI.hud.tuner_note = "test tone"
 		await frames(3)
-		var og := UI._objective.get_global_rect()
+		var og: Rect2 = UI._objective.get_global_rect()
 		check(vp.grow(2.0).encloses(Rect2(og.position, UI._objective.plate_size())), "objective fits %s x%.2f" % [res, scale])
 		check(vp.grow(2.0).encloses(UI._prompt.get_global_rect()), "prompt fits %s x%.2f" % [res, scale])
 		check(vp.grow(2.0).encloses(UI.hud.tuner_rect()), "tuner fits %s x%.2f" % [res, scale])
