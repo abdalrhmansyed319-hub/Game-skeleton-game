@@ -1,0 +1,102 @@
+# Final Unified Integration Report — Last Shift Below
+
+**Unified branch in this session:** `arena/e430ce11-game-skeleton-game` (pushed, PR #3 → `main`)
+**Requested target name:** `release/final-unified` — Arena fixes the session branch name and does not
+allow creating/pushing a differently named branch from this session, so the unified content lives on
+the branch above; rename/push it as `release/final-unified` outside Arena if wanted. No original
+branch was deleted, rewritten, or force-pushed. Nothing was merged into `main`, tagged, packaged,
+or released by the final workflow.
+
+## Branches integrated (discovery first, then merge)
+
+Baseline: `main` @ `615d7e8` (Godot 4.4 project via PR #1).
+
+| Branch | Unique valuable work integrated |
+|---|---|
+| `arena/19c57ff0-game-skeleton-game` | Recorded dialogue system (`VoiceCatalogue`, 386 required + 9 optional clips), Fish Audio tools, audio plan/manifest, runtime audio verification. Already contained `release/integration-candidate`, `perf/adaptive-graphics`, `enjoyment/second-pass`. |
+| `arena/c0933416-game-skeleton-game` | QA fixes: `_sync_mouse()` pointer capture sync (`Main.gd`), responsive title scaling (`TitleScreen.gd`). |
+| `arena/85026586-game-skeleton-game` | First-time player full playthrough report (`reports/FIRST_TIME_PLAYER_FULL_PLAYTHROUGH.md`). Its gameplay commits were already ancestors of the branches above. |
+| `arena/723a5ddb-game-skeleton-game` | Original zip extraction. Content already in `main` via PR #1 with an identical tree hash, so recorded with an `ours` merge to preserve the evolved tree (no file reverted). |
+| `enjoyment/second-pass`, `perf/adaptive-graphics`, `release/integration-candidate` | Contained via ancestry in the branches above (verified, not assumed): openings/Pip guide/finale relay, adaptive graphics + atomic saves + occlusion + export tooling, save-compat fixtures and package verifier. |
+
+Ancestry verified after merging: every branch tip above is an ancestor of the unified branch;
+zero files missing versus any branch (1,411 files).
+
+## Important features preserved
+
+Core gameplay/player, combat & enemy AI (memory/rallying, openings, dodge/counter), all 13 level
+ids + side wings + set pieces, dialogue/narrative (3 delivery paths), recorded voice with system-TTS
+fallback, cinematics/director, UI/menus/journal/settings, atomic saves with backup fallback +
+old-build save fixtures, missions/jobs/collectibles/echoes, 3 endings + epilogue/credits,
+adaptive graphics (5 presets + Auto), occlusion culling, benchmark/launchers.
+
+## Systems rewritten or consolidated
+
+- **Dialogue voice (consolidated, not merely merged):** one path — `Sfx.play_dialogue/voice_duration`
+  + `VoiceCatalogue` (exact-text and combined-source resolution, optional clips opt-in only) — now
+  used identically by UI dialogue, Director scenes, and Cinematic cards, with duration-based pacing
+  and stop-on-advance/pause handling. System TTS remains only as fallback when no recording exists.
+  Static audit: 395/395 catalogue clips have files; 0 manifest texts missing from scripts;
+  settings keys used ⊆ defined.
+- **Saves:** single atomic write (tmp → backup → rename) with damaged-save backup recovery —
+  this intended behavior is what the one UICheck failure exposed (see Conflicts).
+- **CI (consolidated):** audio-verification workflow retargeted from the dead
+  `arena/19c57ff0` trigger to the unified branch + `main`; new `integration-verification.yml`
+  runs import + all suites + occlusion and publishes evidence to `godot/docs/integration/`.
+  Suites are HOME-isolated (shared `user://` leaked a valid `.bak` across suites).
+- No game-code rewrites were required: all merges applied cleanly with `ort`, and
+  HEAD-vs-tip diffs confirmed each file kept the correct branch's version
+  (e.g. `Sfx/UI/Settings` audio family from `19c57ff0`; `Main/TitleScreen` QA fixes from
+  `c0933416`; `UICheck` kept the superset version).
+
+## Conflicts resolved
+
+1. `19c57ff0` vs `c0933416` differing in 13 script/test files — resolved by ancestry
+   (additive-only differences verified per file; nothing dropped).
+2. `723a5ddb` unrelated history — `ours` merge (identical tree in `main` via PR #1).
+3. UICheck "corrupt save does not offer Continue" failed once in CI because a previous suite's
+   valid `save_auto.json.bak` legitimately triggered backup recovery. Fixed by per-suite HOME
+   isolation in CI; game behavior was correct and unchanged.
+
+## Excluded — and why
+
+- **No valuable feature was excluded.** The only non-replayed history is `723a5ddb`'s duplicate
+  pre-PR commits (content preserved via PR #1); replaying them would have reverted evolved files.
+- The CI export job used for one-off verification was removed from the final workflow
+  (tests only; no packaging/export). Disclosure: before that instruction arrived, CI run
+  52639471546 exported a Linux binary as a verification artifact and it passed export
+  (smoke-run step itself timed out — an environment issue, not a game script error).
+  It was not published as a release.
+
+## Tests actually executed (Godot 4.4.1, GitHub Actions, this branch)
+
+Import clean (0 script errors). Integration run **52640974226 — success**:
+
+| Suite | Result |
+|---|---|
+| Playthrough | 502 steps, 0 failures |
+| Systems | 43 steps, 0 failures |
+| Combat | 81 checks, 0 failures |
+| Enjoyment | 43 checks, 0 failures |
+| Overhaul | 59 checks, 0 failures |
+| Pass2 | 68 checks, 0 failures |
+| PerfSystems | 53 checks, 0 failures |
+| SaveCompat (v100/v101 fixtures) | 435 checks, 0 failures |
+| SetPieces | 208 checks, 0 failures |
+| Wings2 | 105 checks, 0 failures |
+| Expansion | 105 checks, 0 failures |
+| UICheck | 229 checks, 0 failures |
+| OcclusionCheck | 0 views differ (20 views) |
+
+Recorded-audio runtime (workflow run **52638719351 — success**, evidence in
+`godot/docs/audio/runtime/`): **529 checks, 0 failures**, 395 clips loaded, PulseAudio PCM
+capture measured non-silent. Evidence logs: `godot/docs/integration/run-52640974226/`.
+
+## Remaining integration issues
+
+1. Voice quality is machine-measured only (PCM non-silent); no human listening pass (per audio report).
+2. Screenshot/visual suites (Shots, Capture, Viewer, Look, UIShots, WingShots, Cine) and the
+   Bench scene are not executed/gated in CI.
+3. `.fish_audio_state.json` is stale (0 completed vs 386 clips installed from archive);
+   harmless — the batch tool also checks for existing audio files before generating.
+4. Windows export preset exists but was not re-verified (export removed per instructions).
