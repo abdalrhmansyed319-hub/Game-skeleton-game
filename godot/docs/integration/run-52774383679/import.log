@@ -1,0 +1,200 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+libspeechd.so.2: cannot open shared object file: No such file or directory
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:360)
+OpenGL API 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 22.1.2, 256 bits)
+
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+ERROR: Failed to load script "res://scripts/autoload/Settings.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to create an autoload, script 'res://scripts/autoload/Settings.gd' is not compiling.
+   at: _create_autoload (editor/editor_autoload_settings.cpp:409)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/autoload/Sfx.gd:0)
+ERROR: Failed to load script "res://scripts/autoload/Sfx.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/world/Mats.gd:0)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/ui/Director.gd:0)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/ui/HudDraw.gd:0)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/ui/components/LogoMark.gd:0)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/ui/components/Gauge.gd:0)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/ui/screens/TitleScreen.gd:0)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/ui/components/Plate.gd:0)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/ui/screens/SettingsScreen.gd:0)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/ui/screens/JournalScreen.gd:0)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/ui/Menus.gd:0)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/ui/Diorama.gd:0)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/ui/Cinematic.gd:0)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/ui/components/FxButton.gd:0)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/ui/components/PromptBar.gd:0)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/ui/components/Toast.gd:0)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/ui/components/ObjectiveTag.gd:0)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/ui/UI.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/autoload/Perf.gd:0)
+ERROR: Failed to load script "res://scripts/autoload/Perf.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/actors/Enemy.gd:0)
+ERROR: Failed to load script "res://scripts/actors/Enemy.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/actors/Hand.gd:0)
+ERROR: Failed to load script "res://scripts/actors/Hand.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/actors/Player.gd:0)
+ERROR: Failed to load script "res://scripts/actors/Player.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/world/Interactable.gd:0)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/world/Level.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/levels/Backdrop.gd:0)
+ERROR: Failed to load script "res://scripts/levels/Backdrop.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/levels/Ch1.gd:0)
+ERROR: Failed to load script "res://scripts/levels/Ch1.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/levels/Ch3.gd:0)
+ERROR: Failed to load script "res://scripts/levels/Ch3.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/levels/Ch4.gd:0)
+ERROR: Failed to load script "res://scripts/levels/Ch4.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/levels/Prologue.gd:0)
+ERROR: Failed to load script "res://scripts/levels/Prologue.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/perf/Benchmark.gd:0)
+ERROR: Failed to load script "res://scripts/perf/Benchmark.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/Main.gd:0)
+ERROR: Failed to load script "res://scripts/Main.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/AudioRuntimeCheck.gd:0)
+ERROR: Failed to load script "res://tests/AudioRuntimeCheck.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/OcclusionCheck.gd:0)
+ERROR: Failed to load script "res://tests/OcclusionCheck.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/PerfSystems.gd:0)
+ERROR: Failed to load script "res://tests/PerfSystems.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/SaveCompat.gd:0)
+ERROR: Failed to load script "res://tests/SaveCompat.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/Systems.gd:0)
+ERROR: Failed to load script "res://tests/Systems.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/UICheck.gd:0)
+ERROR: Failed to load script "res://tests/UICheck.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Invalid operands "Vector2i" and "Vector2" for "+" operator.
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:156)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/UIShots.gd:0)
+ERROR: Failed to load script "res://tests/UIShots.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
