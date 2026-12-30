@@ -103,7 +103,7 @@ func _ready() -> void:
 	spring.spring_length = 2.8
 	pivot.add_child(spring)
 	cam = Camera3D.new()
-	cam.fov = 68.0
+	cam.fov = _fit_fov(FOV)
 	spring.add_child(cam)
 	cam.current = true
 	hose_mesh = MeshInstance3D.new()
@@ -363,6 +363,20 @@ func _held(action: String, current: bool) -> bool:
 		return not current if Input.is_action_just_pressed(action) else current
 	return Input.is_action_pressed(action)
 
+## Vertical FOV tuned at 16:9. On narrower screens (4:3, 16:10, portrait, a small
+## window) the same vertical FOV would crop the sides, so widen it to keep the
+## horizontal view the game was designed around. Ultrawide keeps the authored FOV.
+func _fit_fov(base: float) -> float:
+	var view := get_viewport().get_visible_rect().size
+	if view.y <= 0.0:
+		return base
+	var aspect := view.x / view.y
+	var ref := 16.0 / 9.0
+	if aspect >= ref:
+		return base
+	var tan_h := tan(deg_to_rad(base * 0.5)) * ref
+	return clampf(rad_to_deg(atan(tan_h / aspect)) * 2.0, base, 110.0)
+
 func _process(delta: float) -> void:
 	var pad: float = 2.6 * float(Settings.get_v("pad_sens")) * delta
 	var rx := Input.get_joy_axis(0, JOY_AXIS_RIGHT_X)
@@ -388,7 +402,7 @@ func _process(delta: float) -> void:
 	spring.spring_length = lerpf(spring.spring_length, 1.6 if aiming else 2.8, minf(1.0, delta * 8.0))
 	shake = maxf(0.0, shake - delta)
 	_kick = move_toward(_kick, 0.0, delta * 18.0)
-	var fov := FOV - _kick
+	var fov := _fit_fov(FOV - _kick)
 	if running and velocity.length() > 3.5 and not Settings.get_v("reduce_motion"):
 		fov += RUN_FOV
 	cam.fov = lerpf(cam.fov, fov, minf(1.0, delta * 14.0))

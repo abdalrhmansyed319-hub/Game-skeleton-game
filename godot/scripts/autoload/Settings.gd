@@ -61,7 +61,10 @@ var values := {
 	"auto_preset": -1, "auto_scale": 1.0, "auto_device": "",
 }
 
-const RESOLUTIONS := ["1280 × 720", "1366 × 768", "1600 × 900", "1920 × 1080", "2560 × 1440", "3840 × 2160"]
+## Window sizes offered on the Screen page, smallest first: 4:3, 16:9, 16:10 and ultrawide.
+## resolutions() drops the ones that do not fit the current display.
+const RESOLUTIONS := ["1024 × 768", "1280 × 720", "1280 × 960", "1366 × 768", "1600 × 900", "1920 × 1080",
+	"1920 × 1200", "2560 × 1080", "2560 × 1440", "2560 × 1600", "3440 × 1440", "3840 × 2160"]
 const PRESETS := Presets.LIST
 
 func _ready() -> void:
@@ -144,6 +147,8 @@ func _read_revert() -> Dictionary:
 func apply_window() -> void:
 	if DisplayServer.get_name() == "headless":
 		return
+	# The layout adapts down to this; below it panels would crowd out the view.
+	DisplayServer.window_set_min_size(Vector2i(800, 450))
 	if values["fullscreen"]:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 		return
@@ -152,6 +157,8 @@ func apply_window() -> void:
 	if parts.size() == 2:
 		var size := Vector2i(int(parts[0]), int(parts[1]))
 		var screen := DisplayServer.screen_get_usable_rect()
+		# A saved size larger than the screen (smaller display since) is pulled back on-screen.
+		size = size.min(screen.size)
 		DisplayServer.window_set_size(size)
 		DisplayServer.window_set_position(screen.position + Vector2i((screen.size - size).max(Vector2i.ZERO) / 2.0))
 

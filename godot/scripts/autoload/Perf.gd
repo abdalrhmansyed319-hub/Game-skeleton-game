@@ -203,7 +203,7 @@ func apply_all() -> void:
 	# FSR sharpens a reduced picture; it exists only in Forward+.
 	root.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if forward_plus() and root.scaling_3d_scale < 0.99 and root.scaling_3d_scale >= 0.7 else Viewport.SCALING_3D_MODE_BILINEAR
 	root.positional_shadow_atlas_size = int(_v("shadow_size"))
-	root.content_scale_factor = clampf(float(_v("ui_scale")), 0.8, 1.25)
+	root.content_scale_factor = clampf(float(_v("ui_scale")), 0.7, 1.5)
 	root.use_occlusion_culling = not OS.has_environment("LSB_NO_OCCLUSION")
 	root.mesh_lod_threshold = [4.0, 2.0, 1.0, 0.5][clampi(int(_v("effects")), 0, 3)]
 	RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(), true)

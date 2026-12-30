@@ -35,7 +35,7 @@ func _ready() -> void:
 	spring.position.y = 0.1
 	pivot.add_child(spring)
 	cam = Camera3D.new()
-	cam.fov = 80.0
+	cam.fov = _fit_fov(80.0)
 	cam.near = 0.03
 	spring.add_child(cam)
 	var l := OmniLight3D.new()
@@ -44,6 +44,18 @@ func _ready() -> void:
 	l.omni_range = 3.5
 	l.position.y = 0.5
 	add_child(l)
+
+## Same narrow-screen widening as the player camera (see Player._fit_fov).
+func _fit_fov(base: float) -> float:
+	var view := get_viewport().get_visible_rect().size
+	if view.y <= 0.0:
+		return base
+	var aspect := view.x / view.y
+	var ref := 16.0 / 9.0
+	if aspect >= ref:
+		return base
+	var tan_h := tan(deg_to_rad(base * 0.5)) * ref
+	return clampf(rad_to_deg(atan(tan_h / aspect)) * 2.0, base, 115.0)
 
 func _caught() -> void:
 	if caught_time > 0:
@@ -56,6 +68,7 @@ func catch_hand() -> void:
 	_caught()
 
 func _process(_delta: float) -> void:
+	cam.fov = _fit_fov(80.0)
 	pivot.global_position = global_position + Vector3(0, 0.4, 0)
 	pivot.rotation = Vector3(-0.22, yaw, 0)
 

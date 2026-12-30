@@ -241,33 +241,75 @@ func _run() -> void:
 	UI.close_all()
 
 	print("== layout fit")
+	check(Settings.RESOLUTIONS.has("3440 × 1440") and Settings.RESOLUTIONS.has("2560 × 1080") and Settings.RESOLUTIONS.has("1920 × 1200"), "window sizes cover ultrawide and 16:10")
+	var cases: Array = []
 	for res in [Vector2i(1280, 720), Vector2i(1366, 768), Vector2i(1920, 1080), Vector2i(1920, 1200), Vector2i(2560, 1080), Vector2i(1024, 768)]:
-		for scale in [1.0, 1.25]:
-			root.size = res
-			Settings.set_v("ui_scale", scale)
-			main.to_title()
+		for s in [1.0, 1.25]:
+			cases.append([res, s])
+	for res in [Vector2i(800, 600), Vector2i(1024, 576), Vector2i(1280, 1024), Vector2i(2560, 1440), Vector2i(3440, 1440)]:
+		cases.append([res, 1.0])
+	cases.append([Vector2i(800, 600), 1.25])
+	for entry in cases:
+		var res: Vector2i = entry[0]
+		var scale: float = entry[1]
+		root.size = res
+		Settings.set_v("ui_scale", scale)
+		main.to_title()
+		await frames(4)
+		fits("title", res, scale)
+		for open in [UI.menus.settings_menu, UI.menus.chapter_menu, UI.menus.new_game_menu, UI.menus.load_menu, UI.menus.credits_menu]:
+			open.call()
 			await frames(4)
-			fits("title", res, scale)
-			for open in [UI.menus.settings_menu, UI.menus.chapter_menu, UI.menus.new_game_menu, UI.menus.load_menu, UI.menus.credits_menu]:
-				open.call()
-				await frames(4)
-				fits(str(open.get_method()), res, scale)
-				UI.close_modal()
-			main.start_chapter("ch2")
-			UI.director.finish()
-			UI.clear_dialogue()
-			await frames(4)
-			for open in [UI.menus.pause_menu, UI.menus.journal, UI.menus.station_menu, UI.menus.workbench_menu]:
-				UI.close_all()
-				open.call()
-				await frames(4)
-				fits(str(open.get_method()), res, scale)
+			fits(str(open.get_method()), res, scale)
+			var shade: Control = UI.screens.get_child(UI.screens.get_child_count() - 1)
+			if shade.get_child_count() > 0 and shade.get_child(0) is PanelContainer:
+				check(get_viewport().get_visible_rect().grow(2.0).encloses(shade.get_child(0).get_global_rect()), "panel fits %s %s x%.2f" % [str(open.get_method()), res, scale])
+			UI.close_modal()
+		main.start_chapter("ch2")
+		UI.director.finish()
+		UI.clear_dialogue()
+		await frames(4)
+		for open in [UI.menus.pause_menu, UI.menus.journal, UI.menus.station_menu, UI.menus.workbench_menu]:
 			UI.close_all()
-			UI.say([["Dot", "A long line of dialogue that has to wrap across more than one row so the panel is tested properly, Morrow."]])
-			await frames(6)
-			var r: Rect2 = UI._sub_panel.get_global_rect()
-			check(r.size.x > 600 and r.size.y < 260 and get_viewport().get_visible_rect().encloses(r), "subtitle fits %s x%.2f %s" % [res, scale, r])
+			open.call()
+			await frames(4)
+			fits(str(open.get_method()), res, scale)
+		UI.close_all()
+		var vp := get_viewport().get_visible_rect()
+		UI.objective("Follow the red ledger line")
+		UI.prompt("[E]  Read the work order")
+		UI.hud.tuner_bands = ["steady", "pulsing", "silent"]
+		UI.hud.tuner_note = "test tone"
+		await frames(3)
+		var og := UI._objective.get_global_rect()
+		check(vp.grow(2.0).encloses(Rect2(og.position, UI._objective.plate_size())), "objective fits %s x%.2f" % [res, scale])
+		check(vp.grow(2.0).encloses(UI._prompt.get_global_rect()), "prompt fits %s x%.2f" % [res, scale])
+		check(vp.grow(2.0).encloses(UI.hud.tuner_rect()), "tuner fits %s x%.2f" % [res, scale])
+		var pl = main.level.player
+		check(pl != null, "player exists %s" % res)
+		if pl != null:
+			var want: float = pl._fit_fov(68.0)
+			if vp.size.x / vp.size.y < 16.0 / 9.0:
+				check(want > 68.5, "narrow %s widens fov to %.1f" % [res, want])
+			else:
+				check(is_equal_approx(want, 68.0), "wide %s keeps fov %.1f" % [res, want])
+		UI.hud.tuner_bands = []
+		UI.prompt("")
+		UI.say([["Dot", "A long line of dialogue that has to wrap across more than one row so the panel is tested properly, Morrow."]])
+		await frames(6)
+		var r: Rect2 = UI._sub_panel.get_global_rect()
+		check(r.size.x > minf(600.0, vp.size.x * 0.8) and r.size.y < 260 and vp.encloses(r), "subtitle fits %s x%.2f %s" % [res, scale, r])
 	Settings.set_v("ui_scale", 1.0)
+	# Story-card dioramas render at the window aspect, not a stretched 16:9 frame.
+	UI.cine.play([{"art": "city", "speaker": "Dot", "text": "Aspect check.", "time": 30.0}])
+	await frames(6)
+	var stage_view: SubViewport = UI.cine.stage.view
+	var vp2 := get_viewport().get_visible_rect().size
+	var d1: float = float(stage_view.size.x) / float(stage_view.size.y)
+	var d2: float = vp2.x / vp2.y
+	check(stage_view.size.x >= 320 and absf(d1 - d2) / d2 < 0.02, "diorama keeps aspect %s vs %s" % [stage_view.size, vp2])
+	UI.cine.finish()
+	await frames(2)
 	finish()
 
 ## Every visible control outside a scroll area must be on screen.

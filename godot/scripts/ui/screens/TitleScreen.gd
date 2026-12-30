@@ -12,7 +12,7 @@ const DESIGN := Vector2(1280.0, 720.0)
 const LOGO := Vector2(560.0, 266.0)
 const NAV_W := 430.0
 const COL_W := 576.0          # base content width (offset_right - offset_left)
-const MIN_K := 0.6
+const MIN_K := 0.3
 const MAX_K := 1.5
 
 var ui

@@ -39,6 +39,7 @@ func clear() -> void:
 func _process(delta: float) -> void:
 	if scene == null or not is_visible_in_tree():
 		return
+	_sync_view()
 	_t += delta
 	var k := smoothstep(0.0, 1.0, minf(1.0, _t / 11.0))
 	cam.position = _from.lerp(_to, k)
@@ -77,6 +78,7 @@ func show_scene(scene_name: String) -> void:
 	cam.fov = 48.0
 	scene.add_child(cam)
 	cam.current = true
+	_sync_view()
 	match scene_name:
 		"city": _city(false, false)
 		"festival": _city(true, false)
@@ -87,6 +89,31 @@ func show_scene(scene_name: String) -> void:
 		_: _tunnel()
 
 # ---------------------------------------------------------------- helpers
+## The sub-viewport renders at the container's own size (capped at 1920x1080), so the
+## story scenes keep the window's aspect instead of stretching a fixed 16:9 frame.
+func _sync_view() -> void:
+	var target := Vector2i(maxi(int(size.x), 160), maxi(int(size.y), 90))
+	if target.x > 1920:
+		target = Vector2i(1920, maxi(90, int(1920.0 * float(target.y) / float(maxi(target.x, 1)))))
+	if target.y > 1080:
+		target = Vector2i(maxi(160, int(1080.0 * float(target.x) / float(maxi(target.y, 1)))), 1080)
+	if view.size != target:
+		view.size = target
+	if cam:
+		cam.fov = _fit_fov(48.0)
+
+## Same narrow-screen widening as the player camera (see Player._fit_fov).
+func _fit_fov(base: float) -> float:
+	var view_size := view.size
+	if view_size.y <= 0:
+		return base
+	var aspect := float(view_size.x) / float(view_size.y)
+	var ref := 16.0 / 9.0
+	if aspect >= ref:
+		return base
+	var tan_h := tan(deg_to_rad(base * 0.5)) * ref
+	return clampf(rad_to_deg(atan(tan_h / aspect)) * 2.0, base, 110.0)
+
 func _light(p: Vector3, color: Color, energy: float, light_range := 12.0, shadow := false) -> void:
 	var l := OmniLight3D.new()
 	l.position = p

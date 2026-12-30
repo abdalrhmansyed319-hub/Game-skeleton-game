@@ -97,5 +97,6 @@ func _draw() -> void:
 		y += fs + 6
 	draw_multiline_string(f, Vector2(w * 0.12, y), card.get("text", ""), HORIZONTAL_ALIGNMENT_CENTER, w * 0.76, fs, 6, T.BONE)
 	var hint := "PAUSED - press %s to resume" % Settings.key_label("pause") if paused else "[%s] continue    [%s] pause" % [Settings.key_label("skip"), Settings.key_label("pause")]
-	draw_string(T.MONO, Vector2(w - 540, h - 14), hint, HORIZONTAL_ALIGNMENT_RIGHT, 520, 13, T.MUTED)
+	var hw := minf(520.0, w - 24.0)
+	draw_string(T.MONO, Vector2(w - 12.0 - hw, h - 14), hint, HORIZONTAL_ALIGNMENT_RIGHT, hw, 13, T.MUTED)
 	T.hazard(self, Rect2(w * 0.5 - 40, h * 0.77 - 3, 80, 6))

@@ -23,11 +23,19 @@ func _process(delta: float) -> void:
 	_age += delta
 	queue_redraw()
 
+## Plate size at the current window width: narrower on small screens so the tag
+## never reaches across the view.
+func plate_size() -> Vector2:
+	var vw := get_viewport_rect().size.x
+	var w := clampf(vw * 0.36, 170.0, 420.0)
+	w = minf(w, maxf(140.0, vw - 72.0))
+	return Vector2(w + 34.0, T.MEDIUM.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, w, 18).y + 40.0)
+
 func _draw() -> void:
 	if text == "":
 		return
 	var a := clampf(1.0 - (_age - 9.0) / 2.0, 0.55, 1.0)
-	var w := 420.0
+	var w := plate_size().x - 34.0
 	var sz := T.MEDIUM.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, w, 18)
 	var h := sz.y + 40.0
 	var fill := 0.82 if Settings.get_v("high_contrast") else 0.62 * a

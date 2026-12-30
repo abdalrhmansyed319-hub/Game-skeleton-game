@@ -14,6 +14,7 @@ var menus
 var level
 var _page: VBoxContainer
 var _scroll: ScrollContainer
+var _book: Control
 var _title: Label
 var _code: Label
 var _tabs := {}
@@ -30,9 +31,12 @@ func _ready() -> void:
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 	var book := HBoxContainer.new()
+	_book = book
 	book.custom_minimum_size = Vector2(1180, 672)
 	book.add_theme_constant_override("separation", 0)
 	center.add_child(book)
+	resized.connect(_fit_book)
+	_fit_book.call_deferred()
 
 	var spine := PanelContainer.new()
 	spine.custom_minimum_size.x = 232
@@ -101,6 +105,14 @@ func _ready() -> void:
 	_scroll.add_child(_page)
 	show_section(last_section)
 	ui.grab_later(_tabs[last_section])
+
+## The book never grows past the window; the page inside scrolls instead.
+func _fit_book() -> void:
+	if _book == null or size.x <= 0.0:
+		return
+	_book.custom_minimum_size = Vector2(
+		clampf(minf(1180.0, size.x - 32.0), 280.0, 1180.0),
+		clampf(minf(672.0, size.y - 32.0), 200.0, 672.0))
 
 func show_section(s: String) -> void:
 	last_section = s

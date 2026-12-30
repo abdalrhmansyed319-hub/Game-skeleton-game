@@ -68,7 +68,7 @@ func new_game_menu() -> void:
 	]
 	for i in 3:
 		var col := VBoxContainer.new()
-		col.custom_minimum_size.x = 260
+		col.custom_minimum_size.x = 150
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		col.add_theme_constant_override("separation", 8)
 		row.add_child(col)
@@ -257,9 +257,12 @@ func relay_panel(relay: Dictionary, on_solved: Callable) -> void:
 	ui.text_line(box, "Send the true municipal signal, the one the inspection office taught you to trust. Coils step each band they reach: silent, steady, pulsing. A true carrier also slows the sweep. The sweep is held while this panel is open.")
 	var state: Array = relay["state"]
 	var wave := Control.new()
-	wave.custom_minimum_size = Vector2(660, 126)
+	# The waveform spans whatever width the panel ended up with on this screen.
+	var wave_w := minf(660.0, ui.get_viewport().get_visible_rect().size.x - 170.0)
+	wave.custom_minimum_size = Vector2(maxf(wave_w, 240.0), 126)
 	wave.draw.connect(func():
 		wave.draw_rect(Rect2(Vector2.ZERO, wave.size), Color(0.02, 0.04, 0.04))
+		var span := maxf(wave.size.x - 100.0, 50.0)
 		for band in 3:
 			var mid := 21.0 + band * 42.0
 			var pts := PackedVector2Array()
@@ -269,7 +272,7 @@ func relay_panel(relay: Dictionary, on_solved: Callable) -> void:
 					y = sin(x * 0.19)
 				elif state[band] == 2 and fmod(x / 55.0, 1.0) < 0.5:
 					y = sin(x * 0.57)
-				pts.append(Vector2(90.0 + x * 1.7, mid - y * 15.0))
+				pts.append(Vector2(90.0 + float(x) / 330.0 * span, mid - y * 15.0))
 			wave.draw_polyline(pts, T.TEAL, 2.5)
 			wave.draw_string(T.MONO, Vector2(10, mid + 5), RelayRules.BANDS[band], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, T.BONE))
 	box.add_child(wave)

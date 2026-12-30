@@ -38,6 +38,7 @@ var _line_time := 0.0
 var _current: Array = []
 var _caption_time := 0.0
 var _modals: Array = []
+var _sub_half := 420.0        # subtitle half-width, fitted to the window by _fit_adaptive()
 
 func _full(node: Control, parent: Node = null) -> Control:
 	node.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -105,6 +106,26 @@ func _ready() -> void:
 
 	menus = Menus.new(self)
 	add_child(menus)
+	root.resized.connect(_fit_adaptive)
+	_fit_adaptive.call_deferred()
+
+## Centred HUD strips (subtitles, captions, prompt) follow the window width: capped on
+## ultrawide screens so they stay readable, pulled inside the edges on small ones.
+func _fit_adaptive() -> void:
+	var vw := root.size.x
+	if vw <= 0.0:
+		return
+	_sub_half = clampf(vw * 0.42, 200.0, 480.0)
+	_sub_half = minf(_sub_half, maxf(140.0, (vw - 24.0) * 0.5))
+	_sub_panel.offset_left = -_sub_half
+	_sub_panel.offset_right = _sub_half
+	_sub_label.custom_minimum_size.x = _sub_half * 2.0 - 48.0
+	var cap_half: float = minf(clampf(vw * 0.44, 180.0, 500.0), maxf(140.0, (vw - 24.0) * 0.5))
+	_caption.offset_left = -cap_half
+	_caption.offset_right = cap_half
+	var prompt_half: float = minf(clampf(vw * 0.44, 180.0, 520.0), maxf(140.0, (vw - 24.0) * 0.5))
+	_prompt.offset_left = -prompt_half
+	_prompt.offset_right = prompt_half
 
 # ---------------------------------------------------------------- dialogue
 ## lines: Array of [speaker, text]. on_done is called after the last line.
@@ -151,6 +172,7 @@ func _advance() -> void:
 		done.call()
 
 func _show_line(line: Array) -> void:
+	_fit_adaptive()
 	_current = line
 	var who: String = line[0]
 	var text: String = line[1]
@@ -174,8 +196,8 @@ func _show_line(line: Array) -> void:
 	_sub_panel.visible = true
 	# Keep the authored width: reset_size() here shrank the panel to a one-letter column.
 	# Zero height plus grow-upwards lets it fit however many lines the text needs.
-	_sub_panel.offset_left = -420
-	_sub_panel.offset_right = 420
+	_sub_panel.offset_left = -_sub_half
+	_sub_panel.offset_right = _sub_half
 	_sub_panel.offset_top = -90
 	_sub_panel.offset_bottom = -90
 	_line_time = 1.8 + text.length() * 0.055
@@ -260,24 +282,54 @@ func scrim(alpha := 0.72) -> ColorRect:
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	return shade
 
-## A centred riveted plate. Returns the VBox to fill.
+## A centred riveted plate. Returns the VBox to fill. The plate is clamped to the window
+## (see _fit_modal) and its body scrolls when the content is taller than the screen.
 func open_modal(title: String, width := 620, code := "", overlay := false) -> VBoxContainer:
 	var shade := scrim(0.55 if overlay else 0.74)
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	shade.add_child(center)
 	var panel := Plate.new()
-	panel.custom_minimum_size = Vector2(width, 0)
-	center.add_child(panel)
+	panel.set_meta("target_w", float(width))
+	shade.add_child(panel)
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.follow_focus = true
+	panel.add_child(scroll)
 	var outer := VBoxContainer.new()
 	outer.add_theme_constant_override("separation", 12)
-	panel.add_child(outer)
+	scroll.add_child(outer)
 	header(outer, title, code)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 9)
 	outer.add_child(box)
+	shade.resized.connect(_fit_modal.bind(panel))
+	_fit_modal(panel)
+	_fit_modal.call_deferred(panel)
 	push(shade, overlay)
 	return box
+
+## Sizes a modal plate to the window: never wider or taller than the screen, scrolling
+## instead. Runs at open, deferred once the caller has built the content, and on resize.
+func _fit_modal(panel: Control) -> void:
+	if not is_instance_valid(panel) or panel.get_child_count() == 0:
+		return
+	var view := get_viewport().get_visible_rect().size
+	if view.x <= 0.0:
+		return
+	var target_w := float(panel.get_meta("target_w", 620))
+	var eff_w := clampf(minf(target_w, view.x - 48.0), 240.0, target_w)
+	var scroll: Control = panel.get_child(0)
+	if scroll.get_child_count() == 0:
+		return
+	var outer: Control = scroll.get_child(0)
+	var pad := panel.get_theme_stylebox("panel").get_minimum_size()
+	var content_h := outer.get_combined_minimum_size().y + pad.y
+	var eff_h := minf(content_h, maxf(view.y - 48.0, 160.0))
+	eff_h = minf(eff_h, maxf(view.y - 16.0, 120.0))
+	panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.offset_left = -eff_w * 0.5
+	panel.offset_right = eff_w * 0.5
+	panel.offset_top = -eff_h * 0.5
+	panel.offset_bottom = eff_h * 0.5
 
 ## Screen title with its form number and a brass rule.
 func header(parent: Node, title: String, code := "") -> void:

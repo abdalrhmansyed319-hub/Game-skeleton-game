@@ -185,10 +185,22 @@ func _draw_awareness() -> void:
 	var word := "HIDDEN" if player_hidden else ("SEEN" if best >= 1.0 else "noticed")
 	_text(c + Vector2(-60, 48), word.to_upper(), 13, col, T.MONO_BOLD, HORIZONTAL_ALIGNMENT_CENTER, 120)
 
+## Tuner panel rect: kept fully on screen at any window size.
+func tuner_rect() -> Rect2:
+	var w := clampf(size.x - 24.0, 240.0, 390.0)
+	var origin := Vector2(size.x - w - 24.0, size.y - 320.0)
+	origin.x = maxf(12.0, origin.x)
+	origin.y = maxf(12.0, origin.y)
+	return Rect2(origin, Vector2(w, 198.0))
+
 func _draw_tuner() -> void:
 	var names := ["LOW", "MIDDLE", "HIGH"]
-	var origin := Vector2(size.x - 420, size.y - 320)
-	var r := Rect2(origin, Vector2(390, 198))
+	var r := tuner_rect()
+	# Draw in the authored 390x198 space, scaled down on narrow windows.
+	var k := r.size.x / 390.0
+	draw_set_transform(r.position, 0.0, Vector2(k, k))
+	var origin := Vector2.ZERO
+	r = Rect2(Vector2.ZERO, Vector2(390, 198))
 	draw_rect(r, Color(T.INK, 0.93))
 	draw_rect(r, T.BRASS, false, 2.0)
 	for p in [Vector2(9, 9), Vector2(381, 9), Vector2(9, 189), Vector2(381, 189)]:
@@ -214,3 +226,4 @@ func _draw_tuner() -> void:
 			var level := 0.0 if mode == "silent" else (1.0 if mode == "steady" else (1.0 if fmod(_t, 0.66) < 0.33 else 0.1))
 			draw_rect(Rect2(origin.x + 90, y - 8, 172 * level, 16), T.TEAL)
 	_text(origin + Vector2(22, 182), tuner_note, 14)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

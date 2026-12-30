@@ -28,7 +28,7 @@ func _draw() -> void:
 	if left <= 0.0:
 		return
 	var k := 1.0 if Settings.get_v("reduce_motion") else minf(1.0, minf(_age * 6.0, left * 4.0))
-	var max_w := minf(760.0, size.x - 80.0)
+	var max_w := minf(760.0, maxf(80.0, size.x - 170.0))
 	var sz := T.MEDIUM.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, max_w, 20)
 	var w := sz.x + 76.0
 	var r := Rect2((size.x - w) / 2.0, 26.0 - (1.0 - k) * 16.0, w, sz.y + 22.0)

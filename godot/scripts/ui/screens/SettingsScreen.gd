@@ -12,6 +12,7 @@ var menus
 var page := "Display"
 var _body: VBoxContainer
 var _scroll: ScrollContainer
+var _plate: Control
 var _tabs := {}
 var _help: Label
 var _pending := {}          # graphics choices not yet applied
@@ -31,8 +32,11 @@ func _ready() -> void:
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 	var plate := Plate.new()
+	_plate = plate
 	plate.custom_minimum_size = Vector2(1100, 660)
 	center.add_child(plate)
+	resized.connect(_fit_plate)
+	_fit_plate.call_deferred()
 	var outer := VBoxContainer.new()
 	outer.add_theme_constant_override("separation", 12)
 	plate.add_child(outer)
@@ -66,6 +70,14 @@ func _ready() -> void:
 	done.custom_minimum_size.x = 210
 	show_page(page)
 	ui.grab_later(_tabs[page])
+
+## The plate never grows past the window; the page inside scrolls instead.
+func _fit_plate() -> void:
+	if _plate == null or size.x <= 0.0:
+		return
+	_plate.custom_minimum_size = Vector2(
+		clampf(minf(1100.0, size.x - 32.0), 280.0, 1100.0),
+		clampf(minf(660.0, size.y - 32.0), 200.0, 660.0))
 
 func show_page(p: String) -> void:
 	page = p
@@ -411,7 +423,7 @@ func _page_subtitles() -> void:
 
 func _page_accessibility() -> void:
 	_section("Readability")
-	_slider("Interface scale", "ui_scale", 0.8, 1.25, 0.05)
+	_slider("Interface scale", "ui_scale", 0.7, 1.5, 0.05)
 	_check("High-contrast panels and text backing", "high_contrast")
 	_section("Motion and intensity")
 	_check("Reduce interface motion", "reduce_motion")

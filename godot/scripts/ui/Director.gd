@@ -240,4 +240,5 @@ func _draw() -> void:
 			draw_string(T.HEADING, Vector2(w * 0.15, y - 10), who.to_upper(), HORIZONTAL_ALIGNMENT_CENTER, tw, fs - 5, col)
 		draw_multiline_string_outline(f, Vector2(w * 0.15, y + fs), text, HORIZONTAL_ALIGNMENT_CENTER, tw, fs, 6, 7, Color.BLACK)
 		draw_multiline_string(f, Vector2(w * 0.15, y + fs), text, HORIZONTAL_ALIGNMENT_CENTER, tw, fs, 6, Color("eee9da"))
-	draw_string(T.MONO, Vector2(w - 580, h - 8), "[%s] next    [%s] skip scene    [%s] pause" % [Settings.key_label("skip"), Settings.key_label("journal"), Settings.key_label("pause")], HORIZONTAL_ALIGNMENT_RIGHT, 560, 13, Color(T.MUTED, _bars))
+	var hw := minf(560.0, w - 24.0)
+	draw_string(T.MONO, Vector2(w - 12.0 - hw, h - 8), "[%s] next    [%s] skip scene    [%s] pause" % [Settings.key_label("skip"), Settings.key_label("journal"), Settings.key_label("pause")], HORIZONTAL_ALIGNMENT_RIGHT, hw, 13, Color(T.MUTED, _bars))

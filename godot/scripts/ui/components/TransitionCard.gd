@@ -50,10 +50,12 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), T.INK)
 	var x := size.x * 0.12
 	var y := size.y * 0.42
+	# Type scales with the window so long district names fit small screens.
+	var k := clampf(minf(size.x / 1600.0, size.y / 900.0), 0.45, 1.15)
 	for i in range(1, 9):
 		draw_line(Vector2(0, size.y * i / 9.0), Vector2(size.x, size.y * i / 9.0), Color(T.LINE, 0.13), 1.0)
-	T.hazard(self, Rect2(x, y - 78, 120, 10))
-	draw_string(T.MONO, Vector2(x, y - 34), "BRINDLEWICK MUNICIPAL WATERWORKS  /  ROUTE CARD %s" % _code, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, T.MUTED)
-	draw_string(T.HEADING, Vector2(x, y + 22), _head, HORIZONTAL_ALIGNMENT_LEFT, -1, 40, T.AMBER)
-	draw_string(T.DISPLAY, Vector2(x - 3, y + 112), _name, HORIZONTAL_ALIGNMENT_LEFT, size.x * 0.82, 82, T.BONE)
-	draw_line(Vector2(x, y + 142), Vector2(x + (size.x * 0.6) * clampf(_t / HOLD, 0.0, 1.0), y + 142), T.TEAL, 3.0)
+	T.hazard(self, Rect2(x, y - 78 * k, 120 * k, 10))
+	draw_string(T.MONO, Vector2(x, y - 34 * k), "BRINDLEWICK MUNICIPAL WATERWORKS  /  ROUTE CARD %s" % _code, HORIZONTAL_ALIGNMENT_LEFT, size.x * 0.82, int(15 * k), T.MUTED)
+	draw_string(T.HEADING, Vector2(x, y + 22 * k), _head, HORIZONTAL_ALIGNMENT_LEFT, size.x * 0.82, int(40 * k), T.AMBER)
+	draw_string(T.DISPLAY, Vector2(x - 3, y + 112 * k), _name, HORIZONTAL_ALIGNMENT_LEFT, size.x * 0.82, int(82 * k), T.BONE)
+	draw_line(Vector2(x, y + 142 * k), Vector2(x + (size.x * 0.6) * clampf(_t / HOLD, 0.0, 1.0), y + 142 * k), T.TEAL, 3.0)
