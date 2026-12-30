@@ -153,7 +153,7 @@ func apply_window() -> void:
 		var size := Vector2i(int(parts[0]), int(parts[1]))
 		var screen := DisplayServer.screen_get_usable_rect()
 		DisplayServer.window_set_size(size)
-		DisplayServer.window_set_position(screen.position + (screen.size - size).max(Vector2i.ZERO) / 2.0)
+		DisplayServer.window_set_position(screen.position + Vector2i((screen.size - size).max(Vector2i.ZERO) / 2.0))
 
 ## Window sizes that fit on the current display.
 func resolutions() -> Array:
