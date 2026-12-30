@@ -115,10 +115,10 @@ func room(x: int, y: int, w: int, h: int, ch := ".") -> void:
 			if i >= 0 and j >= 0 and i < width and j < height:
 				grid[j][i] = ch
 
-func mark(name: String, x: int, y: int) -> void:
-	if not marks.has(name):
-		marks[name] = []
-	marks[name].append(Vector2i(x, y))
+func mark(p_name: String, x: int, y: int) -> void:
+	if not marks.has(p_name):
+		marks[p_name] = []
+	marks[p_name].append(Vector2i(x, y))
 
 func cell(x: int, y: int) -> String:
 	if x < 0 or y < 0 or x >= width or y >= height:
@@ -131,9 +131,9 @@ func to_cell(p: Vector3) -> Vector2i:
 func to_world(c: Vector2i, y := 0.0) -> Vector3:
 	return Vector3((c.x + 0.5) * CELL, y, (c.y + 0.5) * CELL)
 
-func pos(name: String, y := 0.0) -> Vector3:
-	assert(marks.has(name), "Missing marker " + name)
-	return to_world(marks[name][0], y)
+func pos(p_name: String, y := 0.0) -> Vector3:
+	assert(marks.has(p_name), "Missing marker " + p_name)
+	return to_world(marks[p_name][0], y)
 
 func terrain_at(p: Vector3) -> String:
 	var c := to_cell(p)
@@ -317,10 +317,10 @@ func _build_occluders() -> void:
 func _build_water(waters: Dictionary) -> void:
 	water_cells = waters
 	if not waters.is_empty():
-		var solid := {}
+		var solid_cells := {}
 		for c in marked_cells():
-			solid[c] = true
-		WaterBody.instance(self, WaterBody.from_cells(waters, CELL, WATER_Y, solid), M.water(Vector2.ZERO, 0.85, false, true))
+			solid_cells[c] = true
+		WaterBody.instance(self, WaterBody.from_cells(waters, CELL, WATER_Y, solid_cells), M.water(Vector2.ZERO, 0.85, false, true))
 	if not chasms.is_empty():
 		WaterBody.instance(self, WaterBody.from_cells(chasms, CELL, -2.4), M.water(Vector2.ZERO, 1.0, true, true))
 
@@ -375,13 +375,13 @@ func _make_environment() -> void:
 	add_child(we)
 
 # ------------------------------------------------------------ dressing
-func lamp(p: Vector3, energy := -1.0, color = null, shadow := false, range := 10.0) -> Node3D:
+func lamp(p: Vector3, energy := -1.0, color = null, shadow := false, p_range := 10.0) -> Node3D:
 	var col: Color = style["lamp"] if color == null else color
 	var n := M.node(self, p)
 	var l := OmniLight3D.new()
 	l.light_color = col
 	l.light_energy = style["lamp_energy"] if energy < 0.0 else energy
-	l.omni_range = range
+	l.omni_range = p_range
 	l.omni_attenuation = 1.3
 	l.shadow_enabled = shadow  # Perf applies the shadow quality setting
 	l.omni_shadow_mode = OmniLight3D.SHADOW_CUBE if RenderingServer.get_current_rendering_method() == "gl_compatibility" else OmniLight3D.SHADOW_DUAL_PARABOLOID
@@ -391,7 +391,7 @@ func lamp(p: Vector3, energy := -1.0, color = null, shadow := false, range := 10
 	l.distance_fade_length = 10.0
 	l.light_volumetric_fog_energy = 1.4
 	n.add_child(l)
-	var fixture := Models.piece(n, "lamp_hang")
+	Models.piece(n, "lamp_hang")
 	var bulb := M.ball(n, 0.078, M.flat(col, 0.2, 0.0, 3.0), Vector3(0, -0.035, 0), Vector3(1, 1.3, 1))
 	l.position.y = -0.18
 	n.set_meta("light", l)
@@ -447,8 +447,8 @@ func wall_dir(c: Vector2i) -> Vector3:
 	return Vector3.ZERO
 
 ## Creates a prop holder at a marker, pushed against the nearest wall and facing out.
-func prop(name: String, inset := 0.65) -> Node3D:
-	var c: Vector2i = marks[name][0]
+func prop(p_name: String, inset := 0.65) -> Node3D:
+	var c: Vector2i = marks[p_name][0]
 	var d := wall_dir(c)
 	var n := M.node(self, to_world(c) + d * inset)
 	if d != Vector3.ZERO:
@@ -493,9 +493,9 @@ func use(iid: String) -> bool:
 func trigger(p: Vector3, radius: float, cb: Callable, flag := "", cond := Callable()) -> void:
 	triggers.append({"pos": p, "radius": radius, "cb": cb, "flag": flag, "cond": cond, "done": false})
 
-func gate(name: String, cells: Array, kind := "bars") -> Node3D:
+func gate(p_name: String, cells: Array, kind := "bars") -> Node3D:
 	var g := Gate.new()
-	g.name = name
+	g.name = p_name
 	g.level = self
 	g.cells = cells
 	g.kind = kind
@@ -504,8 +504,8 @@ func gate(name: String, cells: Array, kind := "bars") -> Node3D:
 	gates.append(g)
 	return g
 
-func valve(iid: String, name: String, label: String, cb: Callable, cond := Callable()) -> Node3D:
-	var n := prop(name, 0.98)
+func valve(iid: String, p_name: String, label: String, cb: Callable, cond := Callable()) -> Node3D:
+	var n := prop(p_name, 0.98)
 	Models.piece(n, "valve_body")
 	var wheel := M.node(n, Vector3(0, 1.0, -0.56))
 	Models.piece(wheel, "valve_handle")
@@ -537,8 +537,8 @@ func lever(iid: String, p: Vector3, prompt: String, cb: Callable, opts := {}) ->
 		cb.call(), opts)
 	return n
 
-func station(name: String) -> void:
-	var n := prop(name, 0.98)
+func station(p_name: String) -> void:
+	var n := prop(p_name, 0.98)
 	Models.piece(n, "station")
 	solid(n, Vector3(1.0, 1.7, 0.4), Vector3(0, 0.85, 0))
 	lamp(n.position + n.basis * Vector3(0, 3.0, -0.9), 0.9, Color("8dffc0"), false, 6.0)
@@ -549,10 +549,10 @@ func station(name: String) -> void:
 		main.checkpoint()
 		UI.menus.station_menu())
 
-func collectible(cid: String, name: String) -> void:
+func collectible(cid: String, p_name: String) -> void:
 	if cid in Game.collectibles:
 		return
-	var n := M.node(self, pos(name, 0.55))
+	var n := M.node(self, pos(p_name, 0.55))
 	_collectible_model(n, cid)
 	var glow := OmniLight3D.new()
 	glow.light_color = Color("7ffff0")
@@ -573,8 +573,8 @@ func collectible(cid: String, name: String) -> void:
 func _collectible_model(n: Node3D, cid: String) -> void:
 	Models.piece(n, "item_" + cid, Vector3.ZERO, 0.0, Vector3.ONE * 1.15)
 
-func job(jid: String, name: String, prompt: String, cb := Callable()) -> void:
-	var n := prop(name, 0.8)
+func job(jid: String, p_name: String, prompt: String, cb := Callable()) -> void:
+	var n := prop(p_name, 0.8)
 	M.box(n, Vector3(0.6, 0.6, 0.14), M.flat(Color("3a3f42"), 0.35, 0.8), Vector3(0, 1.3, 0))
 	var done: bool = jid in Game.jobs
 	var led := M.ball(n, 0.07, M.flat(Color("7dffb0") if done else Color("ff4a33"), 0.3, 0.0, 3.0), Vector3(0, 1.45, -0.1))
@@ -588,15 +588,15 @@ func job(jid: String, name: String, prompt: String, cb := Callable()) -> void:
 			cb.call()
 		main.checkpoint(), {"hold": 1.2, "cond": func(): return not jid in Game.jobs})
 
-func tape(name: String) -> void:
-	var flag := "tape_%s_%s" % [id, name]
+func tape(p_name: String) -> void:
+	var flag := "tape_%s_%s" % [id, p_name]
 	if Game.has(flag):
 		return
-	if Game.difficulty == 2 and name.ends_with("2"):
+	if Game.difficulty == 2 and p_name.ends_with("2"):
 		return
-	var n := M.node(self, pos(name, 0.4))
+	var n := M.node(self, pos(p_name, 0.4))
 	M.ring(n, 0.07, 0.17, M.flat(Color("b8b8b0"), 0.25, 0.5, 0.25), Vector3.ZERO, Vector3(60, 0, 0))
-	interact("tape_" + name, n.position, "Take repair tape", func():
+	interact("tape_" + p_name, n.position, "Take repair tape", func():
 		if Game.add_tape():
 			Game.set_flag(flag)
 			Sfx.play("pickup")
@@ -604,10 +604,10 @@ func tape(name: String) -> void:
 		else:
 			UI.toast("%d rolls is the limit. Union rules." % Game.max_tape()), {"cond": func(): return not Game.has(flag)})
 
-func can_pickup(name: String) -> void:
-	var n := M.node(self, pos(name, 0.12))
+func can_pickup(p_name: String) -> void:
+	var n := M.node(self, pos(p_name, 0.12))
 	Models.piece(n, "tool_can", Vector3(0, 0, 0.07), 0.0, Vector3.ONE * 1.6)
-	interact("can_" + name, n.position, "Take empty can", func():
+	interact("can_" + p_name, n.position, "Take empty can", func():
 		Game.cans += 1
 		Game.current_tool = "can"
 		Game.inventory_changed.emit()
@@ -615,8 +615,8 @@ func can_pickup(name: String) -> void:
 		n.visible = false
 		UI.toast("Empty can. Aim and use to throw - it makes noise where it lands."), {"cond": func(): return n.visible})
 
-func ladder(iid: String, name: String, to_name: String, prompt: String, cond := Callable()) -> void:
-	var n := prop(name, 0.98)
+func ladder(iid: String, p_name: String, to_name: String, prompt: String, cond := Callable()) -> void:
+	var n := prop(p_name, 0.98)
 	Models.piece(n, "ladder")
 	interact(iid, n.position + n.basis * Vector3(0, 0, -0.4), prompt, func():
 		Sfx.play("step_metal")
@@ -624,8 +624,8 @@ func ladder(iid: String, name: String, to_name: String, prompt: String, cond := 
 		player.teleport(pos(to_name)), {"cond": cond})
 
 ## A low pipe Morrow steps over automatically when walking toward it.
-func obstacle(name: String) -> void:
-	var c: Vector2i = marks[name][0]
+func obstacle(p_name: String) -> void:
+	var c: Vector2i = marks[p_name][0]
 	var p := to_world(c)
 	var along_x := cell(c.x, c.y - 1) != "#" or cell(c.x, c.y + 1) != "#"
 	along_x = cell(c.x - 1, c.y) == "#" or cell(c.x + 1, c.y) == "#" or not along_x
@@ -636,8 +636,8 @@ func obstacle(name: String) -> void:
 	obstacles.append({"pos": p, "axis": axis, "shape": s})
 
 # ------------------------------------------------------------ hazards & targets
-func steam(name: String, offset := 0.0) -> void:
-	var p := pos(name)
+func steam(p_name: String, offset := 0.0) -> void:
+	var p := pos(p_name)
 	var fx := CPUParticles3D.new()
 	fx.position = p + Vector3(0, 0.1, 0)
 	fx.amount = 70
@@ -686,12 +686,12 @@ func crack(flag: String, p: Vector3, label: String, cb := Callable(), can_seal :
 	sign_at(p + Vector3(0, 0.9, 0), label, Color("3fe0c8"), 28)
 	cracks.append({"pos": p, "flag": flag, "cb": cb, "cond": can_seal, "paste": paste, "parts": parts, "repeat": repeatable})
 
-func hose_outlet(name: String) -> void:
-	var n := prop(name, 0.98)
+func hose_outlet(p_name: String) -> void:
+	var n := prop(p_name, 0.98)
 	Models.piece(n, "outlet")
 	sign_at(n.position + Vector3(0, 1.5, 0), "SERVICE OUTLET", Color("6fb8ff"), 26)
 	var p: Vector3 = n.position + n.basis * Vector3(0, 0.0, -0.35)
-	interact("outlet_" + name, p, "Connect pressure hose", func():
+	interact("outlet_" + p_name, p, "Connect pressure hose", func():
 		player.connect_hose(p + Vector3(0, 0.9, 0)), {"cond": func(): return Game.has_tool("hose")})
 
 func spray(origin: Vector3, dir: Vector3, delta: float) -> void:

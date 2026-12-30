@@ -109,3 +109,10 @@ capture measured non-silent. Evidence logs: `godot/docs/integration/run-52640974
   before exit — the intermittent "ObjectDB instances leaked at exit" warnings that moved
   between suites across CI runs (all checks always passing) no longer appear
   (verified in run 52648043070: 0 leak warnings and 0 failures across all suites, audio 529/0).
+- Editor GDScript warnings cleaned up in code (not suppressed): enum casts
+  (`INT_AS_ENUM_WITHOUT_CAST`), integer-division sites made explicitly float/truncating,
+  shadowed parameters/locals renamed (`name`/`size`/`range`/`set_name`/`pos`/`hidden`/`show`/
+  `owner`/`speaker`/`piece`/`dot`/`vale`/`solid`/`basis`/`scale`), a standalone ternary in
+  Diorama rewritten as if/else, a confusable local in Rig renamed, and four unused variables
+  removed. The red D3D12 errors in the editor are a machine GPU-driver issue (Godot falls
+  back to OpenGL/ANGLE) — not a project defect.

@@ -104,7 +104,7 @@ static func carve(level) -> void:
 		var n: int = MANIFOLDS[level.id]["valves"].size()
 		for i in n:
 			level.mark("wv%d" % i, o.x + 1 + int(round(i * (rect.size.x - 3.0) / (n - 1))), o.y)
-		level.mark("wlever", o.x + rect.size.x / 2, o.y + rect.size.y - 2)
+		level.mark("wlever", o.x + int(rect.size.x / 2.0), o.y + rect.size.y - 2)
 		level.mark("wsalv0", o.x + 1, o.y + rect.size.y - 1)
 		level.mark("wsalv1", o.x + rect.size.x - 2, o.y + rect.size.y - 1)
 	else:

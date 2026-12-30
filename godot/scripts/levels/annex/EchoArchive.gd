@@ -61,7 +61,6 @@ func build() -> void:
 		n.rotation.y = 0.0 if across else PI / 2.0
 		for i in 7:
 			M.cyl(n, 0.05, 3.0, iron, Vector3(-0.84 + i * 0.28, 1.5, 0))
-		var lamps: Array = []
 		for k in spec["needs"].size():
 			var col: Color = COLOURS[spec["needs"][k]]
 			M.box(n, Vector3(2.0, 0.14, 0.14), M.flat(col, 0.3, 0.4, 1.2), Vector3(0, 2.2 + k * 0.3, 0))

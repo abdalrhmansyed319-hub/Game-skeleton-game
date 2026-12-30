@@ -30,10 +30,10 @@ var _corner_labels: Array = []
 var _corner_sizes: Array = []
 
 ## Create a corner label and remember its authored size so _fit can scale it.
-func _clabel(parent: Node, text: String, font: Font, size: int, color: Color) -> Label:
-	var l := T.label(parent, text, font, size, color)
+func _clabel(parent: Node, text: String, font: Font, font_size: int, color: Color) -> Label:
+	var l := T.label(parent, text, font, font_size, color)
 	_corner_labels.append(l)
-	_corner_sizes.append(size)
+	_corner_sizes.append(font_size)
 	return l
 
 func _init(u, m) -> void:
@@ -182,8 +182,8 @@ func _corner(saved: bool) -> Control:
 		var h := _clabel(top, "SHIFT ON RECORD", T.MONO_BOLD, 13, T.PAPER_MUTED)
 		h.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		Stamp.make(top, "OPEN", T.STAMP_TEAL, -0.08, 14)
-		var name := T.wrapped(v, Game.LEVEL_NAMES.get(d.get("level_id", ""), "?"), T.TYPE_BOLD, 18, T.PAPER_INK)
-		_corner_labels.append(name)
+		var chapter_name := T.wrapped(v, Game.LEVEL_NAMES.get(d.get("level_id", ""), "?"), T.TYPE_BOLD, 18, T.PAPER_INK)
+		_corner_labels.append(chapter_name)
 		_corner_sizes.append(18)
 		_clabel(v, "%s  ·  %d/18 found" % [["Story", "Standard", "Night Shift"][clampi(int(d.get("difficulty", 1)), 0, 2)], d.get("collectibles", []).size()], T.TYPE, 15, T.PAPER_INK)
 		if d.has("saved_at"):

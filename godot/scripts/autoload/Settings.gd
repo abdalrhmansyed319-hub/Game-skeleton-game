@@ -153,7 +153,7 @@ func apply_window() -> void:
 		var size := Vector2i(int(parts[0]), int(parts[1]))
 		var screen := DisplayServer.screen_get_usable_rect()
 		DisplayServer.window_set_size(size)
-		DisplayServer.window_set_position(screen.position + (screen.size - size).max(Vector2i.ZERO) / 2)
+		DisplayServer.window_set_position(screen.position + (screen.size - size).max(Vector2i.ZERO) / 2.0)
 
 ## Window sizes that fit on the current display.
 func resolutions() -> Array:
@@ -215,20 +215,20 @@ func _event_from(b: Array) -> InputEvent:
 	match b[0]:
 		"k":
 			var e := InputEventKey.new()
-			e.physical_keycode = int(b[1])
+			e.physical_keycode = int(b[1]) as Key
 			return e
 		"m":
 			var m := InputEventMouseButton.new()
-			m.button_index = int(b[1])
+			m.button_index = int(b[1]) as MouseButton
 			return m
 		"b":
 			var j := InputEventJoypadButton.new()
-			j.button_index = int(b[1])
+			j.button_index = int(b[1]) as JoyButton
 			j.device = -1
 			return j
 		_:
 			var a := InputEventJoypadMotion.new()
-			a.axis = int(b[1])
+			a.axis = int(b[1]) as JoyAxis
 			a.axis_value = float(b[2])
 			a.device = -1
 			return a

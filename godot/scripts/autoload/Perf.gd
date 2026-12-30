@@ -334,7 +334,7 @@ func stats() -> Dictionary:
 	var worst := 0.0
 	for i in n:
 		worst += sorted[sorted.size() - 1 - i]
-	var median: float = sorted[sorted.size() / 2]
+	var median: float = sorted[int(sorted.size() / 2.0)]
 	return {"avg_fps": 1000.0 * sorted.size() / total, "low1_fps": 1000.0 * n / worst,
 		"worst_ms": sorted[-1], "spikes": sorted.filter(func(t): return t > median * 1.5 + 4.0).size()}
 

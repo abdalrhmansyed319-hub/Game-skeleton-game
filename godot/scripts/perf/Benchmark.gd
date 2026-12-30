@@ -126,7 +126,7 @@ func _run() -> void:
 		var worst_total := 0.0
 		for i in worst:
 			worst_total += sorted[n - 1 - i]
-		var median: float = sorted[n / 2]
+		var median: float = sorted[int(n / 2.0)]
 		var spikes := 0
 		for t in times:
 			if t > median * 1.5 + 4.0:

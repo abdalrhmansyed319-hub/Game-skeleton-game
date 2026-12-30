@@ -164,13 +164,13 @@ func _draw_awareness() -> void:
 	for e in lvl.enemies:
 		if e.state != "dispersed" and e.global_position.distance_to(lvl.player.global_position) < 16.0:
 			best = maxf(best, 1.0 if e.hunting() else e.awareness)
-	var hidden: bool = lvl.player.mode == "hidden"
-	if best <= 0.02 and not hidden:
+	var player_hidden: bool = lvl.player.mode == "hidden"
+	if best <= 0.02 and not player_hidden:
 		return
 	var c := Vector2(size.x / 2.0, 120.0)
 	draw_circle(c + Vector2(0, 10), 44.0, Color(T.INK, 0.45))
-	var col := T.TEAL if hidden else T.AMBER.lerp(Color("ff4a30"), best)
-	var open := 0.12 if hidden else 0.15 + 0.85 * best
+	var col := T.TEAL if player_hidden else T.AMBER.lerp(Color("ff4a30"), best)
+	var open := 0.12 if player_hidden else 0.15 + 0.85 * best
 	var top := PackedVector2Array()
 	var bottom := PackedVector2Array()
 	for i in 17:
@@ -182,7 +182,7 @@ func _draw_awareness() -> void:
 	draw_polyline(bottom, col, 3.0, true)
 	draw_circle(c, 6.0 * open, col)
 	draw_rect(Rect2(c + Vector2(-30, 24), Vector2(60.0 * best, 4)), col)
-	var word := "HIDDEN" if hidden else ("SEEN" if best >= 1.0 else "noticed")
+	var word := "HIDDEN" if player_hidden else ("SEEN" if best >= 1.0 else "noticed")
 	_text(c + Vector2(-60, 48), word.to_upper(), 13, col, T.MONO_BOLD, HORIZONTAL_ALIGNMENT_CENTER, 120)
 
 func _draw_tuner() -> void:

@@ -152,15 +152,15 @@ func _advance() -> void:
 
 func _show_line(line: Array) -> void:
 	_current = line
-	var speaker: String = line[0]
+	var who: String = line[0]
 	var text: String = line[1]
 	var size: int = Settings.get_v("subtitle_size")
 	_sub_label.add_theme_font_size_override("normal_font_size", size)
 	_sub_label.add_theme_font_size_override("bold_font_size", size)
-	var accent: Color = T.SPEAKERS.get(speaker, T.BONE)
+	var accent: Color = T.SPEAKERS.get(who, T.BONE)
 	var prefix := ""
-	if speaker != "" and Settings.get_v("speaker_names"):
-		prefix = "[color=#%s][b]%s[/b][/color]  " % [accent.to_html(false), speaker.to_upper()]
+	if who != "" and Settings.get_v("speaker_names"):
+		prefix = "[color=#%s][b]%s[/b][/color]  " % [accent.to_html(false), who.to_upper()]
 	_sub_label.text = "[center]%s%s[/center]" % [prefix, text]
 	var bg := StyleBoxFlat.new()
 	bg.bg_color = Color(T.INK, 1.0 if Settings.get_v("high_contrast") else float(Settings.get_v("subtitle_bg")))
@@ -179,10 +179,10 @@ func _show_line(line: Array) -> void:
 	_sub_panel.offset_top = -90
 	_sub_panel.offset_bottom = -90
 	_line_time = 1.8 + text.length() * 0.055
-	if speaker != "" and speaker != "Morrow":
-		Sfx.play("radio" if speaker == "Dot" else ("whisper" if speaker == "Undertone" else "ui"), -10.0)
-	var voice_length := Sfx.voice_duration(text, speaker)
-	var voice_started := Sfx.play_dialogue(text, speaker)
+	if who != "" and who != "Morrow":
+		Sfx.play("radio" if who == "Dot" else ("whisper" if who == "Undertone" else "ui"), -10.0)
+	var voice_length := Sfx.voice_duration(text, who)
+	var voice_started := Sfx.play_dialogue(text, who)
 	if voice_started:
 		_line_time = maxf(_line_time, voice_length + 0.25)
 
@@ -242,9 +242,9 @@ func modal_open() -> bool:
 func push(screen: Control, overlay := false) -> void:
 	if not _modals.is_empty():
 		var below: Control = _modals.back()
-		var owner := get_viewport().gui_get_focus_owner()
-		if owner and below.is_ancestor_of(owner):
-			below.set_meta("focus", owner)
+		var focus_owner := get_viewport().gui_get_focus_owner()
+		if focus_owner and below.is_ancestor_of(focus_owner):
+			below.set_meta("focus", focus_owner)
 		below.visible = overlay
 	screens.add_child(screen)
 	_modals.append(screen)

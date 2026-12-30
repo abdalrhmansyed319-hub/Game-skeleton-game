@@ -43,23 +43,23 @@ func setup(nx: int, nz: int) -> void:
 func _update_nav(_p: Vector3) -> void:
 	pass
 
-func pos(name: String, y := 0.0) -> Vector3:
-	return super(name, y + (start_height if name == "start" else 0.0))
+func pos(p_name: String, y := 0.0) -> Vector3:
+	return super(p_name, y + (start_height if p_name == "start" else 0.0))
 
 # ------------------------------------------------------------ geometry
-func stone(a: String, b: String, set_name := "block", wet := false) -> ShaderMaterial:
+func stone(a: String, b: String, surf_name := "block", wet := false) -> ShaderMaterial:
 	var params := {"grime": 0.75, "moss": 0.3}
 	if wet:
 		params["wetness"] = 0.7
-	return M.surface(set_name, Color(a), Color(b), 0.4, params)
+	return M.surface(surf_name, Color(a), Color(b), 0.4, params)
 
-func slab(center: Vector3, size: Vector3, mat: Material, collide := true, basis := Basis()) -> MeshInstance3D:
+func slab(center: Vector3, size: Vector3, mat: Material, collide := true, p_basis := Basis()) -> MeshInstance3D:
 	var mesh := BoxMesh.new()
 	mesh.size = size
 	var mi := MeshInstance3D.new()
 	mi.mesh = mesh
 	mi.material_override = mat
-	mi.transform = Transform3D(basis, center)
+	mi.transform = Transform3D(p_basis, center)
 	add_child(mi)
 	if collide:
 		var s := _collider(world_body, Vector3.ZERO, size)
@@ -79,15 +79,15 @@ func rail(a: Vector3, b: Vector3) -> void:
 	var brass := M.flat(Color("b88a3a"), 0.3, 0.9)
 	var f := (b - a).normalized()
 	var r := Vector3.UP.cross(f).normalized()
-	var basis := Basis(r, f.cross(r), f)
+	var rail_basis := Basis(r, f.cross(r), f)
 	var length := a.distance_to(b)
-	slab((a + b) / 2.0 + Vector3(0, 1.0, 0), Vector3(0.07, 0.07, length), brass, false, basis)
-	slab((a + b) / 2.0 + Vector3(0, 0.55, 0), Vector3(0.035, 0.035, length), iron, false, basis)
+	slab((a + b) / 2.0 + Vector3(0, 1.0, 0), Vector3(0.07, 0.07, length), brass, false, rail_basis)
+	slab((a + b) / 2.0 + Vector3(0, 0.55, 0), Vector3(0.035, 0.035, length), iron, false, rail_basis)
 	var n := maxi(1, int(length / 1.5))
 	for i in n + 1:
 		M.cyl(self, 0.035, 1.0, iron, a.lerp(b, float(i) / n) + Vector3(0, 0.5, 0))
 	var s := _collider(barrier_body, Vector3.ZERO, Vector3(0.1, 1.3, length))
-	s.transform = Transform3D(basis, (a + b) / 2.0 + Vector3(0, 0.65, 0))
+	s.transform = Transform3D(rail_basis, (a + b) / 2.0 + Vector3(0, 0.65, 0))
 
 func pillar(p: Vector3, radius: float, h: float, mat: Material, collide := true) -> void:
 	var c := CylinderMesh.new()
@@ -158,9 +158,9 @@ func emitter(p: Vector3, sound: String, volume := 0.0) -> AudioStreamPlayer3D:
 	add_child(a)
 	return a
 
-func floater(p: Vector3, kit := "crate", scale := 0.7) -> void:
+func floater(p: Vector3, kit := "crate", p_scale := 0.7) -> void:
 	var n := M.node(self, p)
-	Models.piece(n, kit, Vector3.ZERO, 0.0, Vector3.ONE * scale)
+	Models.piece(n, kit, Vector3.ZERO, 0.0, Vector3.ONE * p_scale)
 	n.rotation.y = p.x * 1.7 + p.z
 	floaters.append([n, p.x * 2.3 + p.z * 1.1])
 

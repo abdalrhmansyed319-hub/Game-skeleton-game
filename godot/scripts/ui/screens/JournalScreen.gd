@@ -121,8 +121,8 @@ func show_section(s: String) -> void:
 func _head(text: String, col := T.PAPER_INK, parent: Node = null) -> Label:
 	return T.wrapped(parent if parent else _page, text, T.TYPE_BOLD, 21, col)
 
-func _text(text: String, col := T.PAPER_INK, font: Font = T.TYPE, size := 18, parent: Node = null) -> Label:
-	return T.wrapped(parent if parent else _page, text, font, size, col)
+func _text(text: String, col := T.PAPER_INK, font: Font = T.TYPE, font_size := 18, parent: Node = null) -> Label:
+	return T.wrapped(parent if parent else _page, text, font, font_size, col)
 
 func _rule(parent: Node = null) -> void:
 	var r := ColorRect.new()

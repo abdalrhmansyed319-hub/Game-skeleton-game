@@ -7,7 +7,7 @@ var _wheel: Node3D
 var _key: Light3D
 var _key_energy := 1.8
 
-func _piece(parent: Node3D, mesh: Mesh, pos: Vector3, color: Color, rot := Vector3.ZERO, metal := 0.7) -> MeshInstance3D:
+func _piece(parent: Node3D, mesh: Mesh, p_pos: Vector3, color: Color, rot := Vector3.ZERO, metal := 0.7) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	var m := StandardMaterial3D.new()
 	m.albedo_color = color
@@ -15,7 +15,7 @@ func _piece(parent: Node3D, mesh: Mesh, pos: Vector3, color: Color, rot := Vecto
 	m.roughness = 0.45
 	mesh.surface_set_material(0, m)
 	mi.mesh = mesh
-	mi.position = pos
+	mi.position = p_pos
 	mi.rotation = rot
 	parent.add_child(mi)
 	return mi

@@ -108,11 +108,11 @@ func _combat_pose(delta: float) -> void:
 		var a: Dictionary = _from
 		for f in frames:
 			if k <= f[0]:
-				var w := smoothstep(0.0, 1.0, (k - a_t) / maxf(0.001, f[0] - a_t))
+				var blend_w := smoothstep(0.0, 1.0, (k - a_t) / maxf(0.001, f[0] - a_t))
 				var b: Dictionary = f[1]
 				for joint in a.keys() + b.keys():
 					var zero := Vector3.ONE if joint == "squash" else Vector3.ZERO
-					want[joint] = (a.get(joint, zero) as Vector3).lerp(b.get(joint, zero), w)
+					want[joint] = (a.get(joint, zero) as Vector3).lerp(b.get(joint, zero), blend_w)
 				break
 			a_t = f[0]
 			a = f[1]

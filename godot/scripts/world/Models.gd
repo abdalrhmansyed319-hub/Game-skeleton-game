@@ -72,7 +72,7 @@ static func scene(name: String) -> Node3D:
 	return n
 
 ## Mesh of one environment-kit piece, with materials already applied.
-static func mesh(piece: String) -> Mesh:
+static func mesh(kit_piece: String) -> Mesh:
 	if meshes.is_empty():
 		var root: Node = load(DIR + "kit.glb").instantiate()
 		for c in root.find_children("*", "MeshInstance3D", true, false):
@@ -83,8 +83,8 @@ static func mesh(piece: String) -> Mesh:
 					me.surface_set_material(i, material(src))
 			meshes[str(c.name)] = me
 		root.free()
-	assert(meshes.has(piece), "Missing kit piece " + piece)
-	return meshes[piece]
+	assert(meshes.has(kit_piece), "Missing kit piece " + kit_piece)
+	return meshes[kit_piece]
 
 static func piece(parent: Node, name: String, pos := Vector3.ZERO, yaw := 0.0, scl := Vector3.ONE) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()

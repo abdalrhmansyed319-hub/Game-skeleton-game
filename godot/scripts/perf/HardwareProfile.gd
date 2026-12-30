@@ -79,7 +79,7 @@ static func classify(info: Dictionary) -> Dictionary:
 		reason = "unrecognised graphics device, using a safe preset"
 	# Laptop variants of fast chips are much slower than their names suggest.
 	if tier >= Tier.HIGH and _has(name, ["laptop", "mobile", "max-q"]):
-		tier -= 1
+		tier = (tier - 1) as Tier
 		reason += " (laptop variant)"
 	var ram := int(info.get("ram_mb", -1))
 	var threads := int(info.get("threads", 0))

@@ -46,10 +46,10 @@ static func booth(level) -> Node3D:
 	rim.omni_range = 3.5
 	rim.position = Vector3(1.6, 2.3, 0.2)
 	root.add_child(rim)
-	var dot: Node3D = load("res://scripts/actors/Rig.gd").make("dot")
-	dot.position = Vector3(0, 0, 0.1)
-	root.add_child(dot)
-	root.set_meta("dot", dot)
+	var dot_rig: Node3D = load("res://scripts/actors/Rig.gd").make("dot")
+	dot_rig.position = Vector3(0, 0, 0.1)
+	root.add_child(dot_rig)
+	root.set_meta("dot", dot_rig)
 	level.set_meta("booth", root)
 	return root
 
@@ -125,13 +125,13 @@ static func intro(level) -> Array:
 				morrow(level, "Dot? ...No signal. All right. Visible walkway, readable map, one job at a time.", "nod", "worried"),
 			]
 		"ch6":
-			var vale: Node3D = level.get("_vale")
+			var vale_rig: Node3D = level.get("_vale")
 			var dee := _find(level, "dot")
 			var out: Array = [
 				{"cam": Vector3(23.0, 4.5, 26.0), "cam_to": Vector3(22.0, 2.0, 15.0), "look": Vector3(24.0, 2.0, 0.0), "look_to": Vector3(24.0, 6.0, 0.0), "fov": 64.0, "time": 6.0,
 					"text": "The reservoir. The Undertone stands round the control platform, made of everything the city would not keep."},
-				{"cam": vale.global_position + Vector3(2.4, 1.5, 2.2), "cam_to": vale.global_position + Vector3(1.6, 1.2, 1.6), "look": vale.global_position + Vector3(0, 0.7, 0), "fov": 45.0,
-					"speaker": "Vale", "text": "Don't. Leave me under it. I've given it reasons enough.", "act": [[vale, "slump", "sad"]]},
+				{"cam": vale_rig.global_position + Vector3(2.4, 1.5, 2.2), "cam_to": vale_rig.global_position + Vector3(1.6, 1.2, 1.6), "look": vale_rig.global_position + Vector3(0, 0.7, 0), "fov": 45.0,
+					"speaker": "Vale", "text": "Don't. Leave me under it. I've given it reasons enough.", "act": [[vale_rig, "slump", "sad"]]},
 				{"cam": Vector3(18.0, 1.0, 12.0), "cam_to": Vector3(19.0, 2.0, 10.0), "look": Vector3(24.0, 3.0, 0.0), "fov": 50.0, "speaker": "Undertone", "text": "He would end us."},
 				morrow(level, "He's also under a beam. First things first.", "point", "angry"),
 			]
@@ -151,7 +151,6 @@ static func _find(level, kind: String) -> Node3D:
 ## Chapter 1: the pump starts and something under the water gives way.
 static func pump_restart(level) -> Array:
 	var pump: Vector3 = level.pos("panel")
-	var p = level.player
 	var thing: Array = [null]
 	return [
 		{"cam": pump + Vector3(-4.0, 1.9, 0.5), "cam_to": pump + Vector3(-2.6, 1.5, 0.3), "look": pump + Vector3(0, 0.9, 0), "fov": 50.0, "time": 3.0,

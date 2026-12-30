@@ -72,32 +72,32 @@ func _bus(bus: StringName, linear: float, offset: float) -> void:
 		AudioServer.set_bus_mute(i, linear <= 0.0)
 
 ## Footsteps and bone rattles pick a random take.
-func _variant(name: String) -> String:
-	if bank.has(name + "_1"):
+func _variant(sound_name: String) -> String:
+	if bank.has(sound_name + "_1"):
 		var i := randi() % 3
-		return name if i == 0 else "%s_%d" % [name, i]
-	return name
+		return sound_name if i == 0 else "%s_%d" % [sound_name, i]
+	return sound_name
 
-func play(name: String, volume_db := 0.0, pitch := 1.0) -> void:
-	name = _variant(name)
-	if not bank.has(name):
+func play(sound_name: String, volume_db := 0.0, pitch := 1.0) -> void:
+	sound_name = _variant(sound_name)
+	if not bank.has(sound_name):
 		return
 	for p in _pool:
 		if not p.playing:
-			p.stream = bank[name]
+			p.stream = bank[sound_name]
 			p.volume_db = volume_db
 			p.pitch_scale = pitch
 			p.play()
 			return
 
 ## Positional one-shot.
-func play_at(parent: Node, pos: Vector3, name: String, volume_db := 0.0, max_dist := 24.0) -> void:
-	name = _variant(name)
-	if not bank.has(name) or parent == null or not parent.is_inside_tree():
+func play_at(parent: Node, pos: Vector3, sound_name: String, volume_db := 0.0, max_dist := 24.0) -> void:
+	sound_name = _variant(sound_name)
+	if not bank.has(sound_name) or parent == null or not parent.is_inside_tree():
 		return
 	var p := AudioStreamPlayer3D.new()
 	p.bus = &"SFX"
-	p.stream = bank[name]
+	p.stream = bank[sound_name]
 	p.volume_db = volume_db
 	p.max_distance = max_dist
 	p.unit_size = 5.0
@@ -107,14 +107,14 @@ func play_at(parent: Node, pos: Vector3, name: String, volume_db := 0.0, max_dis
 	p.play()
 
 ## Extra layer over the district ambience: "safe", "threat" or "".
-func mood(name: String) -> void:
-	if name == _mood_name:
+func mood(layer: String) -> void:
+	if layer == _mood_name:
 		return
-	_mood_name = name
-	if not bank.has("mood_" + name):
+	_mood_name = layer
+	if not bank.has("mood_" + layer):
 		_mood.stop()
 		return
-	_mood.stream = bank["mood_" + name]
+	_mood.stream = bank["mood_" + layer]
 	_mood.play()
 
 func ambient(on: bool, district := "") -> void:

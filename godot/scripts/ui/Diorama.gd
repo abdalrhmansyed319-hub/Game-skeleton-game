@@ -44,11 +44,11 @@ func _process(delta: float) -> void:
 	cam.position = _from.lerp(_to, k)
 	cam.look_at(_look)
 
-func show_scene(name: String) -> void:
-	if name == key and scene:
+func show_scene(scene_name: String) -> void:
+	if scene_name == key and scene:
 		return
 	clear()
-	key = name
+	key = scene_name
 	_t = 0.0
 	var full: Vector2 = get_parent().size if get_parent().size.x > 64 else Vector2(1280, 720)
 	position = Vector2.ZERO
@@ -77,7 +77,7 @@ func show_scene(name: String) -> void:
 	cam.fov = 48.0
 	scene.add_child(cam)
 	cam.current = true
-	match name:
+	match scene_name:
 		"city": _city(false, false)
 		"festival": _city(true, false)
 		"hearing": _city(false, true)
@@ -87,12 +87,12 @@ func show_scene(name: String) -> void:
 		_: _tunnel()
 
 # ---------------------------------------------------------------- helpers
-func _light(p: Vector3, color: Color, energy: float, range := 12.0, shadow := false) -> void:
+func _light(p: Vector3, color: Color, energy: float, light_range := 12.0, shadow := false) -> void:
 	var l := OmniLight3D.new()
 	l.position = p
 	l.light_color = color
 	l.light_energy = energy
-	l.omni_range = range
+	l.omni_range = light_range
 	l.shadow_enabled = shadow
 	scene.add_child(l)
 
@@ -111,8 +111,8 @@ func _actor(kind: String, p: Vector3, yaw := PI) -> Node3D:
 	scene.add_child(r)
 	return r
 
-func _kit(name: String, p: Vector3, yaw := 0.0, s := 1.0) -> MeshInstance3D:
-	return Models.piece(scene, name, p, yaw, Vector3.ONE * s)
+func _kit(kit_name: String, p: Vector3, yaw := 0.0, s := 1.0) -> MeshInstance3D:
+	return Models.piece(scene, kit_name, p, yaw, Vector3.ONE * s)
 
 func _cam(from: Vector3, to: Vector3, look: Vector3) -> void:
 	_from = from
@@ -140,8 +140,8 @@ func _particles(p: Vector3, extents: Vector3, amount: int, vel: Vector3, mesh_si
 	fx.mesh = q
 	scene.add_child(fx)
 
-func _ground(size: Vector2, set_name: String, a: Color, b: Color, wet: float, y := 0.0) -> void:
-	M.box(scene, Vector3(size.x, 0.4, size.y), M.surface(set_name, a, b, 0.4, {"wetness": wet, "moss": 0.1}), Vector3(0, y - 0.2, 0))
+func _ground(ground_size: Vector2, surf_name: String, a: Color, b: Color, wet: float, y := 0.0) -> void:
+	M.box(scene, Vector3(ground_size.x, 0.4, ground_size.y), M.surface(surf_name, a, b, 0.4, {"wetness": wet, "moss": 0.1}), Vector3(0, y - 0.2, 0))
 
 # ---------------------------------------------------------------- scenes
 func _city(fireworks: bool, day: bool) -> void:
@@ -216,7 +216,8 @@ func _city(fireworks: bool, day: bool) -> void:
 			M.ball(scene, 0.045, M.flat([Color("e8d65a"), Color("d8607a"), Color("eee8da"), Color("7aa6e8")][i % 4], 0.7), p + Vector3(0, 0.15, 0))
 		_cam(Vector3(-2.5, 2.0, 6.5), Vector3(1.0, 1.8, 5.6), Vector3(0.4, 1.7, -2.0))
 	else:
-		_particles(Vector3(0, 9, -2), Vector3(14, 0.2, 9), 0 if fireworks else 900, Vector3(0.5, -11, 0), Vector3(0.008, 0.28, 0.008), Color(0.55, 0.68, 0.85), 0.9) if not fireworks else null
+		if not fireworks:
+			_particles(Vector3(0, 9, -2), Vector3(14, 0.2, 9), 900, Vector3(0.5, -11, 0), Vector3(0.008, 0.28, 0.008), Color(0.55, 0.68, 0.85), 0.9)
 		if fireworks:
 			for i in 7:
 				var fx := CPUParticles3D.new()
@@ -241,9 +242,9 @@ func _city(fireworks: bool, day: bool) -> void:
 			_actor("dot", Vector3(-0.6, 0, 0.8), -0.1)
 		_cam(Vector3(-4.0, 1.3, 8.0), Vector3(0.0, 3.0, 9.5), Vector3(0.0, 3.6, -6.0))
 
-func _room(width: float, depth: float, set_name: String, a: Color, b: Color) -> void:
+func _room(width: float, depth: float, surf_name: String, a: Color, b: Color) -> void:
 	_ground(Vector2(width, depth), "plank", Color("5a3d22"), Color("43301c"), 0.0)
-	var wall := M.surface(set_name, a, b, 0.3, {"grime": 0.45})
+	var wall := M.surface(surf_name, a, b, 0.3, {"grime": 0.45})
 	M.box(scene, Vector3(width, 6, 0.4), wall, Vector3(0, 3, -depth / 2))
 	for x in [-width / 2, width / 2]:
 		M.box(scene, Vector3(0.4, 6, depth), wall, Vector3(x, 3, 0))
@@ -267,7 +268,7 @@ func _office() -> void:
 	_kit("terminal", Vector3(2.5, 0, -3.4), -0.4)
 	_kit("shelf", Vector3(-4.2, 0, -4.0), PI)
 	for i in 5:
-		_kit("jar", Vector3(3.3 + (i % 3) * 0.4, 1.0 + int(i / 3) * 0.65, -4.0))
+		_kit("jar", Vector3(3.3 + (i % 3) * 0.4, 1.0 + int(i / 3.0) * 0.65, -4.0))
 	_kit("bench", Vector3(3.8, 0, -0.6), PI / 2.0)
 	_light(Vector3(0, 3.6, -0.5), Color(1.0, 0.8, 0.52), 2.6, 11.0, true)
 	_light(Vector3(-4, 2.6, -2), Color(0.9, 0.65, 0.4), 1.0, 7.0)

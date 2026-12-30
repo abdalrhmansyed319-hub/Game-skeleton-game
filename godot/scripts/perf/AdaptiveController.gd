@@ -75,7 +75,7 @@ func feed(frame_ms: float, gpu_ms := -1.0) -> Dictionary:
 		return {}
 	var sorted := _frames.duplicate()
 	sorted.sort()
-	var median: float = sorted[sorted.size() / 2]   # isolated spikes cannot move a median
+	var median: float = sorted[int(sorted.size() / 2.0)]   # isolated spikes cannot move a median
 	_frames.clear()
 	_window_t = 0.0
 	var budget := budget_ms()

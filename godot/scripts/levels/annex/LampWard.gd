@@ -140,7 +140,6 @@ func _quiet() -> void:
 func _physics_process(delta: float) -> void:
 	if solved() or level.player == null or UI.directing():
 		return
-	var p: Vector3 = level.player.global_position
 	var pc := player_cell()
 	var inside := pc.x >= 0 and pc.y >= 0 and pc.x < Rules.W and pc.y < Rules.H
 	# A moment to read the room on first stepping in.

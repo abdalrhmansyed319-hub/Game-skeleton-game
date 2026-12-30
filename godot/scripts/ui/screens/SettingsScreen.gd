@@ -107,19 +107,19 @@ func _slider(text: String, key: String, lo: float, hi: float, step: float, fmt :
 	var out := T.label(row, "", T.MONO, 16, T.AMBER)
 	out.custom_minimum_size.x = 64
 	out.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	var show := func(v: float):
+	var show_val := func(v: float):
 		out.text = "%d%%" % roundi(v * 100.0) if fmt == "percent" else ("%d px" % int(v) if fmt == "px" else "%.2f×" % v)
-	show.call(s.value)
+	show_val.call(s.value)
 	if key == "ui_scale":
 		# Rescaling while dragging would move the slider under the pointer: apply on release.
 		s.value_changed.connect(func(v):
-			show.call(v)
+			show_val.call(v)
 			if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 				Settings.set_v(key, v))
 		s.drag_ended.connect(func(_c): Settings.set_v(key, s.value))
 	else:
 		s.value_changed.connect(func(v):
-			show.call(v)
+			show_val.call(v)
 			Settings.set_v(key, int(v) if key == "subtitle_size" else v))
 	return s
 
