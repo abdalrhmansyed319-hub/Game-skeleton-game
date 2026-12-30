@@ -181,10 +181,6 @@ jobs:
           # Another commit may have been pushed while this job was running.
           # Bring that commit in before publishing so the evidence push remains
           # a fast-forward instead of overwriting or rejecting the branch update.
-          git fetch origin "$BRANCH"
-          if ! git merge-base --is-ancestor "origin/$BRANCH" HEAD; then
-            git merge --no-edit "origin/$BRANCH"
-          fi
           mkdir -p godot/docs/audio/runtime
           for file in godot-import.log UICheck.log AudioRuntimeCheck.log runtime_audio_verification.json pcm_capture.json; do
             if [ -f "$RUNNER_TEMP/$file" ]; then
@@ -192,10 +188,25 @@ jobs:
             fi
           done
           git add godot/docs/audio/runtime
-          if ! git diff --cached --quiet; then
-            git commit -m "Record runtime audio evidence $RUN_ID"
-            git push origin "HEAD:$BRANCH"
-          fi
+          # The integration workflow publishes to the same branch concurrently;
+          # retry fetch/merge/push a few times instead of failing on a push race.
+          for attempt in 1 2 3 4; do
+            git fetch origin "$BRANCH"
+            if ! git merge-base --is-ancestor "origin/$BRANCH" HEAD; then
+              git merge --no-edit "origin/$BRANCH" || { git merge --abort; sleep 5; continue; }
+            fi
+            if git diff --cached --quiet; then
+              echo "Nothing new to publish (attempt ${attempt})"
+              break
+            fi
+            git commit -m "Record runtime audio evidence $RUN_ID" || true
+            if git push origin "HEAD:$BRANCH"; then
+              echo "Evidence published (attempt ${attempt})"
+              break
+            fi
+            echo "Push rejected (attempt ${attempt}); retrying after fetch/merge"
+            sleep 5
+          done
 
       - name: Inspect runtime logs
         if: always()

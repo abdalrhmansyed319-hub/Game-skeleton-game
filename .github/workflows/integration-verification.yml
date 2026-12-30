@@ -83,7 +83,12 @@ jobs:
             --path godot --editor --import --rendering-method gl_compatibility \
             --rendering-driver opengl3 --audio-driver Dummy 2>&1 | tee "$RUNNER_TEMP/logs/import.log"
           if grep -qE 'SCRIPT ERROR|Parse Error|Failed to load script' "$RUNNER_TEMP/logs/import.log"; then
-            echo "::error::Script errors during project import (see godot/docs/integration evidence)"
+            grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' "$RUNNER_TEMP/logs/import.log" | head -n 30 | while IFS= read -r line; do
+              echo "::error title=Import script error::${line}"
+            done
+            grep -B1 -E 'GDScript::reload|Parse Error' "$RUNNER_TEMP/logs/import.log" | head -n 40 | while IFS= read -r line; do
+              echo "::error title=Import detail::${line}"
+            done
             exit 1
           fi
 
@@ -139,7 +144,6 @@ jobs:
           exit "$failed"
 
       - name: Run occlusion pixel check
-        if: ${{ !cancelled() }}
         env:
           GODOT: ${{ runner.temp }}/godot/Godot_v4.4.1-stable_linux.x86_64
         run: |
@@ -150,7 +154,6 @@ jobs:
             res://tests/OcclusionCheck.tscn 2>&1 | tee "$RUNNER_TEMP/logs/OcclusionCheck.log"
 
       - name: Run benchmark scene (informational)
-        if: ${{ !cancelled() }}
         continue-on-error: true
         env:
           GODOT: ${{ runner.temp }}/godot/Godot_v4.4.1-stable_linux.x86_64
@@ -188,20 +191,31 @@ jobs:
           git config user.name "integration-verification[bot]"
           git config user.email "integration-verification[bot]@users.noreply.github.com"
           BRANCH="${{ github.ref_name }}"
-          git fetch origin "$BRANCH"
-          if ! git merge-base --is-ancestor "origin/$BRANCH" HEAD; then
-            git merge --no-edit "origin/$BRANCH"
-          fi
           DEST="godot/docs/integration/run-${RUN_ID}"
           mkdir -p "$DEST"
           cp "$RUNNER_TEMP"/logs/*.log "$RUNNER_TEMP"/logs/*.txt "$DEST"/ 2>/dev/null || true
           echo "Run: https://github.com/${{ github.repository }}/actions/runs/${RUN_ID}" > "$DEST/README.txt"
           echo "Commit: ${{ github.sha }}" >> "$DEST/README.txt"
           git add "$DEST"
-          if ! git diff --cached --quiet; then
-            git commit -m "Record integration test evidence $RUN_ID"
-            git push origin "HEAD:$BRANCH"
-          fi
+          # The audio workflow publishes to the same branch concurrently; retry
+          # fetch/merge/push a few times instead of failing on a push race.
+          for attempt in 1 2 3 4; do
+            git fetch origin "$BRANCH"
+            if ! git merge-base --is-ancestor "origin/$BRANCH" HEAD; then
+              git merge --no-edit "origin/$BRANCH" || { git merge --abort; sleep 5; continue; }
+            fi
+            if git diff --cached --quiet; then
+              echo "Nothing new to publish (attempt ${attempt})"
+              break
+            fi
+            git commit -m "Record integration test evidence $RUN_ID" || true
+            if git push origin "HEAD:$BRANCH"; then
+              echo "Evidence published (attempt ${attempt})"
+              break
+            fi
+            echo "Push rejected (attempt ${attempt}); retrying after fetch/merge"
+            sleep 5
+          done
 
       - name: Upload test logs
         if: always()
