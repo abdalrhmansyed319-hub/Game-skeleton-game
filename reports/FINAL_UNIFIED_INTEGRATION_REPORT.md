@@ -116,3 +116,27 @@ capture measured non-silent. Evidence logs: `godot/docs/integration/run-52640974
   Diorama rewritten as if/else, a confusable local in Rig renamed, and four unused variables
   removed. The red D3D12 errors in the editor are a machine GPU-driver issue (Godot falls
   back to OpenGL/ANGLE) — not a project defect.
+
+## Screen adaptation (follow-up pass)
+
+The game now adapts to all screens — small windows, 16:10 and 4:3 laptops, ultrawide
+monitors and 4K displays:
+
+- **Window sizes**: the Screen page offers 1024×768 up to 3840×2160 including 16:10
+  (1920×1200, 2560×1600) and ultrawide (2560×1080, 3440×1440); the window has a minimum
+  size of 800×450 and a saved size larger than the current display is clamped on-screen.
+  Interface scale range widened to 0.7–1.5 (was 0.8–1.25).
+- **HUD/menus**: subtitles, captions, the interaction prompt, the work-order tag and the
+  resonance tuner size themselves to the window instead of fixed pixel offsets. Every
+  modal plate (menus, pause, confirm dialogs) is clamped to the screen and scrolls when
+  its content is taller than the window; the Settings plate and the Journal book do the
+  same. The title screen scales down to small windows instead of overflowing.
+- **Camera**: the authored vertical FOV is tuned at 16:9; on narrower aspects (4:3,
+  16:10, portrait, small windows) the player, hand and story-scene cameras widen it so
+  the horizontal view is preserved. Story dioramas render at the window's aspect (the
+  container sizes the sub-viewport) instead of stretching a fixed 16:9 frame.
+- **Verified**: UICheck layouts now cover 800×600 to 3440×1440 at UI scales 1.0/1.25 with
+  panel/HUD/FOV/diorama-aspect assertions — 459 checks, 0 failures, all other suites
+  unchanged (0 failures), import clean, on integration run 52780934401 and audio run
+  52780934372. (One intermediate run showed the known intermittent exit-leak warning in
+  two suites with all checks passing; the final run has none.)
