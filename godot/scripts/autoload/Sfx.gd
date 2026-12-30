@@ -273,12 +273,19 @@ func _notification(what: int) -> void:
 		quit_game()
 
 ## Quit cleanly: silence everything and give the audio thread a moment to release its
-## playbacks, otherwise Godot reports the streams as leaked on exit.
+## playbacks, otherwise Godot reports the streams as leaked on exit. The extra
+## process frames let deferred frees (queue_free from level swaps, one-shot
+## positional players) actually run before the engine checks for leaks; the
+## fixed delay alone raced them on fast machines and intermittently reported
+## ObjectDB instances/resources as leaked at exit.
 func quit_game(code := 0) -> void:
 	stop_dialogue()
 	for p in get_tree().root.find_children("*", "", true, false):
 		if p is AudioStreamPlayer or p is AudioStreamPlayer3D:
 			p.stop()
+	await get_tree().process_frame
 	await get_tree().create_timer(0.15, true, false, true).timeout
+	await get_tree().process_frame
+	await get_tree().process_frame
 	OS.delay_msec(60)
 	get_tree().quit(code)
