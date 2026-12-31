@@ -195,3 +195,14 @@ monitors and 4K displays:
   adaptive-graphics status sentence in Settings > Graphics keeps its system-generated
   reason clause in English, and a handful of fully dynamic signs (gauge needles' numeric
   readouts) stay numeric/universal by design.
+- **Studio intro over the boot delay** (`godot/addons/jamami_intro/`, `godot/boot_splash.png`):
+  the JAMAMI Studios logo animation (7.5 s, drawn in code, sound in `intro.ogg`, skippable)
+  plays over the title build instead of a grey screen, and the boot splash shows the
+  finished-logo poster with a matching paper background while the engine loads. `Main.gd`
+  adds the intro only when Main is the real main scene (skipped headless, for benchmarks,
+  and when test scenes embed Main as a child — CI runs under Xvfb, where the overlay
+  otherwise ate Escape/J input). Verified: integration run 52963227004 and audio run
+  52963227059, both success (UICheck 535 checks, 0 failures — including an intro section:
+  boot splash setting, tree entry, and self-freeing at the end; Playthrough 502/0,
+  SaveCompat 435/0, SetPieces 208/0, Systems 43/0). Note: Godot 4.4.1 exports can miss the
+  custom splash image in the PCK (upstream issue #109355); the in-engine intro is unaffected.
