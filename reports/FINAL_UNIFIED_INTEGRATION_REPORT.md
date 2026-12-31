@@ -166,3 +166,10 @@ monitors and 4K displays:
   scale until it fits. UICheck asserts the column children stack without overlap
   (514 checks, 0 failures; integration run 52884698232, audio run 52884698151; the run
   shows the known intermittent exit-leak warning in Systems only).
+- **Game icon** (follow-up): the supplied skull-and-hard-hat artwork is now the project
+  icon — `icon.png` (256×256) for the editor/taskbar and a multi-size `icon.ico`
+  (16–256px) wired into the Windows export preset (`application/icon` with
+  `modify_resources` enabled), so exported builds carry it in the `.exe`. The placeholder
+  `icon.svg` was removed. No build was produced; this only sets the icon future exports
+  will use. Verified by integration run 52897243006 (UICheck 514/0, import clean); the
+  audio workflow correctly did not trigger (no script/asset paths changed).
