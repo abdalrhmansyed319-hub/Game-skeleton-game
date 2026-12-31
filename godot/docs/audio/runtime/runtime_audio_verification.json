@@ -41,6 +41,6 @@
 			"failures": 0
 		}
 	},
-	"voice_capture_end_bytes": 1503232,
-	"voice_capture_start_bytes": 1470464
+	"voice_capture_end_bytes": 1048576,
+	"voice_capture_start_bytes": 1021952
 }
