@@ -4,3 +4,397 @@ WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by 
      at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:360)
 OpenGL API 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 22.1.2, 256 bits)
 
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:218)
+ERROR: Failed to load script "res://scripts/autoload/Settings.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to create an autoload, script 'res://scripts/autoload/Settings.gd' is not compiling.
+   at: _create_autoload (editor/editor_autoload_settings.cpp:409)
+SCRIPT ERROR: Parse Error: The function signature doesn't match the parent. Parent signature is "tr(StringName, StringName = <default>) -> String".
+          at: GDScript::reload (res://scripts/autoload/Loc.gd:1078)
+SCRIPT ERROR: Parse Error: The method "tr()" overrides a method from native class "Object". This won't be called by the engine and may not work as expected. (Warning treated as error.)
+          at: GDScript::reload (res://scripts/autoload/Loc.gd:1078)
+ERROR: Failed to load script "res://scripts/autoload/Loc.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to create an autoload, script 'res://scripts/autoload/Loc.gd' is not compiling.
+   at: _create_autoload (editor/editor_autoload_settings.cpp:409)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+ERROR: Failed to load script "res://scripts/autoload/Game.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to create an autoload, script 'res://scripts/autoload/Game.gd' is not compiling.
+   at: _create_autoload (editor/editor_autoload_settings.cpp:409)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:218)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/autoload/Sfx.gd:0)
+ERROR: Failed to load script "res://scripts/autoload/Sfx.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Perf.gd:192)
+ERROR: Failed to load script "res://scripts/autoload/Perf.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to create an autoload, script 'res://scripts/autoload/Perf.gd' is not compiling.
+   at: _create_autoload (editor/editor_autoload_settings.cpp:409)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+ERROR: Failed to load script "res://scripts/ui/UI.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to create an autoload, script 'res://scripts/ui/UI.gd' is not compiling.
+   at: _create_autoload (editor/editor_autoload_settings.cpp:409)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/actors/Choir.gd:0)
+ERROR: Failed to load script "res://scripts/actors/Choir.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:218)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/world/Mats.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/actors/Coats.gd:0)
+ERROR: Failed to load script "res://scripts/actors/Coats.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/actors/Enemy.gd:281)
+ERROR: Failed to load script "res://scripts/actors/Enemy.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/actors/Hand.gd:78)
+ERROR: Failed to load script "res://scripts/actors/Hand.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/actors/PipGuide.gd:0)
+ERROR: Failed to load script "res://scripts/actors/PipGuide.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/actors/Hand.gd:78)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:218)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/actors/Player.gd:0)
+ERROR: Failed to load script "res://scripts/actors/Player.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/levels/annex/EchoArchive.gd:209)
+ERROR: Failed to load script "res://scripts/levels/annex/EchoArchive.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/levels/annex/FloatWorks.gd:120)
+ERROR: Failed to load script "res://scripts/levels/annex/FloatWorks.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/levels/annex/LampWard.gd:127)
+ERROR: Failed to load script "res://scripts/levels/annex/LampWard.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/levels/annex/Room.gd:0)
+ERROR: Failed to load script "res://scripts/levels/annex/Room.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://scripts/world/Level.gd".
+          at: GDScript::reload (res://scripts/levels/Backdrop.gd:1)
+ERROR: Failed to load script "res://scripts/levels/Backdrop.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://scripts/levels/SetPiece.gd".
+          at: GDScript::reload (res://scripts/levels/BellChamber.gd:1)
+ERROR: Failed to load script "res://scripts/levels/BellChamber.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://scripts/world/Level.gd".
+          at: GDScript::reload (res://scripts/levels/Ch1.gd:1)
+ERROR: Failed to load script "res://scripts/levels/Ch1.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://scripts/world/Level.gd".
+          at: GDScript::reload (res://scripts/levels/Ch2.gd:1)
+ERROR: Failed to load script "res://scripts/levels/Ch2.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://scripts/world/Level.gd".
+          at: GDScript::reload (res://scripts/levels/Ch3.gd:1)
+ERROR: Failed to load script "res://scripts/levels/Ch3.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://scripts/world/Level.gd".
+          at: GDScript::reload (res://scripts/levels/Ch4.gd:1)
+ERROR: Failed to load script "res://scripts/levels/Ch4.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://scripts/world/Level.gd".
+          at: GDScript::reload (res://scripts/levels/Ch5.gd:1)
+ERROR: Failed to load script "res://scripts/levels/Ch5.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://scripts/world/Level.gd".
+          at: GDScript::reload (res://scripts/levels/Ch6.gd:1)
+ERROR: Failed to load script "res://scripts/levels/Ch6.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://scripts/levels/SetPiece.gd".
+          at: GDScript::reload (res://scripts/levels/Cistern.gd:1)
+ERROR: Failed to load script "res://scripts/levels/Cistern.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/levels/Endings.gd:0)
+ERROR: Failed to load script "res://scripts/levels/Endings.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://scripts/levels/SetPiece.gd".
+          at: GDScript::reload (res://scripts/levels/LanternStreet.gd:1)
+ERROR: Failed to load script "res://scripts/levels/LanternStreet.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://scripts/levels/SetPiece.gd".
+          at: GDScript::reload (res://scripts/levels/Overflow.gd:1)
+ERROR: Failed to load script "res://scripts/levels/Overflow.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://scripts/levels/SetPiece.gd".
+          at: GDScript::reload (res://scripts/levels/PressLine.gd:1)
+ERROR: Failed to load script "res://scripts/levels/PressLine.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://scripts/world/Level.gd".
+          at: GDScript::reload (res://scripts/levels/Prologue.gd:1)
+ERROR: Failed to load script "res://scripts/levels/Prologue.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://scripts/levels/SetPiece.gd".
+          at: GDScript::reload (res://scripts/levels/RelayGallery.gd:1)
+ERROR: Failed to load script "res://scripts/levels/RelayGallery.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://scripts/world/Level.gd".
+          at: GDScript::reload (res://scripts/levels/SetPiece.gd:1)
+ERROR: Failed to load script "res://scripts/levels/SetPiece.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:218)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/perf/Benchmark.gd:0)
+ERROR: Failed to load script "res://scripts/perf/Benchmark.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:218)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/ui/components/Gauge.gd:0)
+ERROR: Failed to load script "res://scripts/ui/components/Gauge.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/components/LogoMark.gd:46)
+ERROR: Failed to load script "res://scripts/ui/components/LogoMark.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/components/Stamp.gd:11)
+ERROR: Failed to load script "res://scripts/ui/components/Stamp.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/screens/JournalScreen.gd:53)
+ERROR: Failed to load script "res://scripts/ui/screens/JournalScreen.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/screens/SettingsScreen.gd:67)
+ERROR: Failed to load script "res://scripts/ui/screens/SettingsScreen.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/screens/TitleScreen.gd:88)
+ERROR: Failed to load script "res://scripts/ui/screens/TitleScreen.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/Diorama.gd:275)
+ERROR: Failed to load script "res://scripts/ui/Diorama.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/world/Level.gd:430)
+ERROR: Failed to load script "res://scripts/world/Level.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/levels/Wings.gd:194)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:218)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/Main.gd:0)
+ERROR: Failed to load script "res://scripts/Main.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:218)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/AudioRuntimeCheck.gd:0)
+ERROR: Failed to load script "res://tests/AudioRuntimeCheck.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/Capture.gd:0)
+ERROR: Failed to load script "res://tests/Capture.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/Cine.gd:0)
+ERROR: Failed to load script "res://tests/Cine.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/Combat.gd:0)
+ERROR: Failed to load script "res://tests/Combat.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/Enjoyment.gd:0)
+ERROR: Failed to load script "res://tests/Enjoyment.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/levels/Wings.gd:194)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/Expansion.gd:0)
+ERROR: Failed to load script "res://tests/Expansion.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/Look.gd:0)
+ERROR: Failed to load script "res://tests/Look.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:218)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/OcclusionCheck.gd:0)
+ERROR: Failed to load script "res://tests/OcclusionCheck.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/Overhaul.gd:0)
+ERROR: Failed to load script "res://tests/Overhaul.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/Pass2.gd:0)
+ERROR: Failed to load script "res://tests/Pass2.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/screens/SettingsScreen.gd:67)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:218)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Perf.gd:192)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/PerfSystems.gd:0)
+ERROR: Failed to load script "res://tests/PerfSystems.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/Playthrough.gd:0)
+ERROR: Failed to load script "res://tests/Playthrough.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:218)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/SaveCompat.gd:0)
+ERROR: Failed to load script "res://tests/SaveCompat.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/SetPieces.gd:0)
+ERROR: Failed to load script "res://tests/SetPieces.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/Shots.gd:0)
+ERROR: Failed to load script "res://tests/Shots.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:218)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/Systems.gd:0)
+ERROR: Failed to load script "res://tests/Systems.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://tests/UICheck.gd:320)
+ERROR: Failed to load script "res://tests/UICheck.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:218)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/UIShots.gd:0)
+ERROR: Failed to load script "res://tests/UIShots.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/Wings2.gd:0)
+ERROR: Failed to load script "res://tests/Wings2.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/levels/Wings.gd:194)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/WingShots.gd:0)
+ERROR: Failed to load script "res://tests/WingShots.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)

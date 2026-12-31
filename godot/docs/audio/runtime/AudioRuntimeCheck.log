@@ -4,15 +4,63 @@ WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by 
      at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:360)
 OpenGL API 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 22.1.2, 256 bits)
 
-Godot 4.4.1-stable (official)
-DisplayServer=X11 output=Default mix_rate=44100.0
-== Godot import recognition
-Godot loaded 395/395 recorded OGGs
-== Voice bus, volume, mute and replacement
-== UI dialogue transitions
-== Combined recorded sequence
-== Dynamic and optional recorded lines
-== Pause, resume, menus and settings
-== Cinematics, director and scene changes
-Runtime report: /home/runner/work/_temp/runtime_audio_verification.json
-Audio runtime checks: 529 checks, 0 failures
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:218)
+ERROR: Failed to load script "res://scripts/autoload/Settings.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to instantiate an autoload, script 'res://scripts/autoload/Settings.gd' does not inherit from 'Node'.
+   at: start (main/main.cpp:4075)
+SCRIPT ERROR: Parse Error: The function signature doesn't match the parent. Parent signature is "tr(StringName, StringName = <default>) -> String".
+          at: GDScript::reload (res://scripts/autoload/Loc.gd:1078)
+SCRIPT ERROR: Parse Error: The method "tr()" overrides a method from native class "Object". This won't be called by the engine and may not work as expected. (Warning treated as error.)
+          at: GDScript::reload (res://scripts/autoload/Loc.gd:1078)
+ERROR: Failed to load script "res://scripts/autoload/Loc.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to instantiate an autoload, script 'res://scripts/autoload/Loc.gd' does not inherit from 'Node'.
+   at: start (main/main.cpp:4075)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+ERROR: Failed to load script "res://scripts/autoload/Game.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to instantiate an autoload, script 'res://scripts/autoload/Game.gd' does not inherit from 'Node'.
+   at: start (main/main.cpp:4075)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:218)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/autoload/Sfx.gd:0)
+ERROR: Failed to load script "res://scripts/autoload/Sfx.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Perf.gd:192)
+ERROR: Failed to load script "res://scripts/autoload/Perf.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to instantiate an autoload, script 'res://scripts/autoload/Perf.gd' does not inherit from 'Node'.
+   at: start (main/main.cpp:4075)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+ERROR: Failed to load script "res://scripts/ui/UI.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to instantiate an autoload, script 'res://scripts/ui/UI.gd' does not inherit from 'Node'.
+   at: start (main/main.cpp:4075)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/levels/Endings.gd:0)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:218)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/world/Mats.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/levels/Scenes.gd:0)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:218)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://tests/AudioRuntimeCheck.gd:0)
+ERROR: Failed to load script "res://tests/AudioRuntimeCheck.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Invalid access to property or key 'changed' on a base object of type 'Nil'.
+          at: _ready (res://scripts/autoload/Sfx.gd:55)
+SCRIPT ERROR: Invalid access to property or key 'values' on a base object of type 'Nil'.
+          at: _ready (res://tests/AudioRuntimeCheck.gd:139)

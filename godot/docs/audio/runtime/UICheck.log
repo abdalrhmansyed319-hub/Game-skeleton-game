@@ -1,18 +1,46 @@
 Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
 
-== audio
-== title and keyboard navigation
-== corrupt save
-WARNING: Save 'auto' is damaged; trying its backup.
-     at: push_warning (core/variant/variant_utility.cpp:1118)
-WARNING: Save 'auto' is damaged; trying its backup.
-     at: push_warning (core/variant/variant_utility.cpp:1118)
-== overwrite protection (mouse)
-== pause, resume, settings from pause
-== journal
-== station overwrite
-== save / load round trip
-== settings apply and persist
-== layout fit
-
-514 checks, 0 failures
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:218)
+ERROR: Failed to load script "res://scripts/autoload/Settings.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to instantiate an autoload, script 'res://scripts/autoload/Settings.gd' does not inherit from 'Node'.
+   at: start (main/main.cpp:4075)
+SCRIPT ERROR: Parse Error: The function signature doesn't match the parent. Parent signature is "tr(StringName, StringName = <default>) -> String".
+          at: GDScript::reload (res://scripts/autoload/Loc.gd:1078)
+SCRIPT ERROR: Parse Error: The method "tr()" overrides a method from native class "Object". This won't be called by the engine and may not work as expected. (Warning treated as error.)
+          at: GDScript::reload (res://scripts/autoload/Loc.gd:1078)
+ERROR: Failed to load script "res://scripts/autoload/Loc.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to instantiate an autoload, script 'res://scripts/autoload/Loc.gd' does not inherit from 'Node'.
+   at: start (main/main.cpp:4075)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Game.gd:393)
+ERROR: Failed to load script "res://scripts/autoload/Game.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to instantiate an autoload, script 'res://scripts/autoload/Game.gd' does not inherit from 'Node'.
+   at: start (main/main.cpp:4075)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Settings.gd:218)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/autoload/Sfx.gd:0)
+ERROR: Failed to load script "res://scripts/autoload/Sfx.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/autoload/Perf.gd:192)
+ERROR: Failed to load script "res://scripts/autoload/Perf.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to instantiate an autoload, script 'res://scripts/autoload/Perf.gd' does not inherit from 'Node'.
+   at: start (main/main.cpp:4075)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://scripts/ui/UI.gd:207)
+ERROR: Failed to load script "res://scripts/ui/UI.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to instantiate an autoload, script 'res://scripts/ui/UI.gd' does not inherit from 'Node'.
+   at: start (main/main.cpp:4075)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "tr".
+          at: GDScript::reload (res://tests/UICheck.gd:320)
+ERROR: Failed to load script "res://tests/UICheck.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Invalid access to property or key 'changed' on a base object of type 'Nil'.
+          at: _ready (res://scripts/autoload/Sfx.gd:55)
