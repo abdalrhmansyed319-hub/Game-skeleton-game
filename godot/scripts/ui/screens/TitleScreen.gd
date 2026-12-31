@@ -166,9 +166,10 @@ func _fit() -> void:
 
 func _apply_scale(s: Vector2, k: float) -> void:
 
-	# Centre the column and give it a width proportional to the scale.
+	# Left-aligned column, width proportional to the scale: Morrow and the lit pump hall
+	# stay clear on the right, and the logo sits on the darkened side.
 	var content_w := COL_W * k
-	var left := (s.x - content_w) * 0.5
+	var left := clampf(84.0 * k, 16.0, maxf(16.0, s.x - content_w))
 	_col.offset_left = left
 	_col.offset_top = 40.0 * k
 	_col.offset_right = left + content_w

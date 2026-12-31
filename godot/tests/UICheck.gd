@@ -371,32 +371,26 @@ func _run() -> void:
 	check(stage_view.size.x >= 320 and absf(d1 - d2) / d2 < 0.02, "diorama keeps aspect %s vs %s" % [stage_view.size, vp2])
 	UI.cine.finish()
 	await frames(2)
-	# Studio intro: enters tree, skips on input, then frees itself.
-	print("== studio intro")
-	var splash = ProjectSettings.get_setting("application/boot_splash/image", "<unset>")
-	check(str(splash) == "res://boot_splash.png", "boot splash is the studio poster, got %s" % splash)
-	var intro = load("res://addons/jamami_intro/jamami_intro.tscn").instantiate()
-	add_child(intro)
+	# No studio intro: nothing may stand between launch and the menu.
+	print("== launch")
+	check(not ProjectSettings.get_setting("application/boot_splash/show_image", true), "no splash image at launch")
+	check(not ResourceLoader.exists("res://addons/jamami_intro/jamami_intro.tscn"), "intro addon is gone")
+	main.to_title()
 	await frames(3)
-	check(is_instance_valid(intro) and intro.is_inside_tree(), "intro enters tree")
-	intro.set("_t", 6.9)
-	# Drive the timeline manually so the check does not depend on engine timing.
-	var guard := 0
-	while is_instance_valid(intro) and intro.is_inside_tree() and guard < 60:
-		intro._process(0.05)
-		await frames(1)
-		guard += 1
-	var end_t = intro.get("_t") if is_instance_valid(intro) else -1.0
-	check(not is_instance_valid(intro) or not intro.is_inside_tree(), "intro frees itself at the end (t=%s)" % end_t)
-	# Failsafe: Main frees a stalled intro instead of leaving the screen black.
-	var stalled = load("res://addons/jamami_intro/jamami_intro.tscn").instantiate()
-	main.add_child(stalled)
-	main.set("_intro", stalled)
-	main.set("_intro_start_ms", Time.get_ticks_msec() - 20000)
-	main._process(0.016)
-	await frames(2)
-	check(not is_instance_valid(stalled), "main frees a stalled intro")
-	main.set("_intro", null)
+	check(UI.modal_open() and find("New Shift") != null, "title menu is up and interactive")
+	# Menu panels fill their width (they used to leave a third of the plate empty).
+	get_tree().root.size = Vector2i(1280, 720)
+	for opener in [UI.menus.chapter_menu, UI.menus.load_menu, UI.menus.credits_menu]:
+		opener.call()
+		await frames(6)
+		var shade: Control = UI.screens.get_child(UI.screens.get_child_count() - 1)
+		var plate: Control = shade.get_child(0)
+		var scroll: Control = plate.get_child(0)
+		var column: Control = scroll.get_child(0)
+		check(column.size.x >= scroll.size.x - 16.0, "panel content fills the plate (%s of %s)" % [column.size.x, scroll.size.x])
+		check(scroll.size.y - column.size.y < 24.0, "panel height matches content (%s vs %s)" % [scroll.size.y, column.size.y])
+		UI.close_modal()
+		await frames(2)
 	finish()
 
 ## Every visible control outside a scroll area must be on screen.

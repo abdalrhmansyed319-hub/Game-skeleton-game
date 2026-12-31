@@ -268,6 +268,8 @@ func show_hud(on: bool) -> void:
 func _process(delta: float) -> void:
 	var covered: bool = modal_open() or cine.visible or directing()
 	_objective.visible = hud.visible and not modal_open()
+	# Notices wait underneath while a menu is open instead of covering its heading.
+	_toast.visible = not modal_open()
 	if covered:
 		_prompt.visible = false
 		_sub_panel.visible = false
@@ -323,6 +325,9 @@ func open_modal(title: String, width := 620, code := "", overlay := false) -> VB
 	scroll.follow_focus = true
 	panel.add_child(scroll)
 	var outer := VBoxContainer.new()
+	# Fill the plate. Without this the column shrinks to its minimum width: headings wrap,
+	# and the height measured from that narrow layout leaves the plate far too tall.
+	outer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	outer.add_theme_constant_override("separation", 12)
 	scroll.add_child(outer)
 	header(outer, title, code)
@@ -330,6 +335,8 @@ func open_modal(title: String, width := 620, code := "", overlay := false) -> VB
 	box.add_theme_constant_override("separation", 9)
 	outer.add_child(box)
 	shade.resized.connect(_fit_modal.bind(panel))
+	# Wrapped text only knows its height once it has its real width: measure again then.
+	outer.minimum_size_changed.connect(_fit_modal.bind(panel), CONNECT_DEFERRED)
 	_fit_modal(panel)
 	_fit_modal.call_deferred(panel)
 	push(shade, overlay)

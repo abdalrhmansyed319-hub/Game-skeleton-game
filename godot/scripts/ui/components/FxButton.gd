@@ -35,7 +35,7 @@ func _draw() -> void:
 		var f := T.MONO
 		draw_string(f, Vector2(2, h * 0.5 + 5), "%02d" % index, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, T.AMBER if _hot else T.MUTED.darkened(0.25))
 		draw_line(Vector2(28, h * 0.5), Vector2(28 + 18.0 * _k, h * 0.5), T.AMBER, 3.0)
-		draw_line(Vector2(0, h - 1), Vector2(size.x * (0.35 + 0.65 * _k), h - 1), Color(T.AMBER if _hot else T.LINE, 0.55), 1.0)
+		draw_line(Vector2(0, h - 1), Vector2(size.x * (0.35 + 0.65 * _k), h - 1), Color(T.AMBER if _hot else T.LINE, 0.55), 2.0)
 	elif _k > 0.0:
 		var c := T.INK if theme_type_variation == &"Primary" else T.AMBER
 		var x := size.x - 18.0 + 4.0 * (1.0 - _k)

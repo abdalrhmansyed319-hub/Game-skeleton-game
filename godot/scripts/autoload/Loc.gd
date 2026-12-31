@@ -223,6 +223,7 @@ const AR := {
 	"Crank the sewer hatch open (wrench)": "افتح فتحة الصرف بالكرنك (المفتاح)",
 	"Crank the swing bridge": "حرّك الجسر المتحرك بالكرنك",
 	"Credits": "الاعتمادات",
+	"Loading": "جارٍ التحميل",
 	"Crew Photograph": "صورة الطاقم",
 	"Cross past the Listener. Walk the edge, start the fan, or throw a can.": "اعبر متجاوزاً المستمِع. امشِ على الحافة، شغّل المروحة، أو ارمِ علبة.",
 	"Cross the Great Cistern on the deck walkway to reach the Old City Drains.": "اعبر الصهريج الكبير على ممشى السطح لتصل إلى مصارف المدينة القديمة.",

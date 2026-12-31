@@ -14,12 +14,9 @@ const LEVELS := {
 }
 const Endings := preload("res://scripts/levels/Endings.gd")
 const Scenes := preload("res://scripts/levels/Scenes.gd")
-const IntroScene := preload("res://addons/jamami_intro/jamami_intro.tscn")
 
 var level
 var _playing := false
-var _intro
-var _intro_start_ms := 0
 var _fade: ColorRect
 var _report := ""      # shift report waiting to be shown in the next district
 
@@ -35,24 +32,18 @@ func _ready() -> void:
 	layer.add_child(_fade)
 	Game.died.connect(_on_death)
 	Settings.changed.connect(_on_settings)
-	# Studio logo plays over the title build. Only as the real main scene:
-	# skipped headless, for benchmarks, and when a test harness embeds Main.
-	if get_parent() == get_tree().root and DisplayServer.get_name() != "headless" and not ("--benchmark" in OS.get_cmdline_user_args()):
-		var intro = IntroScene.instantiate()
-		add_child(intro)
-		_intro = intro
-		_intro_start_ms = Time.get_ticks_msec()
-		intro.finished.connect(_on_intro_finished)
 	to_title()
+	# Only the shipped game warms up and veils level changes; test harnesses embed Main.
+	if _real_game():
+		Smooth.warm_up()
 	if "--benchmark" in OS.get_cmdline_user_args():
 		var bench = load("res://scripts/perf/Benchmark.gd").new()
 		bench.main = self
 		add_child(bench)
 
-func _on_intro_finished() -> void:
-	if is_instance_valid(_intro):
-		_intro.queue_free()
-	_intro = null
+func _real_game() -> bool:
+	return get_parent() == get_tree().root and DisplayServer.get_name() != "headless" \
+		and not ("--benchmark" in OS.get_cmdline_user_args())
 
 func playing() -> bool:
 	return _playing
@@ -180,6 +171,8 @@ func next_level(id: String) -> void:
 	start_level.call_deferred(id, false)
 
 func start_level(id: String, from_checkpoint: bool) -> void:
+	if _real_game():
+		Smooth.cover()
 	UI.close_all()
 	_clear_level()
 	Game.level_id = id
@@ -263,13 +256,6 @@ func show_credits() -> void:
 		UI.button(box, "Quit to title", func(): to_title()))
 
 func _process(_delta: float) -> void:
-	# Failsafe: the intro must never leave the screen black, however it stalls.
-	if _intro != null:
-		if not is_instance_valid(_intro):
-			_intro = null
-		elif Time.get_ticks_msec() - _intro_start_ms > 12000:
-			_intro.queue_free()
-			_intro = null
 	_sync_mouse()
 	var show := false
 	if _playing and level and level.player and level.marker != Vector3.INF:

@@ -229,6 +229,7 @@ func apply_all() -> void:
 	controller.target_fps = target_fps()
 	_apply_water()
 	_walk(root)
+	Smooth.rebudget()
 
 func _walk(n: Node) -> void:
 	_style(n)
@@ -281,6 +282,7 @@ func _style_light(l: Light3D) -> void:
 	if compatibility() and l is OmniLight3D:
 		l.omni_shadow_mode = OmniLight3D.SHADOW_CUBE
 		l.shadow_enabled = l.shadow_enabled and q >= 4
+	Smooth.track(l)
 
 func _apply_water() -> void:
 	for key in M.cache:

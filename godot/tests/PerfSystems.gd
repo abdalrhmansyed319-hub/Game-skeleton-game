@@ -136,6 +136,8 @@ func live_settings() -> void:
 	var particles: Array = main.level.find_children("*", "CPUParticles3D", true, false)
 	var amount: int = particles[0].amount
 	check(not main.level.find_children("*", "OccluderInstance3D", true, false).is_empty(), "level has wall occluders")
+	var omni_budget: int = Smooth.BUDGET[int(Settings.get_v("shadow_quality"))]
+	check(shadowed <= omni_budget, "lamp shadows stay within the budget (%d of %d)" % [shadowed, omni_budget])
 	Settings.apply_preset(0)
 	check(lamps.filter(func(l): return l.shadow_enabled).is_empty() and not main.level.player.lamp.shadow_enabled, "Very Low removes every shadow at once")
 	check(particles[0].amount < amount, "Very Low thins particles")
