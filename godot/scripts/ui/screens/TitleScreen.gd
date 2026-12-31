@@ -59,7 +59,10 @@ func _ready() -> void:
 	_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_shade)
 
-	_col = Control.new()
+	# Must stay a VBoxContainer: the header, logo, tagline and nav stack vertically
+	# (commit a6cae56 changed this to a plain Control, which does not arrange its
+	# children, so everything drew on top of everything else at the column origin).
+	_col = VBoxContainer.new()
 	_col.anchor_bottom = 1.0
 	_col.add_theme_constant_override("separation", 0)
 	add_child(_col)

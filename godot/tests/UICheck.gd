@@ -258,6 +258,16 @@ func _run() -> void:
 		main.to_title()
 		await frames(4)
 		fits("title", res, scale)
+		var title: Control = UI.screens.get_child(UI.screens.get_child_count() - 1)
+		var prev_bottom := -1.0
+		var stacked := true
+		for c in title._col.get_children():
+			if c is Control and c.size.y > 0.0:
+				var rr: Rect2 = c.get_global_rect()
+				if rr.position.y < prev_bottom - 4.0:
+					stacked = false
+				prev_bottom = maxf(prev_bottom, rr.end.y)
+		check(stacked, "title column stacks without overlap %s x%.2f" % [res, scale])
 		for open in [UI.menus.settings_menu, UI.menus.chapter_menu, UI.menus.new_game_menu, UI.menus.load_menu, UI.menus.credits_menu]:
 			open.call()
 			await frames(4)
