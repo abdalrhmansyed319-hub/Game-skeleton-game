@@ -1,4 +1,10 @@
 {
   "capture_exists": true,
-  "error": "capture or runtime report is missing"
+  "start_byte": 1470464,
+  "end_byte": 1503232,
+  "bytes": 32768,
+  "samples": 16384,
+  "nonzero_samples": 14970,
+  "peak_abs": 4287,
+  "rms": 1053.0758701679943
 }
