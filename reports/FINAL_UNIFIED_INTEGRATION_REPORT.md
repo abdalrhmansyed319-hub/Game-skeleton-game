@@ -173,3 +173,25 @@ monitors and 4K displays:
   `icon.svg` was removed. No build was produced; this only sets the icon future exports
   will use. Verified by integration run 52897243006 (UICheck 514/0, import clean); the
   audio workflow correctly did not trigger (no script/asset paths changed).
+- **Arabic translation (opt-in)** (follow-up): an optional Arabic text layer was added at
+  the player's choice — **Settings > Subtitles > Language > "Arabic translation"**, off by
+  default, never auto-detected or auto-applied. A new `Loc` autoload holds a 1,028-entry
+  English→Arabic table covering dialogue lines, objectives and district briefs, interact
+  labels, sound captions and toasts, Director/Cinematic cards, journal data (briefs,
+  collectibles, equipment, field manual), menus, settings, HUD readouts, chapter titles
+  and world signage. The translation is applied only at display points (subtitle/caption
+  bars, prompts, objective tag, cards, menus, signs); `Sfx` voice lookup is keyed to the
+  recorded English text, so **enabling Arabic never changes which English voice clip
+  plays** — there is no Arabic dubbing, by design. The game already shipped IBM Plex Sans
+  Arabic as the fallback in every UI font, so Arabic renders in the existing typefaces.
+  Title screen, settings rail, prompts and the objective tag re-render in place when the
+  toggle flips. Two implementation notes: the method is named `Loc.translate` because
+  `tr` would override `Object.tr` (caught by CI import), and objectives composed with
+  live counters/keys freeze the language chosen when the step was set. Verified:
+  integration run 52950569679 and audio run 52950569690, both success (UICheck 532 checks,
+  0 failures — including an Arabic section: default-off, persistence, English voice keying,
+  prompt/objective/subtitle rendering, and title/settings fits with Arabic on at 800×600;
+  Playthrough 502/0, SaveCompat 435/0, SetPieces 208/0, Systems 43/0). Known partials: the
+  adaptive-graphics status sentence in Settings > Graphics keeps its system-generated
+  reason clause in English, and a handful of fully dynamic signs (gauge needles' numeric
+  readouts) stay numeric/universal by design.
