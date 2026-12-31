@@ -124,7 +124,7 @@ func _update(instant: bool) -> void:
 		_eye_balls[i].material_override = M.flat(Color("6dff9a"), 0.2, 0.0, 4.0) if on else M.flat(Color("40302a"), 0.2, 0.3)
 	if not instant and n != _count and not solved():
 		Sfx.play("ui" if n < _count else "stamp", -4.0)
-		UI.toast(Loc.tr("Light-eyes open: %d of 3") % n)
+		UI.toast(Loc.translate("Light-eyes open: %d of 3") % n)
 	_count = n
 	if n == 3 and not solved() and not instant:
 		_quiet()

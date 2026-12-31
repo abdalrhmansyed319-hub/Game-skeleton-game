@@ -117,7 +117,7 @@ func toggle(k: int) -> void:
 	crates = Rules.release(crates, bars)
 	_store()
 	Sfx.play("gate", -6.0)
-	UI.toast(Loc.tr("Sluice bar %s %s.") % [["A", "B"][k], Loc.tr("raised" if bars[k] else "lowered")])
+	UI.toast(Loc.translate("Sluice bar %s %s.") % [["A", "B"][k], Loc.translate("raised" if bars[k] else "lowered")])
 	_place(false)
 
 func reset() -> void:

@@ -202,7 +202,7 @@ func refresh() -> void:
 	if not Game.has("timeline"):
 		if found < 3:
 			var next := "alarm" if not Game.has("tag_alarm") else ("choice" if not Game.has("tag_choice") else "truth")
-			objective(Loc.tr("Recover the final day: maintenance tags %d/3.") % found, next)
+			objective(Loc.translate("Recover the final day: maintenance tags %d/3.") % found, next)
 		else:
 			objective("Put the tags in order at the central timeline.", "timeline")
 	elif not Game.has("walkway"):

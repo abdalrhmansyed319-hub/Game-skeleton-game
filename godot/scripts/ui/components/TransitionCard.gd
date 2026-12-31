@@ -18,8 +18,8 @@ func _ready() -> void:
 	visible = false
 
 func play(level_name: String, code: String) -> void:
-	_gauge.caption = Loc.tr("PRESSURE")
-	var parts := Loc.tr(level_name).split(": ", true, 1)
+	_gauge.caption = Loc.translate("PRESSURE")
+	var parts := Loc.translate(level_name).split(": ", true, 1)
 	_head = parts[0].to_upper()
 	_name = parts[1].to_upper() if parts.size() > 1 else ""
 	_code = code.to_upper()
@@ -55,7 +55,7 @@ func _draw() -> void:
 	for i in range(1, 9):
 		draw_line(Vector2(0, size.y * i / 9.0), Vector2(size.x, size.y * i / 9.0), Color(T.LINE, 0.13), 1.0)
 	T.hazard(self, Rect2(x, y - 78 * k, 120 * k, 10))
-	draw_string(T.MONO, Vector2(x, y - 34 * k), Loc.tr("BRINDLEWICK MUNICIPAL WATERWORKS  /  ROUTE CARD %s") % _code, HORIZONTAL_ALIGNMENT_LEFT, size.x * 0.82, int(15 * k), T.MUTED)
+	draw_string(T.MONO, Vector2(x, y - 34 * k), Loc.translate("BRINDLEWICK MUNICIPAL WATERWORKS  /  ROUTE CARD %s") % _code, HORIZONTAL_ALIGNMENT_LEFT, size.x * 0.82, int(15 * k), T.MUTED)
 	draw_string(T.HEADING, Vector2(x, y + 22 * k), _head, HORIZONTAL_ALIGNMENT_LEFT, size.x * 0.82, int(40 * k), T.AMBER)
 	draw_string(T.DISPLAY, Vector2(x - 3, y + 112 * k), _name, HORIZONTAL_ALIGNMENT_LEFT, size.x * 0.82, int(82 * k), T.BONE)
 	draw_line(Vector2(x, y + 142 * k), Vector2(x + (size.x * 0.6) * clampf(_t / HOLD, 0.0, 1.0), y + 142 * k), T.TEAL, 3.0)

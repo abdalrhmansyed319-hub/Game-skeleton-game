@@ -1075,14 +1075,14 @@ func set_enabled(on: bool) -> void:
 
 ## Display translation. Returns the input unchanged while disabled, when the
 ## string has no translation, or for purely dynamic text.
-func tr(text: String) -> String:
+func translate(text: String) -> String:
 	if not enabled or text == "":
 		return text
 	if AR.has(text):
 		return AR[text]
 	for p in PREFIXES:
 		if text.begins_with(p):
-			return PREFIXES[p] + tr(text.substr(p.length()))
+			return PREFIXES[p] + translate(text.substr(p.length()))
 	return text
 
 ## Speaker display name (identity used for voice lookup stays the English key).

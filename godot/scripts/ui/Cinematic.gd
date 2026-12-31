@@ -88,7 +88,7 @@ func _draw() -> void:
 	var fs := int(Settings.get_v("subtitle_size")) + 4
 	var speaker: String = card.get("speaker", "")
 	# Display follows the Arabic layer; _start_card still voices the English card text.
-	var body_text := Loc.tr(str(card.get("text", "")))
+	var body_text := Loc.translate(str(card.get("text", "")))
 	# Measure the card text first so the backing band always covers every line,
 	# then outline the text so it stays readable on bright scenes.
 	var tw := minf(maxf(w * 0.76, 200.0), 1100.0)

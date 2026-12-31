@@ -191,7 +191,7 @@ static func _manifold(level, info: Dictionary) -> void:
 		var p: Dictionary = net.pressures()
 		var parts: Array = []
 		for g in info["gauges"]:
-			parts.append(Loc.tr("%s %d (want %d-%d)") % [Loc.tr(info["names"][g]), roundi(p[g]), floori(target[g] - TOLERANCE), ceili(target[g] + TOLERANCE)])
+			parts.append(Loc.translate("%s %d (want %d-%d)") % [Loc.translate(info["names"][g]), roundi(p[g]), floori(target[g] - TOLERANCE), ceili(target[g] + TOLERANCE)])
 		return "   |   ".join(parts)
 
 	var refresh := func() -> void:
@@ -202,7 +202,7 @@ static func _manifold(level, info: Dictionary) -> void:
 			var tw: Tween = level.create_tween()
 			tw.tween_property(d["needle"], "rotation:z", deg_to_rad(-135.0 + p[g] * 2.7), 0.7).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 			d["lamp"].material_override = M.flat(Color("6dff9a") if good else Color("ffb030"), 0.3, 0.0, 2.5)
-			d["label"].text = "%s\n%d  [%d-%d]" % [Loc.tr(info["names"][g]), roundi(p[g]), floori(target[g] - TOLERANCE), ceili(target[g] + TOLERANCE)]
+			d["label"].text = "%s\n%d  [%d-%d]" % [Loc.translate(info["names"][g]), roundi(p[g]), floori(target[g] - TOLERANCE), ceili(target[g] + TOLERANCE)]
 			d["label"].modulate = Color("8dffb0") if good else Color("ffd070")
 
 	for i in info["valves"].size():
@@ -210,9 +210,9 @@ static func _manifold(level, info: Dictionary) -> void:
 		Models.piece(n, "valve_body")
 		var wheel := M.node(n, Vector3(0, 1.0, -0.56))
 		Models.piece(wheel, "valve_handle")
-		var tag: Label3D = level.sign_at(n.position + n.basis * Vector3(0, 0, -0.5) + Vector3(0, 1.55, 0), "%s\n%s" % [info["valves"][i], Loc.tr(state_names[net.positions[i]])], Color("ffe27a"), 44)
+		var tag: Label3D = level.sign_at(n.position + n.basis * Vector3(0, 0, -0.5) + Vector3(0, 1.55, 0), "%s\n%s" % [info["valves"][i], Loc.translate(state_names[net.positions[i]])], Color("ffe27a"), 44)
 		tags.append(tag)
-		level.interact("wvalve%d" % i, n.position + n.basis * Vector3(0, 0, -0.6), Loc.tr("Turn valve %s") % info["valves"][i], func():
+		level.interact("wvalve%d" % i, n.position + n.basis * Vector3(0, 0, -0.6), Loc.translate("Turn valve %s") % info["valves"][i], func():
 			var before: int = net.positions[i]
 			net.positions[i] = (before + 1) % net.levels.size()
 			Sfx.play("valve")
@@ -224,12 +224,12 @@ static func _manifold(level, info: Dictionary) -> void:
 					net.positions[i] = before
 					Sfx.play("steam", 3.0)
 					UI.caption("a pipe joint bursts")
-					UI.toast(Loc.tr("%s went over %d and blew a seal. The valve slammed back.") % [Loc.tr(info["names"][g]), int(info["limit"])])
+					UI.toast(Loc.translate("%s went over %d and blew a seal. The valve slammed back.") % [Loc.translate(info["names"][g]), int(info["limit"])])
 					_burst(level, n.position + n.basis * Vector3(0, 1.2, -0.5))
 					Game.death_cause = "burst"
 					level.player.hurt(1, n.position)
 					break
-			tag.text = "%s\n%s" % [info["valves"][i], Loc.tr(state_names[net.positions[i]])]
+			tag.text = "%s\n%s" % [info["valves"][i], Loc.translate(state_names[net.positions[i]])]
 			refresh.call()
 			UI.objective("MANIFOLD:  " + readout.call()), {"hold": 0.35, "cond": func(): return not Game.has("wing_" + level.id)})
 
@@ -279,18 +279,18 @@ static func _manifold(level, info: Dictionary) -> void:
 	for node in info["board"]:
 		var p: Vector3 = at.call(node)
 		M.ball(board, 0.12, M.flat(Color("d8a83a"), 0.3, 0.9), p)
-		write.call(p + Vector3(0, -0.26, 0), Loc.tr("SUPPLY" if node == "S" else str(info["names"].get(node, node if node != "H" and node != "M" else "HEADER"))), Color("ddd9c9"), 24)
+		write.call(p + Vector3(0, -0.26, 0), Loc.translate("SUPPLY" if node == "S" else str(info["names"].get(node, node if node != "H" and node != "M" else "HEADER"))), Color("ddd9c9"), 24)
 		if info["drains"].get(node, 0.0) > 0.0:
 			var heavy: float = info["drains"][node]
 			write.call(p + Vector3(0, 0.27, 0), "draws " + ("lots" if heavy >= 1.5 else "some" if heavy >= 0.7 else "a little"), Color("6fb8ff"), 18)
-	write.call(Vector3(0, 3.3, -0.05), Loc.tr("%s  -  burst rating %d") % [Loc.tr(info["title"]), int(info["limit"])], Color("ffc52f"), 34)
+	write.call(Vector3(0, 3.3, -0.05), Loc.translate("%s  -  burst rating %d") % [Loc.translate(info["title"]), int(info["limit"])], Color("ffc52f"), 34)
 
 	level.lever("wlever", level.pos("wlever"), "Commit pressures", func():
 		var p: Dictionary = net.pressures()
 		for g in info["gauges"]:
 			if absf(p[g] - target[g]) > TOLERANCE:
 				Sfx.play("wrong")
-				UI.toast(Loc.tr("Interlock refuses: %s is %s.") % [Loc.tr(info["names"][g]), Loc.tr("too high" if p[g] > target[g] else "too low")])
+				UI.toast(Loc.translate("Interlock refuses: %s is %s.") % [Loc.translate(info["names"][g]), Loc.translate("too high" if p[g] > target[g] else "too low")])
 				return
 		_reward(level)
 		UI.say(info["done"]), {"cond": func(): return not Game.has("wing_" + level.id)})
@@ -351,7 +351,7 @@ static func _vault(level, info: Dictionary) -> void:
 		l.light_energy = 1.2
 		l.position.y = 1.2
 		n.add_child(l)
-		level.interact(flag, n.position, Loc.tr("Take the %s") % Loc.tr(info["item"]), func():
+		level.interact(flag, n.position, Loc.translate("Take the %s") % Loc.translate(info["item"]), func():
 			Game.set_flag(flag)
 			Sfx.play("pickup")
 			jar.queue_free()
@@ -360,10 +360,10 @@ static func _vault(level, info: Dictionary) -> void:
 			var have := 0
 			for k in 3:
 				have += int(Game.has("core_%s_%d" % [level.id, k]))
-			UI.toast(Loc.tr("%s %d of 3.") % [Loc.tr(str(info["item"]).capitalize()), have])
-			UI.objective(Loc.tr("VAULT: %d/3 %ss. Seat them in the console by the entrance.") % [have, Loc.tr(info["item"])])
+			UI.toast(Loc.translate("%s %d of 3.") % [Loc.translate(str(info["item"]).capitalize()), have])
+			UI.objective(Loc.translate("VAULT: %d/3 %ss. Seat them in the console by the entrance.") % [have, Loc.translate(info["item"])])
 			level.main.checkpoint(), {"hold": 0.8, "cond": func(): return not Game.has(flag)})
-	level.interact("wsocket", socket.position + socket.basis * Vector3(0, 0, -0.7), Loc.tr("Seat the three %ss") % Loc.tr(info["item"]), func():
+	level.interact("wsocket", socket.position + socket.basis * Vector3(0, 0, -0.7), Loc.translate("Seat the three %ss") % Loc.translate(info["item"]), func():
 		for k in 3:
 			if not Game.has("core_%s_%d" % [level.id, k]):
 				Sfx.play("wrong")

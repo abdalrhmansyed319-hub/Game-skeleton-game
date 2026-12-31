@@ -8,7 +8,7 @@ var font_size := 17
 
 static func make(parent: Node, text_: String, color_: Color, tilt := -0.06, size_ := 17) -> Control:
 	var s: Control = load("res://scripts/ui/components/Stamp.gd").new()
-	var shown := Loc.tr(text_)
+	var shown := Loc.translate(text_)
 	s.text = shown
 	s.color = color_
 	s.font_size = size_

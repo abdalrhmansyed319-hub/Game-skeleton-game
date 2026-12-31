@@ -137,7 +137,7 @@ func build() -> void:
 		Sfx.play("valve")
 		_check_prime()
 		refresh()
-		UI.toast(Loc.tr("Water now flows to channel %d.") % int(Game.flags["channel"])))
+		UI.toast(Loc.translate("Water now flows to channel %d.") % int(Game.flags["channel"])))
 
 	var con := prop("console", 0.65)
 	Models.piece(con, "console", Vector3.ZERO, 0.0, Vector3(1.35, 1.0, 1.0))
@@ -223,12 +223,12 @@ func _check_prime() -> void:
 	var ready := {1: "t1_clear", 2: "t2_fixed", 3: "t3_reset"}
 	if ch in ready and Game.has(ready[ch]) and not Game.has("p%d" % ch):
 		stage("p%d" % ch)
-		UI.toast(Loc.tr("Turbine %d is primed. It will stay primed.") % ch)
+		UI.toast(Loc.translate("Turbine %d is primed. It will stay primed.") % ch)
 
 func refresh() -> void:
 	_lift_gate.set_open(Game.has("lift_powered"))
 	var ch := int(Game.flags.get("channel", 0))
-	_channel_sign.text = Loc.tr("CHANNEL SELECTOR: %s") % (Loc.tr("closed") if ch == 0 else Loc.tr("-> TURBINE %d") % ch)
+	_channel_sign.text = Loc.translate("CHANNEL SELECTOR: %s") % (Loc.translate("closed") if ch == 0 else Loc.translate("-> TURBINE %d") % ch)
 	_channel_needle.rotation.z = -(ch - 1) * 1.1 if ch > 0 else PI
 	for i in 3:
 		var primed := Game.has("p%d" % (i + 1))

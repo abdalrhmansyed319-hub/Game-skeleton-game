@@ -116,7 +116,7 @@ func build() -> void:
 		_held_key.position = Vector3(0, 0.19, 0)
 		player.hand.add_child(_held_key)
 		Sfx.play("pickup")
-		UI.toast(Loc.tr("The hand has the key. Recall it with [%s].") % Settings.key_label("hand")),
+		UI.toast(Loc.translate("The hand has the key. Recall it with [%s].") % Settings.key_label("hand")),
 		{"body": false, "hand": true, "radius": 1.3, "cond": func(): return not Game.has("hand_has_key") and not Game.has("breach_key")})
 
 	crack("water_seal", pos("seal_water", 0.6), "WATER CHANNEL (seal: 30 s)", func():

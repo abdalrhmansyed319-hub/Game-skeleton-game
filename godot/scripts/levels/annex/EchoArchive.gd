@@ -206,7 +206,7 @@ func _physics_process(delta: float) -> void:
 		_stop_use.position = p
 		_left -= delta
 		if int(_left * 2.0) != int((_left + delta) * 2.0):
-			UI.toast(Loc.tr("RECORDING  %ds") % ceili(_left))
+			UI.toast(Loc.translate("RECORDING  %ds") % ceili(_left))
 		if _left <= 0.0:
 			stop()
 			return

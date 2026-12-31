@@ -207,7 +207,7 @@ func _sluice(k: String, wheel_at: Vector3, fall: Vector3, label: String) -> void
 	var w := M.node(n, Vector3(0, 1.0, -0.56))
 	Models.piece(w, "valve_handle")
 	_wheels[k] = w
-	sign_at(wheel_at + Vector3(0, 1.95, 0), Loc.tr(label) + " " + Loc.tr("SLUICE"), Color("7ad7ff"), 30)
+	sign_at(wheel_at + Vector3(0, 1.95, 0), Loc.translate(label) + " " + Loc.translate("SLUICE"), Color("7ad7ff"), 30)
 	# The spout and the sheet of water it lets go.
 	var iron := M.flat(Color("3b4146"), 0.4, 0.85)
 	var toward := Vector3(1, 0, 0) if k == "w" else (Vector3(-1, 0, 0) if k == "e" else Vector3(0, 0, 1))

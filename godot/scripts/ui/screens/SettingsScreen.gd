@@ -64,7 +64,7 @@ func _ready() -> void:
 	_scroll.add_child(_body)
 	var foot := HBoxContainer.new()
 	outer.add_child(foot)
-	_help = T.label(foot, Loc.tr("Graphics changes need Apply; everything else saves at once.   Esc  back"), T.MONO, 13, T.MUTED)
+	_help = T.label(foot, Loc.translate("Graphics changes need Apply; everything else saves at once.   Esc  back"), T.MONO, 13, T.MUTED)
 	_help.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var done: Button = ui.button(foot, "Done", ui.close_modal, false, "Primary")
 	done.custom_minimum_size.x = 210
@@ -74,9 +74,9 @@ func _ready() -> void:
 
 ## Arabic layer toggled: re-render the rail, footer and the current page in the new language.
 func _on_language_changed() -> void:
-	_help.text = Loc.tr("Graphics changes need Apply; everything else saves at once.   Esc  back")
+	_help.text = Loc.translate("Graphics changes need Apply; everything else saves at once.   Esc  back")
 	for p in _tabs:
-		_tabs[p].text = Loc.tr(p)
+		_tabs[p].text = Loc.translate(p)
 	show_page.call_deferred(page)
 
 ## The plate never grows past the window; the page inside scrolls instead.
@@ -99,17 +99,17 @@ func show_page(p: String) -> void:
 
 # ---------------------------------------------------------------- row builders
 func _section(text: String) -> void:
-	T.label(_body, Loc.tr(text).to_upper(), T.HEADING, 22, T.AMBER)
+	T.label(_body, Loc.translate(text).to_upper(), T.HEADING, 22, T.AMBER)
 
 func _note(text: String) -> void:
-	T.wrapped(_body, Loc.tr(text), T.BODY, 15, T.MUTED)
+	T.wrapped(_body, Loc.translate(text), T.BODY, 15, T.MUTED)
 
 func _row(text: String) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	row.custom_minimum_size.y = 38
 	row.add_theme_constant_override("separation", 14)
 	_body.add_child(row)
-	var l := T.wrapped(row, Loc.tr(text), T.MEDIUM, 18, T.BONE, 330)
+	var l := T.wrapped(row, Loc.translate(text), T.MEDIUM, 18, T.BONE, 330)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	return row
 
@@ -128,7 +128,7 @@ func _slider(text: String, key: String, lo: float, hi: float, step: float, fmt :
 	out.custom_minimum_size.x = 64
 	out.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	var show_val := func(v: float):
-		out.text = "%d%%" % roundi(v * 100.0) if fmt == "percent" else (Loc.tr("%d px") % int(v) if fmt == "px" else "%.2f×" % v)
+		out.text = "%d%%" % roundi(v * 100.0) if fmt == "percent" else (Loc.translate("%d px") % int(v) if fmt == "px" else "%.2f×" % v)
 	show_val.call(s.value)
 	if key == "ui_scale":
 		# Rescaling while dragging would move the slider under the pointer: apply on release.
@@ -147,10 +147,10 @@ func _check(text: String, key: String) -> CheckButton:
 	var row := _row(text)
 	var c := CheckButton.new()
 	c.button_pressed = bool(Settings.get_v(key))
-	c.text = Loc.tr("On") if c.button_pressed else Loc.tr("Off")
+	c.text = Loc.translate("On") if c.button_pressed else Loc.translate("Off")
 	c.custom_minimum_size.x = 120
 	c.toggled.connect(func(v):
-		c.text = Loc.tr("On") if v else Loc.tr("Off")
+		c.text = Loc.translate("On") if v else Loc.translate("Off")
 		Sfx.play("ui", -8.0)
 		Settings.set_v(key, v))
 	row.add_child(c)
@@ -160,7 +160,7 @@ func _options(text: String, names: Array, current: int, on_pick: Callable) -> Op
 	var row := _row(text)
 	var o := OptionButton.new()
 	for n in names:
-		o.add_item(Loc.tr(n))
+		o.add_item(Loc.translate(n))
 	o.select(current)
 	o.custom_minimum_size.x = 260
 	o.item_selected.connect(func(i):
@@ -253,7 +253,7 @@ func _ask_keep() -> void:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 14)
 	plate.add_child(box)
-	T.label(box, Loc.tr("KEEP THESE SETTINGS?"), T.HEADING, 26, T.AMBER)
+	T.label(box, Loc.translate("KEEP THESE SETTINGS?"), T.HEADING, 26, T.AMBER)
 	_confirm_label = T.label(box, "", T.MEDIUM, 18, T.BONE)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
@@ -283,7 +283,7 @@ func _process(delta: float) -> void:
 	if _confirm == null:
 		return
 	_confirm_left -= delta
-	_confirm_label.text = Loc.tr("The previous settings return in %d seconds.") % ceili(maxf(0.0, _confirm_left))
+	_confirm_label.text = Loc.translate("The previous settings return in %d seconds.") % ceili(maxf(0.0, _confirm_left))
 	if _confirm_left <= 0.0:
 		end_trial(false)
 
@@ -317,7 +317,7 @@ func _page_graphics() -> void:
 	if mode == "auto":
 		_note("Automatic starts from your hardware, then watches real frame times. If play stays slow it lowers the 3D render scale first, then the preset; it raises them again only after a long steady spell, and saves bigger upgrades for the next area. Text and menus always stay sharp.")
 		if Settings.values["gfx_mode"] == "auto":
-			_note(Loc.tr("Now: %s at %d%% render scale, aiming for %d fps. %s") % [Loc.tr(Presets.NAMES[Perf.controller.preset]),
+			_note(Loc.translate("Now: %s at %d%% render scale, aiming for %d fps. %s") % [Loc.translate(Presets.NAMES[Perf.controller.preset]),
 				roundi(float(Settings.values["render_scale"]) * 100), roundi(Perf.target_fps()), Perf.last_change])
 	_section("Screen")
 	_toggle("Fullscreen", "fullscreen")
@@ -331,7 +331,7 @@ func _page_graphics() -> void:
 		vv.append(3)
 	_pick("Vertical sync", "vsync_mode", vs, vv)
 	var caps := Perf.fps_choices()
-	_pick("Frame rate limit", "fps_limit", caps.map(func(f): return Loc.tr("Unlimited") if f == 0 else Loc.tr("%d fps") % f), caps)
+	_pick("Frame rate limit", "fps_limit", caps.map(func(f): return Loc.translate("Unlimited") if f == 0 else Loc.translate("%d fps") % f), caps)
 	_section("Detail")
 	var scales := [0.5, 0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 1.0]
 	var sc := float(_g("render_scale"))
@@ -393,12 +393,12 @@ func _page_controls() -> void:
 		b.custom_minimum_size.x = 250
 		var clash := Settings.conflicts(action)
 		if clash != "":
-			b.tooltip_text = Loc.tr("Also bound to: ") + clash
+			b.tooltip_text = Loc.translate("Also bound to: ") + clash
 			b.add_theme_color_override("font_color", T.RUST.lightened(0.35))
 		b.pressed.connect(func():
 			menus._rebinding = action
 			menus._rebind_button = b
-			b.text = Loc.tr("PRESS INPUT…"))
+			b.text = Loc.translate("PRESS INPUT…"))
 		row.add_child(b)
 	ui.button(_body, "Restore default controls", func():
 		ui.confirm("Restore controls?", "All bindings return to their defaults.", "Restore", func():
@@ -419,7 +419,7 @@ func _page_subtitles() -> void:
 	_note("Arabic text replaces the English interface and subtitles. The recorded voices stay in English.")
 	_section("Preview")
 	_body.add_child(sample)
-	var l := T.wrapped(sample, Loc.tr("DOT   Morrow, if you can read this, the settings work."), T.MEDIUM, 22, T.BONE)
+	var l := T.wrapped(sample, Loc.translate("DOT   Morrow, if you can read this, the settings work."), T.MEDIUM, 22, T.BONE)
 	var refresh := func(_v := 0.0):
 		var box := StyleBoxFlat.new()
 		box.bg_color = Color(T.INK, b.value)

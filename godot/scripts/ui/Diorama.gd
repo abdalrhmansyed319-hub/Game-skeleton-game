@@ -272,7 +272,7 @@ func _office() -> void:
 	_room(12.0, 9.0, "tile", Color("1e5a48"), Color("b9ac84"))
 	_kit("signplate", Vector3(0, 3.3, -4.25), 0.0, 2.6)
 	var l := Label3D.new()
-	l.text = Loc.tr("MEMORY INQUIRIES AND RETURNS")
+	l.text = Loc.translate("MEMORY INQUIRIES AND RETURNS")
 	l.font_size = 52
 	l.pixel_size = 0.0052
 	l.position = Vector3(0, 3.3, -4.1)

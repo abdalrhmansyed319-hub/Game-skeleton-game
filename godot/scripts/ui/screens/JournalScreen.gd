@@ -50,8 +50,8 @@ func _ready() -> void:
 	var rail := VBoxContainer.new()
 	rail.add_theme_constant_override("separation", 3)
 	spine.add_child(rail)
-	T.label(rail, Loc.tr("WORK JOURNAL"), T.DISPLAY, 28, T.BONE)
-	T.label(rail, Loc.tr("M. BELL · NIGHT SHIFT"), T.MONO, 12, T.AMBER)
+	T.label(rail, Loc.translate("WORK JOURNAL"), T.DISPLAY, 28, T.BONE)
+	T.label(rail, Loc.translate("M. BELL · NIGHT SHIFT"), T.MONO, 12, T.AMBER)
 	var sp := Control.new()
 	sp.custom_minimum_size.y = 14
 	rail.add_child(sp)
@@ -122,8 +122,8 @@ func show_section(s: String) -> void:
 		_page.remove_child(c)
 		c.queue_free()
 	_scroll.scroll_vertical = 0
-	_title.text = Loc.tr(s).to_upper()
-	_code.text = Loc.tr("FILE NS-%02d / %s") % [SECTIONS.find(s) + 1, str(Game.level_id).to_upper()]
+	_title.text = Loc.translate(s).to_upper()
+	_code.text = Loc.translate("FILE NS-%02d / %s") % [SECTIONS.find(s) + 1, str(Game.level_id).to_upper()]
 	call("_sec_" + s.to_lower().replace(" ", "_"))
 	if not Settings.get_v("reduce_motion"):
 		_page.modulate.a = 0.0
@@ -131,10 +131,10 @@ func show_section(s: String) -> void:
 
 # ---------------------------------------------------------------- paper helpers
 func _head(text: String, col := T.PAPER_INK, parent: Node = null) -> Label:
-	return T.wrapped(parent if parent else _page, Loc.tr(text), T.TYPE_BOLD, 21, col)
+	return T.wrapped(parent if parent else _page, Loc.translate(text), T.TYPE_BOLD, 21, col)
 
 func _text(text: String, col := T.PAPER_INK, font: Font = T.TYPE, font_size := 18, parent: Node = null) -> Label:
-	return T.wrapped(parent if parent else _page, Loc.tr(text), font, font_size, col)
+	return T.wrapped(parent if parent else _page, Loc.translate(text), font, font_size, col)
 
 func _rule(parent: Node = null) -> void:
 	var r := ColorRect.new()
@@ -159,7 +159,7 @@ func _entry(stamp := "", col := T.STAMP_TEAL, parent: Node = null) -> VBoxContai
 ## Search box over a list of [haystack, node] pairs.
 func _search(rows: Array) -> void:
 	var q := LineEdit.new()
-	q.placeholder_text = Loc.tr("Search these records…")
+	q.placeholder_text = Loc.translate("Search these records…")
 	q.clear_button_enabled = true
 	_page.add_child(q)
 	q.text_changed.connect(func(t: String):
@@ -183,7 +183,7 @@ func _sec_work_order() -> void:
 	var v := _entry("DONE" if done else ("OPEN" if job.ends_with("[open]") else ""), T.STAMP_TEAL if done else T.STAMP_RED)
 	_text(job.trim_suffix("  [DONE]").trim_suffix("  [open]"), T.PAPER_INK, T.TYPE, 19, v)
 	_rule()
-	_text(Loc.tr("Jobs signed off this run: %d of %d") % [Game.jobs.size(), Game.JOBS.size()], T.PAPER_MUTED, T.HAND, 27)
+	_text(Loc.translate("Jobs signed off this run: %d of %d") % [Game.jobs.size(), Game.JOBS.size()], T.PAPER_MUTED, T.HAND, 27)
 
 func _sec_survey_map() -> void:
 	var map := JournalMap.new()
@@ -198,13 +198,13 @@ func _sec_personnel() -> void:
 		if ch[2] == "" or Game.has(ch[2]) or Game.LEVEL_IDS.find(Game.level_id) >= 4:
 			i += 1
 			var v := _entry()
-			_text(Loc.tr("CARD %02d") % i, T.PAPER_MUTED, T.MONO, 12, v)
+			_text(Loc.translate("CARD %02d") % i, T.PAPER_MUTED, T.MONO, 12, v)
 			_head(ch[0], T.PAPER_INK, v)
 			_text(ch[1], T.PAPER_INK, T.TYPE, 18, v)
 			_rule()
 
 func _sec_recovered() -> void:
-	_text(Loc.tr("%d of %d recovered") % [Game.collectibles.size(), Game.COLLECTIBLES.size()], T.STAMP_TEAL, T.MONO_BOLD, 15)
+	_text(Loc.translate("%d of %d recovered") % [Game.collectibles.size(), Game.COLLECTIBLES.size()], T.STAMP_TEAL, T.MONO_BOLD, 15)
 	var rows: Array = []
 	var box := VBoxContainer.new()
 	for id in Game.COLLECTIBLES:
@@ -221,7 +221,7 @@ func _sec_recovered() -> void:
 				_text(note, T.PAPER_MUTED, T.TYPE, 16, v)
 			rows.append(["%s %s %s" % [item[1], item[2], item[3]], block])
 		else:
-			_text(Loc.tr("— unrecorded —   %s") % Loc.tr(Game.LEVEL_NAMES[item[0]]), T.PAPER_MUTED, T.TYPE, 16, block)
+			_text(Loc.translate("— unrecorded —   %s") % Loc.translate(Game.LEVEL_NAMES[item[0]]), T.PAPER_MUTED, T.TYPE, 16, block)
 			rows.append([Game.LEVEL_NAMES[item[0]], block])
 		_rule(block)
 		box.add_child(block)
@@ -238,7 +238,7 @@ func _sec_echo_log() -> void:
 	for entry in Game.echoes:
 		n += 1
 		var block := VBoxContainer.new()
-		_text(Loc.tr("TRANSCRIPT %03d") % n, T.PAPER_MUTED, T.MONO, 12, block)
+		_text(Loc.translate("TRANSCRIPT %03d") % n, T.PAPER_MUTED, T.MONO, 12, block)
 		_head(entry[0], T.STAMP_TEAL, block)
 		_text(entry[1], T.PAPER_INK, T.TYPE, 18, block)
 		_rule(block)
@@ -252,12 +252,12 @@ func _sec_field_manual() -> void:
 	for tut in menus.TUTORIALS:
 		if tut[2] == "" or Game.has_tool(tut[2]) or (tut[2] == "hand" and Game.has("has_hand")):
 			n += 1
-			_head(Loc.tr("§%d   %s") % [n, Loc.tr(tut[0])])
+			_head(Loc.translate("§%d   %s") % [n, Loc.translate(tut[0])])
 			_text(tut[1])
 			_rule()
 
 func _sec_equipment() -> void:
-	_text(Loc.tr("Supplies:  repair tape %d/%d   ·   sealant %d/%d   ·   cans %d   ·   brass fittings %d") % [
+	_text(Loc.translate("Supplies:  repair tape %d/%d   ·   sealant %d/%d   ·   cans %d   ·   brass fittings %d") % [
 		Game.tape, Game.max_tape(), Game.charges, Game.max_charges(), Game.cans, Game.parts], T.PAPER_INK, T.MONO_BOLD, 15)
 	_rule()
 	for i in Game.TOOL_ORDER.size():
@@ -288,4 +288,4 @@ func _sec_equipment() -> void:
 	if Game.upgrades.is_empty():
 		_text("None fitted. Spend brass at a maintenance station.", T.PAPER_MUTED)
 	for u in Game.upgrades:
-		_text(Loc.tr("✓  %s — %s") % [Loc.tr(Game.UPGRADES[u][0]), Loc.tr(Game.UPGRADES[u][2])])
+		_text(Loc.translate("✓  %s — %s") % [Loc.translate(Game.UPGRADES[u][0]), Loc.translate(Game.UPGRADES[u][2])])

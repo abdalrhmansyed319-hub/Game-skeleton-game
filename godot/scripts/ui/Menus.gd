@@ -72,8 +72,8 @@ func new_game_menu() -> void:
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		col.add_theme_constant_override("separation", 8)
 		row.add_child(col)
-		T.label(col, Loc.tr(cards[i][2]), T.MONO, 13, T.AMBER)
-		T.wrapped(col, Loc.tr(cards[i][1]), T.BODY, 17, T.BONE, 240).custom_minimum_size.y = 62
+		T.label(col, Loc.translate(cards[i][2]), T.MONO, 13, T.AMBER)
+		T.wrapped(col, Loc.translate(cards[i][1]), T.BODY, 17, T.BONE, 240).custom_minimum_size.y = 62
 		ui.button(col, cards[i][0], func():
 			_replacing_save("A new shift", func(): ui.main.new_game(i)), i == 1, "Primary" if i == 1 else "")
 	ui.button(box, "Back", ui.close_modal)
@@ -112,8 +112,8 @@ func load_menu() -> void:
 	for slot in ["auto", "1", "2", "3", "final", "previous"]:
 		if slot in ["final", "previous"] and not Game.has_save(slot):
 			continue
-		var nm: String = {"auto": "Last checkpoint", "final": "Before the final choice", "previous": "Previous shift"}.get(slot, Loc.tr("Slot %s") % slot)
-		var b: Button = ui.button(box, Loc.tr("%s:  %s") % [Loc.tr(nm), Game.describe_save(slot)], func():
+		var nm: String = {"auto": "Last checkpoint", "final": "Before the final choice", "previous": "Previous shift"}.get(slot, Loc.translate("Slot %s") % slot)
+		var b: Button = ui.button(box, Loc.translate("%s:  %s") % [Loc.translate(nm), Game.describe_save(slot)], func():
 			if ui.main.playing():
 				ui.confirm("Load this record?", "Progress since your last checkpoint will be lost.", "Load", func(): ui.main.load_slot(slot))
 			else:
@@ -134,14 +134,14 @@ func credits_menu() -> void:
 		["Engine", "Godot Engine 4.4.1 (MIT licence). godotengine.org/license"],
 		["Typefaces (SIL Open Font License 1.1)", "Big Shoulders and Big Shoulders Stencil · Barlow · IBM Plex Mono · IBM Plex Sans Arabic · Courier Prime · Caveat. Licence texts are in assets/fonts/."],
 	]:
-		T.label(box, Loc.tr(pair[0]).to_upper(), T.HEADING, 21, T.AMBER)
+		T.label(box, Loc.translate(pair[0]).to_upper(), T.HEADING, 21, T.AMBER)
 		ui.text_line(box, pair[1], 17)
 	ui.button(box, "Back", ui.close_modal, true)
 
 # ---------------------------------------------------------------- pause and station
 func pause_menu() -> void:
 	var box: VBoxContainer = ui.open_modal("Shift Paused", 520, "VALVE CLOSED")
-	T.label(box, Loc.tr(Game.LEVEL_NAMES[Game.level_id]), T.TYPE, 17, T.TEAL)
+	T.label(box, Loc.translate(Game.LEVEL_NAMES[Game.level_id]), T.TYPE, 17, T.TEAL)
 	ui.button(box, "Resume", ui.close_modal, true, "Primary")
 	ui.button(box, "Journal", func():
 		ui.close_modal()
@@ -168,11 +168,11 @@ func _station() -> void:
 		var write := func():
 			ui.main.checkpoint()
 			Game.save_to(slot)
-			ui.toast(Loc.tr("Shift recorded in slot %s.") % slot)
-		opts.append([Loc.tr("Save to slot %s   (%s)") % [slot, Game.describe_save(slot)], func():
+			ui.toast(Loc.translate("Shift recorded in slot %s.") % slot)
+		opts.append([Loc.translate("Save to slot %s   (%s)") % [slot, Game.describe_save(slot)], func():
 			_station()
 			if Game.has_save(slot):
-				ui.confirm(Loc.tr("Overwrite slot %s?") % slot, Loc.tr("It currently holds: %s") % Game.describe_save(slot), "Overwrite", func():
+				ui.confirm(Loc.translate("Overwrite slot %s?") % slot, Loc.translate("It currently holds: %s") % Game.describe_save(slot), "Overwrite", func():
 					write.call()
 					ui.close_modal()
 					_station())
@@ -180,10 +180,10 @@ func _station() -> void:
 				write.call()
 				ui.close_modal()
 				_station()])
-	opts.append([Loc.tr("Difficulty: %s  (change)") % Loc.tr(names[Game.difficulty]), func():
+	opts.append([Loc.translate("Difficulty: %s  (change)") % Loc.translate(names[Game.difficulty]), func():
 		Game.set_difficulty((Game.difficulty + 1) % 3)
 		_station()])
-	opts.append([Loc.tr("Workbench  (%d brass fittings)") % Game.parts, workbench_menu])
+	opts.append([Loc.translate("Workbench  (%d brass fittings)") % Game.parts, workbench_menu])
 	opts.append(["Back to work", Callable()])
 	ui.choice("Maintenance Station", "Bones re-seated, sealant refilled.", opts, 720, "STATION LOG")
 
@@ -191,11 +191,11 @@ func workbench_menu() -> void:
 	var opts: Array = []
 	for id in Game.UPGRADES:
 		var u: Array = Game.UPGRADES[id]
-		var mark := Loc.tr("fitted") if id in Game.upgrades else Loc.tr("%d fittings") % u[1]
-		opts.append([Loc.tr("%s  [%s]  -  %s") % [Loc.tr(u[0]), mark, Loc.tr(u[2])], func():
+		var mark := Loc.translate("fitted") if id in Game.upgrades else Loc.translate("%d fittings") % u[1]
+		opts.append([Loc.translate("%s  [%s]  -  %s") % [Loc.translate(u[0]), mark, Loc.translate(u[2])], func():
 			if Game.buy(id):
 				Sfx.play("solve")
-				ui.toast(Loc.tr(u[0]) + Loc.tr(" fitted."))
+				ui.toast(Loc.translate(u[0]) + Loc.translate(" fitted."))
 				ui.main.checkpoint()
 			elif not id in Game.upgrades:
 				Sfx.play("wrong")
@@ -274,15 +274,15 @@ func relay_panel(relay: Dictionary, on_solved: Callable) -> void:
 					y = sin(x * 0.57)
 				pts.append(Vector2(90.0 + float(x) / 330.0 * span, mid - y * 15.0))
 			wave.draw_polyline(pts, T.TEAL, 2.5)
-			wave.draw_string(T.MONO, Vector2(10, mid + 5), Loc.tr(RelayRules.BANDS[band]), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, T.BONE))
+			wave.draw_string(T.MONO, Vector2(10, mid + 5), Loc.translate(RelayRules.BANDS[band]), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, T.BONE))
 	box.add_child(wave)
 	var signal_shown := func(st: Array) -> String:
-		return "  /  ".join(range(RelayRules.BANDS.size()).map(func(b): return "%s %s" % [Loc.tr(RelayRules.BANDS[b]), Loc.tr(RelayRules.STATES[st[b]])]))
-	var readout: Label = ui.text_line(box, Loc.tr("Sending:  ") + signal_shown.call(state), 20, ui.YELLOW)
-	var card: Label = ui.text_line(box, Loc.tr("Training card:  ") + signal_shown.call(RelayRules.TARGET) + Loc.tr(".  Only coil A reaches LOW."), 18)
+		return "  /  ".join(range(RelayRules.BANDS.size()).map(func(b): return "%s %s" % [Loc.translate(RelayRules.BANDS[b]), Loc.translate(RelayRules.STATES[st[b]])]))
+	var readout: Label = ui.text_line(box, Loc.translate("Sending:  ") + signal_shown.call(state), 20, ui.YELLOW)
+	var card: Label = ui.text_line(box, Loc.translate("Training card:  ") + signal_shown.call(RelayRules.TARGET) + Loc.translate(".  Only coil A reaches LOW."), 18)
 	card.visible = Game.difficulty == 0 or relay["wrong"] >= 2
 	var refresh := func():
-		readout.text = Loc.tr("Sending:  ") + signal_shown.call(state)
+		readout.text = Loc.translate("Sending:  ") + signal_shown.call(state)
 		wave.queue_redraw()
 	var coils := HBoxContainer.new()
 	var actions := HBoxContainer.new()
@@ -290,7 +290,7 @@ func relay_panel(relay: Dictionary, on_solved: Callable) -> void:
 		row.add_theme_constant_override("separation", 9)
 		box.add_child(row)
 	for i in 3:
-		ui.button(coils, Loc.tr("Coil %s\n%s") % [RelayRules.COILS[i], " + ".join(RelayRules.WIRING[i].map(func(b): return Loc.tr(RelayRules.BANDS[b])))], func():
+		ui.button(coils, Loc.translate("Coil %s\n%s") % [RelayRules.COILS[i], " + ".join(RelayRules.WIRING[i].map(func(b): return Loc.translate(RelayRules.BANDS[b])))], func():
 			RelayRules.turn(state, i)
 			Sfx.play("valve", -10.0, 1.0 + i * 0.15)
 			refresh.call(), i == 0).size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -303,7 +303,7 @@ func relay_panel(relay: Dictionary, on_solved: Callable) -> void:
 		Sfx.play("wrong")
 		var voice := RelayRules.false_voice(state)
 		if voice != "":
-			ui.toast(Loc.tr("That is the voice from speaker %s. Something on the line answers in it.") % voice)
+			ui.toast(Loc.translate("That is the voice from speaker %s. Something on the line answers in it.") % voice)
 		elif relay["wrong"] == 1:
 			ui.toast("Dot: \"Trust the pattern, not the voice. You learned it at the inspection office.\"", 5.0)
 		else:
@@ -322,9 +322,9 @@ func timeline_panel(on_solved: Callable) -> void:
 	var picks := [0, 0, 0]
 	for i in 3:
 		var holder := {}
-		holder["b"] = ui.button(box, "%d. %s" % [i + 1, Loc.tr(tags[0])], func():
+		holder["b"] = ui.button(box, "%d. %s" % [i + 1, Loc.translate(tags[0])], func():
 			picks[i] = (picks[i] + 1) % 4
-			holder["b"].text = "%d. %s" % [i + 1, Loc.tr(tags[picks[i]])], i == 0)
+			holder["b"].text = "%d. %s" % [i + 1, Loc.translate(tags[picks[i]])], i == 0)
 	ui.button(box, "Check the timeline", func():
 		if picks == [2, 3, 1]:
 			ui.close_modal()

@@ -228,7 +228,7 @@ func _draw() -> void:
 	var who: String = s.get("speaker", "")
 	var text: String = s.get("text", "")
 	# Shown text follows the Arabic layer; the shot's English line still drives the voice.
-	var shown := Loc.tr(text)
+	var shown := Loc.translate(text)
 	var show_speaker: bool = text != "" and who != "" and bool(Settings.get_v("speaker_names"))
 	# Measure first: the lower letterbox bar grows to fit the text instead of
 	# letting long lines (or large subtitle sizes) spill onto the scene.
@@ -254,4 +254,4 @@ func _draw() -> void:
 		draw_multiline_string_outline(f, Vector2(x, y + f.get_ascent(fs)), shown, HORIZONTAL_ALIGNMENT_CENTER, tw, fs, 6, 7, Color.BLACK)
 		draw_multiline_string(f, Vector2(x, y + f.get_ascent(fs)), shown, HORIZONTAL_ALIGNMENT_CENTER, tw, fs, 6, Color("eee9da"))
 	var hw := minf(560.0, w - 24.0)
-	draw_string(T.MONO, Vector2(w - 12.0 - hw, h - 8), Loc.tr("[%s] next    [%s] skip scene    [%s] pause") % [Settings.key_label("skip"), Settings.key_label("journal"), Settings.key_label("pause")], HORIZONTAL_ALIGNMENT_RIGHT, hw, 13, Color(T.MUTED, _bars))
+	draw_string(T.MONO, Vector2(w - 12.0 - hw, h - 8), Loc.translate("[%s] next    [%s] skip scene    [%s] pause") % [Settings.key_label("skip"), Settings.key_label("journal"), Settings.key_label("pause")], HORIZONTAL_ALIGNMENT_RIGHT, hw, 13, Color(T.MUTED, _bars))

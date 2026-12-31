@@ -120,15 +120,15 @@ func refresh() -> void:
 	if Game.has("hatch_open"):
 		_hatch_lid.position = pos("hatch") + Vector3(1.5, 0.1, 0)
 	if not Game.has("has_hat"):
-		objective(Loc.tr("Follow the amber diamond to Locker 7. [%s/%s/%s/%s] move · Mouse look · [%s] take the hard hat and wrench.") % [Settings.key_label("move_forward"), Settings.key_label("move_left"), Settings.key_label("move_back"), Settings.key_label("move_right"), Settings.key_label("interact")], "locker")
+		objective(Loc.translate("Follow the amber diamond to Locker 7. [%s/%s/%s/%s] move · Mouse look · [%s] take the hard hat and wrench.") % [Settings.key_label("move_forward"), Settings.key_label("move_left"), Settings.key_label("move_back"), Settings.key_label("move_right"), Settings.key_label("interact")], "locker")
 	elif not Game.has("read_order"):
-		objective(Loc.tr("Read the work order on the office desk — tonight's jobs are written there. [%s]") % Settings.key_label("interact"), "order")
+		objective(Loc.translate("Read the work order on the office desk — tonight's jobs are written there. [%s]") % Settings.key_label("interact"), "order")
 	elif not Game.has("lamp_tested"):
-		objective(Loc.tr("Test the helmet lamp in the dark storage room: press [%s] to switch it on. The shutter opens once it works.") % Settings.key_label("lamp"), Vector3(8.0, 0, 22.0))
+		objective(Loc.translate("Test the helmet lamp in the dark storage room: press [%s] to switch it on. The shutter opens once it works.") % Settings.key_label("lamp"), Vector3(8.0, 0, 22.0))
 	elif not Game.has("hatch_open"):
-		objective(Loc.tr("Open the sewer hatch in the hatch room: hold [%s] on the wheel.") % Settings.key_label("interact"), "hatch")
+		objective(Loc.translate("Open the sewer hatch in the hatch room: hold [%s] on the wheel.") % Settings.key_label("interact"), "hatch")
 	else:
-		objective(Loc.tr("Climb down the hatch [%s] into the Service Tunnels, toward Pump 3.") % Settings.key_label("interact"), "hatch")
+		objective(Loc.translate("Climb down the hatch [%s] into the Service Tunnels, toward Pump 3.") % Settings.key_label("interact"), "hatch")
 
 func intro() -> void:
 	UI.say([["", "Morrow looks at his hand. One finger is missing."], ["", "He finds it in his lunchbox."],

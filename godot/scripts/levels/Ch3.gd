@@ -98,7 +98,7 @@ func build() -> void:
 		sign_at(sp.position + Vector3(0, 2.4, 0), "SPEAKER " + up, Color("ffc52f"), 36)
 		var dp := to_world(door_cells[key][0]) + Vector3(1.0, 0, 0)
 		sign_at(dp + Vector3(0, 3.9, -1.1), "DOOR " + up, Color("ffc52f"), 56, false).rotation.y = PI
-		add_signal(sp.position, spec[key][0], Loc.tr("Speaker %s is transmitting.") % up, 3.4)
+		add_signal(sp.position, spec[key][0], Loc.translate("Speaker %s is transmitting.") % up, 3.4)
 		var line: String = spec[key][1]
 		interact("listen_" + key, sp.position + sp.basis * Vector3(0, 0, -0.45), "Listen to speaker " + up, func():
 			UI.say([["Dot?", line], ["", "Tuner check: stand here with the tuner selected."]]))

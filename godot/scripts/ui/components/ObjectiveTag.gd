@@ -8,7 +8,7 @@ var _age := 0.0
 
 ## Display text follows the Arabic layer; the stored order stays the English source string.
 func _shown() -> String:
-	return Loc.tr(text)
+	return Loc.translate(text)
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -48,6 +48,6 @@ func _draw() -> void:
 	var fill := 0.82 if Settings.get_v("high_contrast") else 0.62 * a
 	draw_rect(Rect2(0, 0, w + 34, h), Color(T.INK, fill))
 	draw_rect(Rect2(0, 0, 3, h), Color(T.AMBER, a))
-	draw_string(T.MONO_BOLD, Vector2(18, 22), Loc.tr("MANIFOLD") if _head else Loc.tr("WORK ORDER"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(T.AMBER, a))
+	draw_string(T.MONO_BOLD, Vector2(18, 22), Loc.translate("MANIFOLD") if _head else Loc.translate("WORK ORDER"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(T.AMBER, a))
 	draw_line(Vector2(122, 18), Vector2(w + 18, 18), Color(T.BRASS, 0.5 * a), 1.0)
 	draw_multiline_string(T.MEDIUM, Vector2(18, 32 + T.MEDIUM.get_ascent(18)), shown, HORIZONTAL_ALIGNMENT_LEFT, w, 18, -1, Color(T.BONE, maxf(a, 0.72)))

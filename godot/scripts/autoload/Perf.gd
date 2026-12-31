@@ -189,7 +189,7 @@ func _adapt(frame_ms: float) -> void:
 		return
 	_sync_auto()
 	if change["action"] == "preset":
-		UI.toast(Loc.tr("Graphics eased to %s to keep play smooth. See Settings > Graphics.") % Loc.tr(Presets.NAMES[controller.preset]), 4.0)
+		UI.toast(Loc.translate("Graphics eased to %s to keep play smooth. See Settings > Graphics.") % Loc.translate(Presets.NAMES[controller.preset]), 4.0)
 
 # ---------------------------------------------------------------- applying
 func _v(key: String):

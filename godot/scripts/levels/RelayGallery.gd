@@ -140,7 +140,7 @@ func refresh() -> void:
 	if open:
 		objective("Walk through to the reservoir.", Vector3(12, 0, 3))
 	else:
-		objective(Loc.tr("Use the hand to throw the three relays (%d/3).") % (int(Game.has("i5_a")) + int(Game.has("i5_b"))), HATCH)
+		objective(Loc.translate("Use the hand to throw the three relays (%d/3).") % (int(Game.has("i5_a")) + int(Game.has("i5_b"))), HATCH)
 
 func intro() -> void:
 	UI.director.play(self, opening())

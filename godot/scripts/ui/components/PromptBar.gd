@@ -29,12 +29,12 @@ func _apply() -> void:
 		if m:
 			_hold = m.get_string(1) != ""
 			_key = m.get_string(2)
-			_label = Loc.tr(m.get_string(3))
+			_label = Loc.translate(m.get_string(3))
 			_fill = m.get_string(5).length() / 16.0
 		else:
 			_hold = false
 			_key = ""
-			_label = Loc.tr(text)
+			_label = Loc.translate(text)
 			_fill = 0.0
 	queue_redraw()
 
@@ -67,7 +67,7 @@ func _draw() -> void:
 	draw_rect(plate, Color(T.BRASS, 0.55 * _k), false, 1.0)
 	var x := 18.0
 	if _hold:
-		draw_string(T.MONO, Vector2(x, 31), Loc.tr("HOLD"), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(T.AMBER, _k))
+		draw_string(T.MONO, Vector2(x, 31), Loc.translate("HOLD"), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(T.AMBER, _k))
 		x += hw
 	if _key != "":
 		var cap := Rect2(x, 9, kw, 33)

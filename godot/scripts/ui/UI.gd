@@ -204,7 +204,7 @@ func _show_line(line: Array) -> void:
 	_sub_label.add_theme_font_size_override("bold_font_size", size)
 	var accent: Color = T.SPEAKERS.get(who, T.BONE)
 	# Display text follows the optional Arabic layer; voice lookup below keeps the English line.
-	var shown := Loc.tr(text)
+	var shown := Loc.translate(text)
 	var prefix := ""
 	if who != "" and Settings.get_v("speaker_names"):
 		prefix = "[color=#%s][b]%s[/b][/color]  " % [accent.to_html(false), Loc.speaker_name(who).to_upper()]
@@ -238,14 +238,14 @@ func _show_line(line: Array) -> void:
 
 # ---------------------------------------------------------------- HUD messages
 func toast(text: String, time := 3.5) -> void:
-	_toast.post(Loc.tr(text), time)
+	_toast.post(Loc.translate(text), time)
 
 func title_card(text: String, code := "") -> void:
 	transition.play(text, code)
 
 func caption(text: String) -> void:
 	if Settings.get_v("sound_captions"):
-		_caption.text = "[ %s ]" % Loc.tr(text)
+		_caption.text = "[ %s ]" % Loc.translate(text)
 		_caption_time = 2.5
 
 func prompt(text: String) -> void:
@@ -363,7 +363,7 @@ func _fit_modal(panel: Control) -> void:
 func header(parent: Node, title: String, code := "") -> void:
 	var row := HBoxContainer.new()
 	parent.add_child(row)
-	var head := T.label(row, Loc.tr(title).to_upper(), T.DISPLAY, 40, T.BONE)
+	var head := T.label(row, Loc.translate(title).to_upper(), T.DISPLAY, 40, T.BONE)
 	head.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if code != "":
@@ -398,7 +398,7 @@ func close_all() -> void:
 
 func button(box: Node, text: String, cb: Callable, focus := false, variation := "") -> Button:
 	var b := FxButton.new()
-	b.text = Loc.tr(text)
+	b.text = Loc.translate(text)
 	b.theme_type_variation = variation
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.pressed.connect(func():
@@ -415,7 +415,7 @@ func grab_later(c: Control) -> void:
 			c.grab_focus()).call_deferred()
 
 func text_line(box: Node, text: String, size := 19, color := BONE, font: Font = T.BODY) -> Label:
-	return T.wrapped(box, Loc.tr(text), font, size, color, 320.0)
+	return T.wrapped(box, Loc.translate(text), font, size, color, 320.0)
 
 ## Simple choice dialog. options: Array of [label, Callable].
 func choice(title: String, body: String, options: Array, width := 720, code := "") -> void:

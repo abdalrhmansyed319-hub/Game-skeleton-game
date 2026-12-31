@@ -427,7 +427,7 @@ func auto_lamps(spacing := 7.5) -> void:
 
 func sign_at(p: Vector3, text: String, color := Color("ffc52f"), size := 40, billboard := true) -> Label3D:
 	var l := Label3D.new()
-	l.text = Loc.tr(text)
+	l.text = Loc.translate(text)
 	l.font = preload("res://theme/fonts/heading.tres")
 	l.modulate = color
 	l.font_size = size
@@ -512,7 +512,7 @@ func valve(iid: String, p_name: String, label: String, cb: Callable, cond := Cal
 	var tag := sign_at(n.position + Vector3(0, 1.75, 0) + n.basis * Vector3(0, 0, -0.15), label, Color("ffc52f"), 34)
 	n.set_meta("wheel", wheel)
 	n.set_meta("tag", tag)
-	interact(iid, n.position + n.basis * Vector3(0, 0, -0.4), Loc.tr("Turn valve %s") % Loc.tr(label.split("\n")[0]), func():
+	interact(iid, n.position + n.basis * Vector3(0, 0, -0.4), Loc.translate("Turn valve %s") % Loc.translate(label.split("\n")[0]), func():
 		Sfx.play("valve")
 		Game.make_noise(n.global_position, 9.0)
 		create_tween().tween_property(wheel, "rotation:z", wheel.rotation.z + TAU, 0.8)
@@ -564,10 +564,10 @@ func collectible(cid: String, p_name: String) -> void:
 	interact("item_" + cid, n.position, "Pick up " + item[1], func():
 		Game.collect(cid)
 		Sfx.play("pickup")
-		UI.toast(Loc.tr("Keepsake %d of %d in this district.") % Game.district_keepsakes(Game.COLLECTIBLES[cid][0]))
+		UI.toast(Loc.translate("Keepsake %d of %d in this district.") % Game.district_keepsakes(Game.COLLECTIBLES[cid][0]))
 		collect_nodes.erase(cid)
 		n.queue_free()
-		UI.toast(Loc.tr("Found: %s  (%d/18)") % [Loc.tr(item[1]), Game.collectibles.size()])
+		UI.toast(Loc.translate("Found: %s  (%d/18)") % [Loc.translate(item[1]), Game.collectibles.size()])
 		UI.say([["", item[2]], ["", item[3]]]), {"cond": func(): return not cid in Game.collectibles})
 
 func _collectible_model(n: Node3D, cid: String) -> void:
@@ -602,7 +602,7 @@ func tape(p_name: String) -> void:
 			Sfx.play("pickup")
 			n.queue_free()
 		else:
-			UI.toast(Loc.tr("%d rolls is the limit. Union rules.") % Game.max_tape()), {"cond": func(): return not Game.has(flag)})
+			UI.toast(Loc.translate("%d rolls is the limit. Union rules.") % Game.max_tape()), {"cond": func(): return not Game.has(flag)})
 
 func can_pickup(p_name: String) -> void:
 	var n := M.node(self, pos(p_name, 0.12))

@@ -85,14 +85,14 @@ func _ready() -> void:
 	tape.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	tape.draw.connect(func(): T.hazard(tape, Rect2(0, 0, 44, 9)))
 	head.add_child(tape)
-	_head_label = T.label(head, Loc.tr("BRINDLEWICK MUNICIPAL WATERWORKS  ·  NIGHT MAINTENANCE"), T.MONO, 14, T.AMBER)
+	_head_label = T.label(head, Loc.translate("BRINDLEWICK MUNICIPAL WATERWORKS  ·  NIGHT MAINTENANCE"), T.MONO, 14, T.AMBER)
 	_logo_box = Control.new()
 	_logo_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_col.add_child(_logo_box)
 	_logo = LogoMark.new()
 	_logo.size = LOGO
 	_logo_box.add_child(_logo)
-	_tag_label = T.label(_col, Loc.tr("Nothing troubles us for long."), T.TYPE, 18, T.MUTED)
+	_tag_label = T.label(_col, Loc.translate("Nothing troubles us for long."), T.TYPE, 18, T.MUTED)
 	var gap := Control.new()
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_col.add_child(gap)
@@ -132,20 +132,20 @@ func _ready() -> void:
 
 ## Re-renders every title string in the active language (nav buttons keep their callbacks).
 func _refresh_language() -> void:
-	_head_label.text = Loc.tr("BRINDLEWICK MUNICIPAL WATERWORKS  ·  NIGHT MAINTENANCE")
-	_tag_label.text = Loc.tr("Nothing troubles us for long.")
+	_head_label.text = Loc.translate("BRINDLEWICK MUNICIPAL WATERWORKS  ·  NIGHT MAINTENANCE")
+	_tag_label.text = Loc.translate("Nothing troubles us for long.")
 	for i in _nav.size():
-		_nav[i].text = Loc.tr(_nav_raw[i])
+		_nav[i].text = Loc.translate(_nav_raw[i])
 	if _record_label:
-		_record_label.text = Loc.tr("SHIFT ON RECORD")
+		_record_label.text = Loc.translate("SHIFT ON RECORD")
 	if _chapter_label:
-		_chapter_label.text = Loc.tr(Game.LEVEL_NAMES.get(_corner_level_id, "?"))
+		_chapter_label.text = Loc.translate(Game.LEVEL_NAMES.get(_corner_level_id, "?"))
 	if _counts_label:
-		_counts_label.text = Loc.tr("%s  ·  %d/18 found") % [Loc.tr(["Story", "Standard", "Night Shift"][clampi(_corner_diff, 0, 2)]), _corner_count]
+		_counts_label.text = Loc.translate("%s  ·  %d/18 found") % [Loc.translate(["Story", "Standard", "Night Shift"][clampi(_corner_diff, 0, 2)]), _corner_count]
 	if _logged_label and _corner_logged != "":
-		_logged_label.text = Loc.tr("Logged ") + _corner_logged
+		_logged_label.text = Loc.translate("Logged ") + _corner_logged
 	if _build_label:
-		_build_label.text = Loc.tr("BUILD %s  ·  PUMP HALL CAMERA 3") % ProjectSettings.get_setting("application/config/version")
+		_build_label.text = Loc.translate("BUILD %s  ·  PUMP HALL CAMERA 3") % ProjectSettings.get_setting("application/config/version")
 
 ## Scale the lock-up to the viewport, centre it horizontally and grow the type with it.
 ## The width-derived scale can make the stacked column taller than the window (logo
@@ -228,22 +228,22 @@ func _corner(saved: bool) -> Control:
 		card.add_child(v)
 		var top := HBoxContainer.new()
 		v.add_child(top)
-		var h := _clabel(top, Loc.tr("SHIFT ON RECORD"), T.MONO_BOLD, 13, T.PAPER_MUTED)
+		var h := _clabel(top, Loc.translate("SHIFT ON RECORD"), T.MONO_BOLD, 13, T.PAPER_MUTED)
 		_record_label = h
 		h.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		Stamp.make(top, "OPEN", T.STAMP_TEAL, -0.08, 14)
 		_corner_level_id = str(d.get("level_id", ""))
-		var chapter_name := T.wrapped(v, Loc.tr(Game.LEVEL_NAMES.get(_corner_level_id, "?")), T.TYPE_BOLD, 18, T.PAPER_INK)
+		var chapter_name := T.wrapped(v, Loc.translate(Game.LEVEL_NAMES.get(_corner_level_id, "?")), T.TYPE_BOLD, 18, T.PAPER_INK)
 		_chapter_label = chapter_name
 		_corner_labels.append(chapter_name)
 		_corner_sizes.append(18)
 		_corner_diff = int(d.get("difficulty", 1))
 		_corner_count = d.get("collectibles", []).size()
-		_counts_label = _clabel(v, Loc.tr("%s  ·  %d/18 found") % [Loc.tr(["Story", "Standard", "Night Shift"][clampi(_corner_diff, 0, 2)]), _corner_count], T.TYPE, 15, T.PAPER_INK)
+		_counts_label = _clabel(v, Loc.translate("%s  ·  %d/18 found") % [Loc.translate(["Story", "Standard", "Night Shift"][clampi(_corner_diff, 0, 2)]), _corner_count], T.TYPE, 15, T.PAPER_INK)
 		if d.has("saved_at"):
 			_corner_logged = str(d["saved_at"]).left(16)
-			_logged_label = _clabel(v, Loc.tr("Logged ") + _corner_logged, T.TYPE, 14, T.PAPER_MUTED)
-	var build := _clabel(box, Loc.tr("BUILD %s  ·  PUMP HALL CAMERA 3") % ProjectSettings.get_setting("application/config/version"), T.MONO, 12, T.MUTED)
+			_logged_label = _clabel(v, Loc.translate("Logged ") + _corner_logged, T.TYPE, 14, T.PAPER_MUTED)
+	var build := _clabel(box, Loc.translate("BUILD %s  ·  PUMP HALL CAMERA 3") % ProjectSettings.get_setting("application/config/version"), T.MONO, 12, T.MUTED)
 	_build_label = build
 	build.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	return box
