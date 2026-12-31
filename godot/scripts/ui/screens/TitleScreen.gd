@@ -116,9 +116,23 @@ func _ready() -> void:
 	_fit()
 
 ## Scale the lock-up to the viewport, centre it horizontally and grow the type with it.
+## The width-derived scale can make the stacked column taller than the window (logo
+## plus nav at grown font sizes), so measure the column and shrink until it fits —
+## Quit must never fall off the bottom.
 func _fit() -> void:
 	var s := size
+	if s.x <= 0.0 or s.y <= 0.0:
+		return
 	var k := clampf(minf(s.x / DESIGN.x, s.y / DESIGN.y), MIN_K, MAX_K)
+	for attempt in 3:
+		_apply_scale(s, k)
+		var total := _col.get_combined_minimum_size().y
+		var avail := s.y - 74.0 * k
+		if total <= avail:
+			break
+		k = maxf(k * avail / total, MIN_K)
+
+func _apply_scale(s: Vector2, k: float) -> void:
 
 	# Centre the column and give it a width proportional to the scale.
 	var content_w := COL_W * k
