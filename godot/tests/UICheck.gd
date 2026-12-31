@@ -388,6 +388,15 @@ func _run() -> void:
 		guard += 1
 	var end_t = intro.get("_t") if is_instance_valid(intro) else -1.0
 	check(not is_instance_valid(intro) or not intro.is_inside_tree(), "intro frees itself at the end (t=%s)" % end_t)
+	# Failsafe: Main frees a stalled intro instead of leaving the screen black.
+	var stalled = load("res://addons/jamami_intro/jamami_intro.tscn").instantiate()
+	main.add_child(stalled)
+	main.set("_intro", stalled)
+	main.set("_intro_start_ms", Time.get_ticks_msec() - 20000)
+	main._process(0.016)
+	await frames(2)
+	check(not is_instance_valid(stalled), "main frees a stalled intro")
+	main.set("_intro", null)
 	finish()
 
 ## Every visible control outside a scroll area must be on screen.

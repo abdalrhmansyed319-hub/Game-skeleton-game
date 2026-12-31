@@ -94,8 +94,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if _done:
 		return
-	# Clamp so a loading hitch on the first frame can't skip the opening.
-	_t += minf(delta, 0.05)
+	# Clamp so a loading hitch on the first frame can't skip the opening, but
+	# keep it generous: on a slow machine (very low fps while shaders compile)
+	# a tight clamp makes the intro crawl and sit on its black fade-out tail.
+	_t += minf(delta, 0.25)
 	_canvas.queue_redraw()
 	if _t >= LENGTH:
 		_finish()
