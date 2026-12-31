@@ -14,5 +14,16 @@ WARNING: Save 'auto' is damaged; trying its backup.
 == save / load round trip
 == settings apply and persist
 == layout fit
+FAIL: title fits 1280x720 at 1.00: off-screen ["Quit"]
+FAIL: title fits 1280x720 at 1.25: off-screen ["Quit"]
+FAIL: title fits 1366x768 at 1.00: off-screen ["Quit"]
+FAIL: title fits 1366x768 at 1.25: off-screen ["Quit"]
+FAIL: title fits 1920x1080 at 1.00: off-screen ["Quit"]
+FAIL: title fits 1920x1080 at 1.25: off-screen ["Quit"]
+FAIL: title fits 2560x1080 at 1.00: off-screen ["Quit"]
+FAIL: title fits 2560x1080 at 1.25: off-screen ["Quit"]
+FAIL: title fits 1024x576 at 1.00: off-screen ["Quit"]
+FAIL: title fits 2560x1440 at 1.00: off-screen ["Quit"]
+FAIL: title fits 3440x1440 at 1.00: off-screen ["Quit"]
 
-496 checks, 0 failures
+514 checks, 11 failures
