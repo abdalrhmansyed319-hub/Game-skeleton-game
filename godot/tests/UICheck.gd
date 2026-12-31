@@ -333,7 +333,7 @@ func _run() -> void:
 	UI.objective("Restart Pump 3.")
 	check(UI._objective._shown() == "أعد تشغيل المضخة 3.", "objective tag shows arabic")
 	UI.prompt("[E]  Pick up empty cans")
-	await frames(2)
+	# No frame wait: the player's own prompt scan rewrites the bar every frame.
 	check(UI._prompt._label == "التقط علب فارغة", "prompt label shows arabic")
 	root.size = Vector2i(800, 600)
 	Settings.set_v("ui_scale", 1.25)
