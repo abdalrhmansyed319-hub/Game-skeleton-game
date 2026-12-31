@@ -55,7 +55,7 @@ var values := {
 	"high_quality": true,
 	"fog": true, "ssao": true, "ssr": true, "msaa": 1, "render_scale": 1.0, "shadow_size": 4096,
 	"vsync": true, "resolution": "1600 × 900", "sfx": 1.0, "voice": 1.0, "ui_scale": 1.0,
-	"high_contrast": false, "reduce_motion": false, "flash_strength": 1.0,
+	"high_contrast": false, "reduce_motion": false, "flash_strength": 1.0, "arabic": false,
 	"gfx_mode": "auto", "shadow_quality": 3, "texture_quality": 2, "fxaa": false, "ssil": false,
 	"water_lite": false, "effects": 2, "vsync_mode": 1, "fps_limit": 0, "show_fps": false,
 	"auto_preset": -1, "auto_scale": 1.0, "auto_device": "",
