@@ -1,0 +1,403 @@
+WorkerThreadPool: 4 threads, 1 max low-priority.
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+JoypadLinux: udev enabled and loaded successfully.
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+Loading resource: res://default_bus_layout.tres
+CORE API HASH: 4052744068
+EDITOR API HASH: 910296392
+Loading resource: res://scripts/autoload/Settings.gd
+Loading resource: res://shaders/surface.gdshader
+Loading resource: res://shaders/water.gdshader
+Loading resource: res://shaders/water_lite.gdshader
+Loading resource: res://theme/fonts/body.tres
+Loading resource: res://assets/fonts/Barlow-Regular.ttf
+Loading resource: res://.godot/imported/Barlow-Regular.ttf-4947ec51e7ce32d734834c11898a6931.fontdata
+Loading resource: res://assets/fonts/IBMPlexSansArabic-Regular.ttf
+Loading resource: res://.godot/imported/IBMPlexSansArabic-Regular.ttf-4fae1e38998d495edd2af3179f3ce1d6.fontdata
+Loading resource: res://theme/fonts/mono.tres
+Loading resource: res://assets/fonts/IBMPlexMono-Regular.ttf
+Loading resource: res://.godot/imported/IBMPlexMono-Regular.ttf-9776dfbf2ebf317ab969c1c02b95a7b0.fontdata
+Loading resource: res://theme/fonts/medium.tres
+Loading resource: res://assets/fonts/Barlow-Medium.ttf
+Loading resource: res://.godot/imported/Barlow-Medium.ttf-f8e32e17618c23ddf9afe4345a314e3b.fontdata
+Loading resource: res://theme/fonts/heading.tres
+Loading resource: res://assets/fonts/BigShoulders.ttf
+Loading resource: res://.godot/imported/BigShoulders.ttf-c139fb7ea7a73489f6a997d088e70b44.fontdata
+Loading resource: res://theme/fonts/display.tres
+Loading resource: res://assets/fonts/BigShouldersStencil.ttf
+Loading resource: res://.godot/imported/BigShouldersStencil.ttf-759b01cbc2bbd7ba25ac879761db34ed.fontdata
+Loading resource: res://theme/fonts/strong.tres
+Loading resource: res://assets/fonts/Barlow-SemiBold.ttf
+Loading resource: res://.godot/imported/Barlow-SemiBold.ttf-ffc1670babb729243472f3abaa74e35c.fontdata
+Loading resource: res://theme/fonts/mono_bold.tres
+Loading resource: res://assets/fonts/IBMPlexMono-SemiBold.ttf
+Loading resource: res://.godot/imported/IBMPlexMono-SemiBold.ttf-dff443716c5210cfa552bad029e93fe8.fontdata
+Loading resource: res://theme/fonts/type.tres
+Loading resource: res://assets/fonts/CourierPrime-Regular.ttf
+Loading resource: res://.godot/imported/CourierPrime-Regular.ttf-54402e9929ac5857dac75d764efd223b.fontdata
+Loading resource: res://theme/fonts/type_bold.tres
+Loading resource: res://assets/fonts/CourierPrime-Bold.ttf
+Loading resource: res://.godot/imported/CourierPrime-Bold.ttf-976e7168a9bd68d3075217c154f4000e.fontdata
+Loading resource: res://theme/fonts/hand.tres
+Loading resource: res://assets/fonts/Caveat.ttf
+Loading resource: res://.godot/imported/Caveat.ttf-3cbd2c23f57c75d34d02577b2dbcb96f.fontdata
+Loading resource: res://assets/ui/paper.png
+Loading resource: res://.godot/imported/paper.png-8beeee969a8017bf6a98bd3b4ab7f253.ctex
+Loading resource: res://assets/ui/enamel.png
+Loading resource: res://.godot/imported/enamel.png-6fe0390077bb6a8cd97b53290c7b27a4.ctex
+Loaded system CA certificates
+Loading resource: res://tests/Combat.tscn
+Loading resource: res://tests/Combat.gd
+Loading resource: res://assets/audio/step_tile.ogg
+Loading resource: res://.godot/imported/step_tile.ogg-7c0ab96d8129878798afc5f56b1d4a86.oggvorbisstr
+Loading resource: res://assets/audio/step_metal.ogg
+Loading resource: res://.godot/imported/step_metal.ogg-9cb6c8029b3abfbfc65d33d54686fda4.oggvorbisstr
+Loading resource: res://assets/audio/step_water.ogg
+Loading resource: res://.godot/imported/step_water.ogg-6682aab8c2d1b3a22f2b3d49c0d976e5.oggvorbisstr
+Loading resource: res://assets/audio/bones.ogg
+Loading resource: res://.godot/imported/bones.ogg-86a0c90e1ebe103eb64db9e903a10359.oggvorbisstr
+Loading resource: res://assets/audio/clank.ogg
+Loading resource: res://.godot/imported/clank.ogg-76767968ef4511e15f4fcda81f480bf8.oggvorbisstr
+Loading resource: res://assets/audio/valve.ogg
+Loading resource: res://.godot/imported/valve.ogg-6f641aae1445e738e4622dbdaa7da1a9.oggvorbisstr
+Loading resource: res://assets/audio/gate.ogg
+Loading resource: res://.godot/imported/gate.ogg-584476ee33837ea52f4ef036ead254be.oggvorbisstr
+Loading resource: res://assets/audio/steam.ogg
+Loading resource: res://.godot/imported/steam.ogg-baf0b8950fb80612f445c0465ebff2ac.oggvorbisstr
+Loading resource: res://assets/audio/spray.ogg
+Loading resource: res://.godot/imported/spray.ogg-835f3c9db5082ca1d9f4fd01aa3bd387.oggvorbisstr
+Loading resource: res://assets/audio/pickup.ogg
+Loading resource: res://.godot/imported/pickup.ogg-7d076eeb4464215b52c8022c8eeda7b4.oggvorbisstr
+Loading resource: res://assets/audio/ui.ogg
+Loading resource: res://.godot/imported/ui.ogg-336774ed639508cb33892cb43056b9ea.oggvorbisstr
+Loading resource: res://assets/audio/solve.ogg
+Loading resource: res://.godot/imported/solve.ogg-187337cd7608ad2d42d8197e51366bac.oggvorbisstr
+Loading resource: res://assets/audio/wrong.ogg
+Loading resource: res://.godot/imported/wrong.ogg-24a8a8f0a2c16f580281f21d5942a590.oggvorbisstr
+Loading resource: res://assets/audio/hit.ogg
+Loading resource: res://.godot/imported/hit.ogg-f5af0fa4fe598f6d1626307de0257688.oggvorbisstr
+Loading resource: res://assets/audio/squeak.ogg
+Loading resource: res://.godot/imported/squeak.ogg-d7e13ddbae821dedd4adb57b98b1de51.oggvorbisstr
+Loading resource: res://assets/audio/clicks.ogg
+Loading resource: res://.godot/imported/clicks.ogg-4de307648a54a4f3bd0af9e699d047a2.oggvorbisstr
+Loading resource: res://assets/audio/drag.ogg
+Loading resource: res://.godot/imported/drag.ogg-4328b6e3086d7a0e35c52316884ae5e1.oggvorbisstr
+Loading resource: res://assets/audio/phone.ogg
+Loading resource: res://.godot/imported/phone.ogg-562676e2a279f10a48bb5cedbe1e2471.oggvorbisstr
+Loading resource: res://assets/audio/whisper.ogg
+Loading resource: res://.godot/imported/whisper.ogg-cdad682337514e175c5309b62c314889.oggvorbisstr
+Loading resource: res://assets/audio/surge.ogg
+Loading resource: res://.godot/imported/surge.ogg-3784d1832a4d8aa8c2cb696efba5f1e0.oggvorbisstr
+Loading resource: res://assets/audio/radio.ogg
+Loading resource: res://.godot/imported/radio.ogg-fb4240cab1a4f23fdc95b0ef955ffb4b.oggvorbisstr
+Loading resource: res://assets/audio/knock.ogg
+Loading resource: res://.godot/imported/knock.ogg-2b700baf1c046740af82744f59eb3708.oggvorbisstr
+Loading resource: res://assets/audio/groan.ogg
+Loading resource: res://.godot/imported/groan.ogg-fa18b7648e804417c40750e22a3d27fb.oggvorbisstr
+Loading resource: res://assets/audio/drip_0.ogg
+Loading resource: res://.godot/imported/drip_0.ogg-381011f9d094a7dec43dbd9a3acc594e.oggvorbisstr
+Loading resource: res://assets/audio/drip_1.ogg
+Loading resource: res://.godot/imported/drip_1.ogg-d3e82ceb125f198b967b6f04b0a985bf.oggvorbisstr
+Loading resource: res://assets/audio/drip_2.ogg
+Loading resource: res://.godot/imported/drip_2.ogg-ddc26885659da464b57135f9c9454703.oggvorbisstr
+Loading resource: res://assets/audio/step_tile_1.ogg
+Loading resource: res://.godot/imported/step_tile_1.ogg-08911af3ca6e20dbadbfce97bb31481d.oggvorbisstr
+Loading resource: res://assets/audio/step_tile_2.ogg
+Loading resource: res://.godot/imported/step_tile_2.ogg-0a469e8d04d2e2adf5824ef4849d15b2.oggvorbisstr
+Loading resource: res://assets/audio/step_metal_1.ogg
+Loading resource: res://.godot/imported/step_metal_1.ogg-1957607fc5d69edb6e273f0499323020.oggvorbisstr
+Loading resource: res://assets/audio/step_metal_2.ogg
+Loading resource: res://.godot/imported/step_metal_2.ogg-69e01d9fabc2a8c21ef8b225bcc1f2a5.oggvorbisstr
+Loading resource: res://assets/audio/step_water_1.ogg
+Loading resource: res://.godot/imported/step_water_1.ogg-a2b9cec52a9c162a90c5a665383c989c.oggvorbisstr
+Loading resource: res://assets/audio/step_water_2.ogg
+Loading resource: res://.godot/imported/step_water_2.ogg-316581bf569c9dc1d241159ea8b7f6fd.oggvorbisstr
+Loading resource: res://assets/audio/bones_1.ogg
+Loading resource: res://.godot/imported/bones_1.ogg-5181ce8aa94b2c01a4f938c34e82c562.oggvorbisstr
+Loading resource: res://assets/audio/bones_2.ogg
+Loading resource: res://.godot/imported/bones_2.ogg-c024e056b31684867188541df6efb0d8.oggvorbisstr
+Loading resource: res://assets/audio/mood_threat.ogg
+Loading resource: res://.godot/imported/mood_threat.ogg-5cba026d1b03d4183917a2d273062b79.oggvorbisstr
+Loading resource: res://assets/audio/mood_safe.ogg
+Loading resource: res://.godot/imported/mood_safe.ogg-979809fcda78cbb99afd1cef9de230f3.oggvorbisstr
+Loading resource: res://assets/audio/flood.ogg
+Loading resource: res://.godot/imported/flood.ogg-9dd64cc308f3371cac74ee37d4c14b51.oggvorbisstr
+Loading resource: res://assets/audio/splash.ogg
+Loading resource: res://.godot/imported/splash.ogg-e8169790529de815926739a36ba8c90e.oggvorbisstr
+Loading resource: res://assets/audio/creak.ogg
+Loading resource: res://.godot/imported/creak.ogg-364a4d6361a92818fac834f5bf782ee4.oggvorbisstr
+Loading resource: res://assets/audio/stamp.ogg
+Loading resource: res://.godot/imported/stamp.ogg-2b3a6262db2c475dc52be37e984034fa.oggvorbisstr
+Loading resource: res://assets/audio/sluice.ogg
+Loading resource: res://.godot/imported/sluice.ogg-3e9c95af1119d10da88901909b5f6601.oggvorbisstr
+Loading resource: res://assets/audio/bell.ogg
+Loading resource: res://.godot/imported/bell.ogg-a0c6a282d0e4a56cbefd234aa5c29dbb.oggvorbisstr
+Loading resource: res://assets/audio/whoosh.ogg
+Loading resource: res://.godot/imported/whoosh.ogg-33eb36912a6399f646a169041f1b757e.oggvorbisstr
+Loading resource: res://assets/audio/parry.ogg
+Loading resource: res://.godot/imported/parry.ogg-814dac802087c36a6e8d968f3b6291a6.oggvorbisstr
+Loading resource: res://assets/audio/scuff.ogg
+Loading resource: res://.godot/imported/scuff.ogg-8dedccaa4ed61c004283aa69eb01b259.oggvorbisstr
+Loading resource: res://assets/audio/choir_inhale.ogg
+Loading resource: res://.godot/imported/choir_inhale.ogg-f4fdb42e2d6dd5036b2e899b34870756.oggvorbisstr
+Loading resource: res://assets/audio/choir_shout.ogg
+Loading resource: res://.godot/imported/choir_shout.ogg-8582a470bf1d2ee10def77089db64f28.oggvorbisstr
+Loading resource: res://assets/audio/bell_slam.ogg
+Loading resource: res://.godot/imported/bell_slam.ogg-a5021a0ca34ac18459f2b8f2ae6157b4.oggvorbisstr
+Loading resource: res://assets/audio/amb_prologue.ogg
+Loading resource: res://.godot/imported/amb_prologue.ogg-609ac0553617a5dbf3abd28846090171.oggvorbisstr
+Loading resource: res://assets/audio/amb_ch1.ogg
+Loading resource: res://.godot/imported/amb_ch1.ogg-debfc89a79b9500e02ca9b5f963f55bd.oggvorbisstr
+Loading resource: res://assets/audio/amb_ch2.ogg
+Loading resource: res://.godot/imported/amb_ch2.ogg-ac73f70657a3468259b922db10d97d11.oggvorbisstr
+Loading resource: res://assets/audio/amb_ch3.ogg
+Loading resource: res://.godot/imported/amb_ch3.ogg-957df4692540981ed56927a87fb684eb.oggvorbisstr
+Loading resource: res://assets/audio/amb_ch4.ogg
+Loading resource: res://.godot/imported/amb_ch4.ogg-6d9c4eaa86a7c16c005bc93725cb0528.oggvorbisstr
+Loading resource: res://assets/audio/amb_ch5.ogg
+Loading resource: res://.godot/imported/amb_ch5.ogg-2e2ac328fcbbdc0c441b1f8134215203.oggvorbisstr
+Loading resource: res://assets/audio/amb_ch6.ogg
+Loading resource: res://.godot/imported/amb_ch6.ogg-6234048d3a45379df1e6477c07cdf253.oggvorbisstr
+Loading resource: res://theme/lsb_theme.tres
+Loading resource: res://assets/ui/switch_on.svg
+Loading resource: res://.godot/imported/switch_on.svg-ce2360b4e1a23215e3302709e2a0573c.ctex
+Loading resource: res://assets/ui/switch_off.svg
+Loading resource: res://.godot/imported/switch_off.svg-c9acfe9928836908f26cb7173ec04f17.ctex
+Loading resource: res://assets/ui/knob.svg
+Loading resource: res://.godot/imported/knob.svg-b086980b97dbf29bc0bb867970ef20ad.ctex
+Loading resource: res://assets/ui/knob_hi.svg
+Loading resource: res://.godot/imported/knob_hi.svg-3823db310e545195e2a3e102f02bb3cc.ctex
+Loading resource: res://assets/ui/arrow.svg
+Loading resource: res://.godot/imported/arrow.svg-a3ea65a6d0d0e8ace9d593e7c870f64a.ctex
+Loading resource: res://assets/ui/radio_on.svg
+Loading resource: res://.godot/imported/radio_on.svg-096116df30c98c81fdb2a54356f33808.ctex
+Loading resource: res://assets/ui/radio_off.svg
+Loading resource: res://.godot/imported/radio_off.svg-d6b4e2f3e3e30185d8cf3d08f4fa8302.ctex
+Loading resource: res://scripts/Main.gd
+Loading resource: res://addons/jamami_intro/jamami_intro.tscn
+Loading resource: res://addons/jamami_intro/jamami_intro.gd
+Loading resource: res://addons/jamami_intro/intro.ogg
+Loading resource: res://.godot/imported/intro.ogg-13664cd9dd47871db325319de8491d0e.oggvorbisstr
+Loading resource: res://scripts/levels/Backdrop.gd
+Loading resource: res://assets/models/kit.glb
+Loading resource: res://.godot/imported/kit.glb-62cf3e933d851068f8af302622345e71.scn
+Loading resource: res://assets/textures/wear.png
+Loading resource: res://.godot/imported/wear.png-776cadc068de75fc652608038ea48713.ctex
+Loading resource: res://assets/textures/metal_n.png
+Loading resource: res://.godot/imported/metal_n.png-334bd96c188fdd8761de003e2210f3c6.ctex
+Loading resource: res://assets/textures/cloth_n.png
+Loading resource: res://.godot/imported/cloth_n.png-8318f36ae2768d8e3ba687405c637af1.ctex
+Loading resource: res://assets/textures/water_n.png
+Loading resource: res://.godot/imported/water_n.png-0b3104d5bce2f5e73b53833e27a27ae7.ctex
+Loading resource: res://assets/textures/block_d.png
+Loading resource: res://.godot/imported/block_d.png-f49b508fec4ed35daca6a11ad01d82d0.ctex
+Loading resource: res://assets/textures/block_n.png
+Loading resource: res://.godot/imported/block_n.png-ca57a9763975ec2bc2a1ac2bd55ebf10.ctex
+Loading resource: res://assets/textures/grime.png
+Loading resource: res://.godot/imported/grime.png-e34d04297189994a2c115dc0bfd7ac09.ctex
+Loading resource: res://assets/textures/tile_d.png
+Loading resource: res://.godot/imported/tile_d.png-87bdbd8ac2e8410f57b6a48684c3c986.ctex
+Loading resource: res://assets/textures/tile_n.png
+Loading resource: res://.godot/imported/tile_n.png-f80f1907eb33cb5c15d84af08761d81f.ctex
+Loading resource: res://assets/textures/brick_d.png
+Loading resource: res://.godot/imported/brick_d.png-3f1a73243d9cf0228cf74c892cdd3cef.ctex
+Loading resource: res://assets/textures/brick_n.png
+Loading resource: res://.godot/imported/brick_n.png-b687e4ac533775c8548ecc365aa1c12d.ctex
+Loading resource: res://assets/textures/flag_d.png
+Loading resource: res://.godot/imported/flag_d.png-f17dacdd7d36c4417e42fd0d90e58af3.ctex
+Loading resource: res://assets/textures/flag_n.png
+Loading resource: res://.godot/imported/flag_n.png-a2283658489f3f7747e8cdcd9132194e.ctex
+Loading resource: res://assets/models/morrow.glb
+Loading resource: res://.godot/imported/morrow.glb-2f036207963ec8bc4615ef9d00877b42.scn
+Loading resource: res://assets/models/pip.glb
+Loading resource: res://.godot/imported/pip.glb-3dffd8022b52a7d61d616c72755dd179.scn
+== perception and memory
+Loading resource: res://scripts/levels/Ch2.gd
+Loading resource: res://assets/models/morrow.glb
+Loading resource: res://.godot/imported/morrow.glb-2f036207963ec8bc4615ef9d00877b42.scn
+Loading resource: res://assets/textures/plank_d.png
+Loading resource: res://.godot/imported/plank_d.png-b8b4517cfd5d1d465564fc9696164afc.ctex
+Loading resource: res://assets/textures/plank_n.png
+Loading resource: res://.godot/imported/plank_n.png-fea3811a0ff3e30d33a35421a1e93c61.ctex
+Loading resource: res://assets/models/pip.glb
+Loading resource: res://.godot/imported/pip.glb-3dffd8022b52a7d61d616c72755dd179.scn
+Loading resource: res://assets/models/dot.glb
+Loading resource: res://.godot/imported/dot.glb-6f5018e4365e0fcfb72211ba1f15252a.scn
+Loading resource: res://assets/models/ragpicker.glb
+Loading resource: res://.godot/imported/ragpicker.glb-e08f827b83c894a986dbce1c3b85dc61.scn
+== attacks, guard, parry, dodge
+Loading resource: res://assets/models/morrow.glb
+Loading resource: res://.godot/imported/morrow.glb-2f036207963ec8bc4615ef9d00877b42.scn
+Loading resource: res://assets/models/pip.glb
+Loading resource: res://.godot/imported/pip.glb-3dffd8022b52a7d61d616c72755dd179.scn
+Loading resource: res://assets/models/dot.glb
+Loading resource: res://.godot/imported/dot.glb-6f5018e4365e0fcfb72211ba1f15252a.scn
+Loading resource: res://assets/models/ragpicker.glb
+Loading resource: res://.godot/imported/ragpicker.glb-e08f827b83c894a986dbce1c3b85dc61.scn
+== environment
+Loading resource: res://assets/models/morrow.glb
+Loading resource: res://.godot/imported/morrow.glb-2f036207963ec8bc4615ef9d00877b42.scn
+Loading resource: res://assets/models/pip.glb
+Loading resource: res://.godot/imported/pip.glb-3dffd8022b52a7d61d616c72755dd179.scn
+Loading resource: res://assets/models/dot.glb
+Loading resource: res://.godot/imported/dot.glb-6f5018e4365e0fcfb72211ba1f15252a.scn
+Loading resource: res://assets/models/ragpicker.glb
+Loading resource: res://.godot/imported/ragpicker.glb-e08f827b83c894a986dbce1c3b85dc61.scn
+== navigation recovery
+Loading resource: res://assets/models/morrow.glb
+Loading resource: res://.godot/imported/morrow.glb-2f036207963ec8bc4615ef9d00877b42.scn
+Loading resource: res://assets/models/pip.glb
+Loading resource: res://.godot/imported/pip.glb-3dffd8022b52a7d61d616c72755dd179.scn
+Loading resource: res://assets/models/dot.glb
+Loading resource: res://.godot/imported/dot.glb-6f5018e4365e0fcfb72211ba1f15252a.scn
+Loading resource: res://assets/models/ragpicker.glb
+Loading resource: res://.godot/imported/ragpicker.glb-e08f827b83c894a986dbce1c3b85dc61.scn
+== lurker
+Loading resource: res://scripts/levels/Ch3.gd
+Loading resource: res://assets/textures/ceramic_d.png
+Loading resource: res://.godot/imported/ceramic_d.png-7851d91c465512a33b9d854991c70159.ctex
+Loading resource: res://assets/textures/ceramic_n.png
+Loading resource: res://.godot/imported/ceramic_n.png-ba8e6413832da69cd6f802ee1889ffb6.ctex
+Loading resource: res://assets/models/ragpicker.glb
+Loading resource: res://.godot/imported/ragpicker.glb-e08f827b83c894a986dbce1c3b85dc61.scn
+Loading resource: res://assets/models/ragpicker.glb
+Loading resource: res://.godot/imported/ragpicker.glb-e08f827b83c894a986dbce1c3b85dc61.scn
+Loading resource: res://assets/models/ragpicker.glb
+Loading resource: res://.godot/imported/ragpicker.glb-e08f827b83c894a986dbce1c3b85dc61.scn
+Loading resource: res://assets/models/knuckler.glb
+Loading resource: res://.godot/imported/knuckler.glb-d0e9d6fbbff8d8c8bcd012d4f3e86055.scn
+Loading resource: res://assets/models/knuckler.glb
+Loading resource: res://.godot/imported/knuckler.glb-d0e9d6fbbff8d8c8bcd012d4f3e86055.scn
+Loading resource: res://assets/models/morrow.glb
+Loading resource: res://.godot/imported/morrow.glb-2f036207963ec8bc4615ef9d00877b42.scn
+Loading resource: res://assets/models/listener.glb
+Loading resource: res://.godot/imported/listener.glb-6b9add6e2e92e2448e2791ef1b6c15c4.scn
+Loading resource: res://assets/models/ragpicker.glb
+Loading resource: res://.godot/imported/ragpicker.glb-e08f827b83c894a986dbce1c3b85dc61.scn
+Loading resource: res://assets/models/pip.glb
+Loading resource: res://.godot/imported/pip.glb-3dffd8022b52a7d61d616c72755dd179.scn
+Loading resource: res://assets/models/dot.glb
+Loading resource: res://.godot/imported/dot.glb-6f5018e4365e0fcfb72211ba1f15252a.scn
+== boss: rules
+Loading resource: res://scripts/levels/BellChamber.gd
+Loading resource: res://assets/models/choir.glb
+Loading resource: res://.godot/imported/choir.glb-eeabfad40a4bec6e78816576e94a2432.scn
+Loading resource: res://assets/models/morrow.glb
+Loading resource: res://.godot/imported/morrow.glb-2f036207963ec8bc4615ef9d00877b42.scn
+== boss: phases, lures and saves
+Loading resource: res://assets/models/choir.glb
+Loading resource: res://.godot/imported/choir.glb-eeabfad40a4bec6e78816576e94a2432.scn
+Loading resource: res://assets/models/morrow.glb
+Loading resource: res://.godot/imported/morrow.glb-2f036207963ec8bc4615ef9d00877b42.scn
+Loading resource: res://assets/models/choir.glb
+Loading resource: res://.godot/imported/choir.glb-eeabfad40a4bec6e78816576e94a2432.scn
+Loading resource: res://assets/models/morrow.glb
+Loading resource: res://.godot/imported/morrow.glb-2f036207963ec8bc4615ef9d00877b42.scn
+Loading resource: res://assets/models/choir.glb
+Loading resource: res://.godot/imported/choir.glb-eeabfad40a4bec6e78816576e94a2432.scn
+Loading resource: res://assets/models/morrow.glb
+Loading resource: res://.godot/imported/morrow.glb-2f036207963ec8bc4615ef9d00877b42.scn
+Loading resource: res://scripts/levels/Ch6.gd
+Loading resource: res://assets/models/undertone.glb
+Loading resource: res://.godot/imported/undertone.glb-09a84f177d4a1cac81925c01f4fe52dd.scn
+Loading resource: res://assets/models/dot.glb
+Loading resource: res://.godot/imported/dot.glb-6f5018e4365e0fcfb72211ba1f15252a.scn
+Loading resource: res://assets/models/vale.glb
+Loading resource: res://.godot/imported/vale.glb-c54107381c9b78fc1c77ae24cd0ca655.scn
+Loading resource: res://assets/models/pip.glb
+Loading resource: res://.godot/imported/pip.glb-3dffd8022b52a7d61d616c72755dd179.scn
+Loading resource: res://assets/models/morrow.glb
+Loading resource: res://.godot/imported/morrow.glb-2f036207963ec8bc4615ef9d00877b42.scn
+81 checks, 0 failures
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2378)
+Leaked instance: OggPacketSequence:9223372112771679752 - Resource path: res://assets/audio/clank.ogg::OggPacketSequence_xk32e
+Leaked instance: AudioStreamOggVorbis:9223372112788456969 - Resource path: res://assets/audio/clank.ogg
+Leaked instance: OggPacketSequence:9223372112939451914 - Resource path: res://assets/audio/valve.ogg::OggPacketSequence_hyldc
+Leaked instance: AudioStreamOggVorbis:9223372112956229131 - Resource path: res://assets/audio/valve.ogg
+Leaked instance: OggPacketSequence:9223372114281629210 - Resource path: res://assets/audio/hit.ogg::OggPacketSequence_6v6q3
+Leaked instance: AudioStreamOggVorbis:9223372114298406427 - Resource path: res://assets/audio/hit.ogg
+Leaked instance: OggPacketSequence:9223372114449401372 - Resource path: res://assets/audio/squeak.ogg::OggPacketSequence_tnpu4
+Leaked instance: AudioStreamOggVorbis:9223372114466178589 - Resource path: res://assets/audio/squeak.ogg
+Leaked instance: OggPacketSequence:9223372118475933260 - Resource path: res://assets/audio/creak.ogg::OggPacketSequence_j83pj
+Leaked instance: AudioStreamOggVorbis:9223372118492710477 - Resource path: res://assets/audio/creak.ogg
+Leaked instance: OggPacketSequence:9223372119650338394 - Resource path: res://assets/audio/choir_inhale.ogg::OggPacketSequence_wy3i3
+Leaked instance: AudioStreamOggVorbis:9223372119667115611 - Resource path: res://assets/audio/choir_inhale.ogg
+Leaked instance: OggPacketSequence:9223372119985882718 - Resource path: res://assets/audio/bell_slam.ogg::OggPacketSequence_3sukl
+Leaked instance: AudioStreamOggVorbis:9223372120002659935 - Resource path: res://assets/audio/bell_slam.ogg
+Leaked instance: OggPacketSequence:9223372121160287852 - Resource path: res://assets/audio/amb_ch6.ogg::OggPacketSequence_llwfj
+Leaked instance: AudioStreamOggVorbis:9223372121177065069 - Resource path: res://assets/audio/amb_ch6.ogg
+Leaked instance: AudioStreamPlaybackOggVorbis:9223372748728829842
+Leaked instance: AudioStreamPlaybackOggVorbis:9223372673097140204
+Leaked instance: OggPacketSequencePlayback:9223372673113917421
+Leaked instance: AudioStreamPlaybackOggVorbis:9223372786074912765
+Leaked instance: OggPacketSequencePlayback:9223372786091690843
+Leaked instance: OggPacketSequencePlayback:9223372887056976800
+Leaked instance: OggPacketSequencePlayback:9223372711969950665
+Leaked instance: AudioStreamPlaybackOggVorbis:9223372711953173454
+Leaked instance: OggPacketSequencePlayback:9223372812398365666
+Leaked instance: AudioStreamPlaybackOggVorbis:9223372788071402565
+Leaked instance: OggPacketSequencePlayback:9223372788088179784
+Leaked instance: AudioStreamPlaybackOggVorbis:9223372887040199794
+Leaked instance: OggPacketSequencePlayback:9223372786158800638
+Leaked instance: AudioStreamPlaybackOggVorbis:9223372786142023423
+Leaked instance: OggPacketSequencePlayback:9223372886721434167
+Leaked instance: AudioStreamPlaybackOggVorbis:9223372886704656954
+Leaked instance: AudioStreamPlaybackOggVorbis:9223372699940689913
+Leaked instance: OggPacketSequencePlayback:9223372699957467130
+Leaked instance: AudioStreamPlaybackOggVorbis:9223372812381592265
+Leaked instance: OggPacketSequencePlayback:9223372748745612383
+Hint: Leaked instances typically happen when nodes are removed from the scene tree (with `remove_child()`) but not freed (with `free()` or `queue_free()`).
+ERROR: 16 resources still in use at exit.
+   at: clear (core/io/resource.cpp:609)
+Resource still in use: res://assets/audio/clank.ogg::OggPacketSequence_xk32e (OggPacketSequence)
+Resource still in use: res://assets/audio/clank.ogg (AudioStreamOggVorbis)
+Resource still in use: res://assets/audio/valve.ogg::OggPacketSequence_hyldc (OggPacketSequence)
+Resource still in use: res://assets/audio/valve.ogg (AudioStreamOggVorbis)
+Resource still in use: res://assets/audio/hit.ogg::OggPacketSequence_6v6q3 (OggPacketSequence)
+Resource still in use: res://assets/audio/hit.ogg (AudioStreamOggVorbis)
+Resource still in use: res://assets/audio/squeak.ogg::OggPacketSequence_tnpu4 (OggPacketSequence)
+Resource still in use: res://assets/audio/squeak.ogg (AudioStreamOggVorbis)
+Resource still in use: res://assets/audio/creak.ogg::OggPacketSequence_j83pj (OggPacketSequence)
+Resource still in use: res://assets/audio/creak.ogg (AudioStreamOggVorbis)
+Resource still in use: res://assets/audio/choir_inhale.ogg::OggPacketSequence_wy3i3 (OggPacketSequence)
+Resource still in use: res://assets/audio/choir_inhale.ogg (AudioStreamOggVorbis)
+Resource still in use: res://assets/audio/bell_slam.ogg::OggPacketSequence_3sukl (OggPacketSequence)
+Resource still in use: res://assets/audio/bell_slam.ogg (AudioStreamOggVorbis)
+Resource still in use: res://assets/audio/amb_ch6.ogg::OggPacketSequence_llwfj (OggPacketSequence)
+Resource still in use: res://assets/audio/amb_ch6.ogg (AudioStreamOggVorbis)
+Orphan StringName: _mix (static: 0, total: 10)
+Orphan StringName: _set_path_cache (static: 0, total: 16)
+Orphan StringName: _reset_state (static: 0, total: 16)
+Orphan StringName: Ambience (static: 0, total: 2)
+Orphan StringName: SFX (static: 0, total: 18)
+Orphan StringName: _stop (static: 0, total: 10)
+Orphan StringName: _setup_local_to_scene (static: 0, total: 16)
+Orphan StringName: _get_beat_count (static: 0, total: 8)
+Orphan StringName: _mix_resampled (static: 0, total: 10)
+Orphan StringName: _get_stream_sampling_rate (static: 0, total: 10)
+Orphan StringName: _get_playback_position (static: 0, total: 10)
+Orphan StringName: _get_stream_name (static: 0, total: 8)
+Orphan StringName: _get_parameter (static: 0, total: 10)
+Orphan StringName: _start (static: 0, total: 10)
+Orphan StringName: _has_loop (static: 0, total: 8)
+Orphan StringName: _is_playing (static: 0, total: 10)
+Orphan StringName: _get_bar_beats (static: 0, total: 8)
+Orphan StringName: _is_monophonic (static: 0, total: 8)
+Orphan StringName: _get_bpm (static: 0, total: 8)
+Orphan StringName: _get_parameter_list (static: 0, total: 8)
+Orphan StringName: _instantiate_playback (static: 0, total: 8)
+Orphan StringName: _set_parameter (static: 0, total: 10)
+Orphan StringName: _tag_used_streams (static: 0, total: 10)
+Orphan StringName: _seek (static: 0, total: 10)
+Orphan StringName: _get_rid (static: 0, total: 16)
+Orphan StringName: _get_length (static: 0, total: 8)
+Orphan StringName: _get_loop_count (static: 0, total: 10)
+StringName: 27 unclaimed string names at exit.
