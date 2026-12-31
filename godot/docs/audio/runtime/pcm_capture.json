@@ -1,10 +1,10 @@
 {
   "capture_exists": true,
-  "start_byte": 946176,
-  "end_byte": 970752,
-  "bytes": 24576,
-  "samples": 12288,
-  "nonzero_samples": 10874,
-  "peak_abs": 5498,
-  "rms": 1315.5581830568394
+  "start_byte": 741376,
+  "end_byte": 759808,
+  "bytes": 18432,
+  "samples": 9216,
+  "nonzero_samples": 7806,
+  "peak_abs": 5556,
+  "rms": 1489.8384189367418
 }
