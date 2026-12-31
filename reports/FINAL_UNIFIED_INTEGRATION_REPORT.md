@@ -206,3 +206,10 @@ monitors and 4K displays:
   boot splash setting, tree entry, and self-freeing at the end; Playthrough 502/0,
   SaveCompat 435/0, SetPieces 208/0, Systems 43/0). Note: Godot 4.4.1 exports can miss the
   custom splash image in the PCK (upstream issue #109355); the in-engine intro is unaffected.
+- **Intro black-screen fix**: on slow machines the intro's 0.05 s frame-delta clamp made its
+  timeline crawl at very low fps (shader compilation during boot), leaving the screen on its
+  black fade-out tail. The clamp is now 0.25 s, and `Main` carries a failsafe — it frees the
+  intro on its `finished` signal and force-frees it after 12 s wall-clock however it stalls —
+  so the title always appears. Verified: integration run 53013309944 and audio run
+  53013309961, both success (UICheck 536 checks, 0 failures, including a stalled-intro
+  failsafe check).
