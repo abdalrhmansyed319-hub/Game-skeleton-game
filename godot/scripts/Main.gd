@@ -33,8 +33,9 @@ func _ready() -> void:
 	layer.add_child(_fade)
 	Game.died.connect(_on_death)
 	Settings.changed.connect(_on_settings)
-	# Studio logo plays over the title build (skipped headless and for benchmarks).
-	if DisplayServer.get_name() != "headless" and not ("--benchmark" in OS.get_cmdline_user_args()):
+	# Studio logo plays over the title build. Only as the real main scene:
+	# skipped headless, for benchmarks, and when a test harness embeds Main.
+	if get_parent() == get_tree().root and DisplayServer.get_name() != "headless" and not ("--benchmark" in OS.get_cmdline_user_args()):
 		add_child(IntroScene.instantiate())
 	to_title()
 	if "--benchmark" in OS.get_cmdline_user_args():

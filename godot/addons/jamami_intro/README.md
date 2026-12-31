@@ -12,8 +12,8 @@ itself.
    paper-coloured background, so the grey engine screen during startup is
    replaced by the studio poster.
 2. **In-game overlay**: `scripts/Main.gd` adds `jamami_intro.tscn` at the
-   start of `_ready()` (skipped when running headless or with
-   `--benchmark`). The title screen is built underneath it, and the intro
+   start of `_ready()` (skipped when running headless, with
+   `--benchmark`, or when a test harness embeds the Main scene). The title screen is built underneath it, and the intro
    frees itself when it ends, revealing the title. There is no
    `next_scene` set — the intro is not the main scene.
 
