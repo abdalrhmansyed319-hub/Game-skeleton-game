@@ -1,0 +1,12 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+SCRIPT ERROR: Invalid access to property or key 'arabic' on a base object of type 'Dictionary'.
+          at: get_v (res://scripts/autoload/Settings.gd:85)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _ready (res://scripts/autoload/Loc.gd:1063)
+== wing ch1
+== wing ch3
+== environmental scenes and journal map
+== upgrades, hiding, sight
+
+105 checks, 0 failures

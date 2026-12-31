@@ -1,0 +1,21 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+SCRIPT ERROR: Invalid access to property or key 'arabic' on a base object of type 'Dictionary'.
+          at: get_v (res://scripts/autoload/Settings.gd:85)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _ready (res://scripts/autoload/Loc.gd:1063)
+== Prologue: The Shift Begins
+== Chapter 1: Routine Blockage
+== Chapter 1: Routine Blockage
+== Chapter 2: Water Has a Way
+== Chapter 3: The City We Forgot
+== Chapter 4: The Quiet Plant
+== Chapter 5: The Thing Beneath the City
+== Chapter 6: What We Keep
+  ending reached: return
+== Chapter 6: What We Keep
+  ending reached: preserve
+== Chapter 6: What We Keep
+  ending reached: purge
+
+502 steps, 0 failures

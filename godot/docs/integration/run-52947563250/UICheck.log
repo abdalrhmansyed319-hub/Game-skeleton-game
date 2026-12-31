@@ -1,0 +1,34 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+libspeechd.so.2: cannot open shared object file: No such file or directory
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:360)
+OpenGL API 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 22.1.2, 256 bits)
+
+SCRIPT ERROR: Invalid access to property or key 'arabic' on a base object of type 'Dictionary'.
+          at: get_v (res://scripts/autoload/Settings.gd:85)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _ready (res://scripts/autoload/Loc.gd:1063)
+== audio
+== title and keyboard navigation
+== corrupt save
+WARNING: Save 'auto' is damaged; trying its backup.
+     at: push_warning (core/variant/variant_utility.cpp:1118)
+WARNING: Save 'auto' is damaged; trying its backup.
+     at: push_warning (core/variant/variant_utility.cpp:1118)
+== overwrite protection (mouse)
+== pause, resume, settings from pause
+== journal
+== station overwrite
+== save / load round trip
+== settings apply and persist
+SCRIPT ERROR: Invalid access to property or key 'arabic' on a base object of type 'Dictionary'.
+          at: get_v (res://scripts/autoload/Settings.gd:85)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _check (res://scripts/ui/screens/SettingsScreen.gd:149)
+== layout fit
+== arabic translation (opt-in)
+SCRIPT ERROR: Invalid access to property or key 'arabic' on a base object of type 'Dictionary'.
+          at: get_v (res://scripts/autoload/Settings.gd:85)
+SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+          at: _run (res://tests/UICheck.gd:319)
+Perf: Auto: Frame time 66 ms is over the 33 ms target: render scale lowered to 50%.
