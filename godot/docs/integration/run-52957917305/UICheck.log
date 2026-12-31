@@ -1,0 +1,42 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+libspeechd.so.2: cannot open shared object file: No such file or directory
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:360)
+OpenGL API 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 22.1.2, 256 bits)
+
+== audio
+== title and keyboard navigation
+== corrupt save
+WARNING: Save 'auto' is damaged; trying its backup.
+     at: push_warning (core/variant/variant_utility.cpp:1118)
+WARNING: Save 'auto' is damaged; trying its backup.
+     at: push_warning (core/variant/variant_utility.cpp:1118)
+== overwrite protection (mouse)
+== pause, resume, settings from pause
+FAIL: Escape pauses
+FAIL: button exists: Settings
+FAIL: settings open over pause
+FAIL: Escape returns to pause
+FAIL: button exists: Return to main menu
+FAIL: leaving asks first
+FAIL: button exists: Cancel
+FAIL: button exists: Resume
+== journal
+FAIL: button exists: Survey Map
+FAIL: journal section Survey Map
+FAIL: button exists: Personnel
+FAIL: journal section Personnel
+FAIL: button exists: Recovered
+FAIL: journal section Recovered
+FAIL: button exists: Echo Log
+FAIL: journal section Echo Log
+FAIL: button exists: Field Manual
+FAIL: journal section Field Manual
+FAIL: button exists: Equipment
+FAIL: journal section Equipment
+FAIL: button exists: Work Order
+FAIL: journal section Work Order
+FAIL: button exists: Recovered
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array[Node]')
+          at: _run (res://tests/UICheck.gd:170)
+Perf: Auto: Frame time 144 ms is over the 33 ms target: render scale lowered to 50%.
