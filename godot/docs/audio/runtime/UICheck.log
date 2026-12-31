@@ -16,6 +16,6 @@ WARNING: Save 'auto' is damaged; trying its backup.
 == layout fit
 == arabic translation (opt-in)
 == studio intro
-FAIL: boot splash is the studio poster
+FAIL: boot splash is the studio poster, got <unset>
 
 535 checks, 1 failures
