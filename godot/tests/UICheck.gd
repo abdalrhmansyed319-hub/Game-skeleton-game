@@ -371,6 +371,22 @@ func _run() -> void:
 	check(stage_view.size.x >= 320 and absf(d1 - d2) / d2 < 0.02, "diorama keeps aspect %s vs %s" % [stage_view.size, vp2])
 	UI.cine.finish()
 	await frames(2)
+	# Studio intro: enters tree, skips on input, then frees itself.
+	print("== studio intro")
+	check(ProjectSettings.get_setting("boot_splash/image") == "res://boot_splash.png", "boot splash is the studio poster")
+	var intro = load("res://addons/jamami_intro/jamami_intro.tscn").instantiate()
+	add_child(intro)
+	await frames(3)
+	check(is_instance_valid(intro) and intro.is_inside_tree(), "intro enters tree")
+	intro.set("_t", 1.0)
+	var skip := InputEventKey.new()
+	skip.keycode = KEY_SPACE
+	skip.pressed = true
+	intro._input(skip)
+	var start_ms := Time.get_ticks_msec()
+	while is_instance_valid(intro) and intro.is_inside_tree() and Time.get_ticks_msec() - start_ms < 4000:
+		await frames(1)
+	check(not is_instance_valid(intro) or not intro.is_inside_tree(), "intro frees itself after skip")
 	finish()
 
 ## Every visible control outside a scroll area must be on screen.

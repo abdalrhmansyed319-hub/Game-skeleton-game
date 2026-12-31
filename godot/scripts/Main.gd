@@ -14,6 +14,7 @@ const LEVELS := {
 }
 const Endings := preload("res://scripts/levels/Endings.gd")
 const Scenes := preload("res://scripts/levels/Scenes.gd")
+const IntroScene := preload("res://addons/jamami_intro/jamami_intro.tscn")
 
 var level
 var _playing := false
@@ -32,6 +33,9 @@ func _ready() -> void:
 	layer.add_child(_fade)
 	Game.died.connect(_on_death)
 	Settings.changed.connect(_on_settings)
+	# Studio logo plays over the title build (skipped headless and for benchmarks).
+	if DisplayServer.get_name() != "headless" and not ("--benchmark" in OS.get_cmdline_user_args()):
+		add_child(IntroScene.instantiate())
 	to_title()
 	if "--benchmark" in OS.get_cmdline_user_args():
 		var bench = load("res://scripts/perf/Benchmark.gd").new()
