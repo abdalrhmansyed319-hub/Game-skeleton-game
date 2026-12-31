@@ -213,3 +213,15 @@ monitors and 4K displays:
   so the title always appears. Verified: integration run 53013309944 and audio run
   53013309961, both success (UICheck 536 checks, 0 failures, including a stalled-intro
   failsafe check).
+- **Version 1.1.0 applied** (`1242f9c`, from `last-shift-1.1.0.patch`): menu display fixes
+  (modal plate fill/re-measure, notices under menus, left-aligned title column, 2 px nav
+  rules), new `Smooth` autoload (lamp shadow budgets 0/0/3/4/10 with hysteresis, loading
+  veil on level changes, threaded model/texture warm-up), version bump to 1.1.0. Per the
+  patch's own changelog, the studio intro addon, boot splash image and Main failsafe are
+  removed: `UI.push` pauses the tree when the title opens, which froze the pausable intro
+  (and failsafe) at t=0 on a black screen — the root cause of the reported black screen.
+  The Arabic `Loc` table is preserved (+1 entry). No exports regenerated. Verified:
+  integration run 53049449033 and audio run 53049449057, both success (UICheck 541/0,
+  Playthrough 502/0, SaveCompat 435/0, SetPieces 208/0, Systems 43/0, PerfSystems 54/0).
+  Unverified per the patch changelog: frame rate on a real GPU, the Windows executable,
+  and the OcclusionCheck/AudioRuntime suites under software rendering.
