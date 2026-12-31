@@ -28,6 +28,17 @@ var _head_label: Label
 var _tag_label: Label
 var _corner_labels: Array = []
 var _corner_sizes: Array = []
+## Raw English strings behind the corner card and nav, so a language switch can re-render.
+var _nav_raw: Array = []
+var _record_label: Label
+var _chapter_label: Label
+var _counts_label: Label
+var _logged_label: Label
+var _build_label: Label
+var _corner_level_id := ""
+var _corner_diff := 1
+var _corner_count := 0
+var _corner_logged := ""
 
 ## Create a corner label and remember its authored size so _fit can scale it.
 func _clabel(parent: Node, text: String, font: Font, font_size: int, color: Color) -> Label:
@@ -74,14 +85,14 @@ func _ready() -> void:
 	tape.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	tape.draw.connect(func(): T.hazard(tape, Rect2(0, 0, 44, 9)))
 	head.add_child(tape)
-	_head_label = T.label(head, "BRINDLEWICK MUNICIPAL WATERWORKS  ·  NIGHT MAINTENANCE", T.MONO, 14, T.AMBER)
+	_head_label = T.label(head, Loc.tr("BRINDLEWICK MUNICIPAL WATERWORKS  ·  NIGHT MAINTENANCE"), T.MONO, 14, T.AMBER)
 	_logo_box = Control.new()
 	_logo_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_col.add_child(_logo_box)
 	_logo = LogoMark.new()
 	_logo.size = LOGO
 	_logo_box.add_child(_logo)
-	_tag_label = T.label(_col, "Nothing troubles us for long.", T.TYPE, 18, T.MUTED)
+	_tag_label = T.label(_col, Loc.tr("Nothing troubles us for long."), T.TYPE, 18, T.MUTED)
 	var gap := Control.new()
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_col.add_child(gap)
@@ -105,6 +116,7 @@ func _ready() -> void:
 		var b: Button = ui.button(_nav_box, items[i][0], items[i][1], i == 0, "Nav")
 		b.index = i + 1
 		_nav.append(b)
+		_nav_raw.append(items[i][0])
 		if not Settings.get_v("reduce_motion"):
 			b.modulate.a = 0.0
 			var tw := b.create_tween()
@@ -114,6 +126,26 @@ func _ready() -> void:
 	_corner_box = _corner(saved)
 	resized.connect(_fit)
 	_fit()
+	Loc.language_changed.connect(func():
+		_refresh_language()
+		_fit.call_deferred())
+
+## Re-renders every title string in the active language (nav buttons keep their callbacks).
+func _refresh_language() -> void:
+	_head_label.text = Loc.tr("BRINDLEWICK MUNICIPAL WATERWORKS  ·  NIGHT MAINTENANCE")
+	_tag_label.text = Loc.tr("Nothing troubles us for long.")
+	for i in _nav.size():
+		_nav[i].text = Loc.tr(_nav_raw[i])
+	if _record_label:
+		_record_label.text = Loc.tr("SHIFT ON RECORD")
+	if _chapter_label:
+		_chapter_label.text = Loc.tr(Game.LEVEL_NAMES.get(_corner_level_id, "?"))
+	if _counts_label:
+		_counts_label.text = Loc.tr("%s  ·  %d/18 found") % [Loc.tr(["Story", "Standard", "Night Shift"][clampi(_corner_diff, 0, 2)]), _corner_count]
+	if _logged_label and _corner_logged != "":
+		_logged_label.text = Loc.tr("Logged ") + _corner_logged
+	if _build_label:
+		_build_label.text = Loc.tr("BUILD %s  ·  PUMP HALL CAMERA 3") % ProjectSettings.get_setting("application/config/version")
 
 ## Scale the lock-up to the viewport, centre it horizontally and grow the type with it.
 ## The width-derived scale can make the stacked column taller than the window (logo
@@ -196,15 +228,22 @@ func _corner(saved: bool) -> Control:
 		card.add_child(v)
 		var top := HBoxContainer.new()
 		v.add_child(top)
-		var h := _clabel(top, "SHIFT ON RECORD", T.MONO_BOLD, 13, T.PAPER_MUTED)
+		var h := _clabel(top, Loc.tr("SHIFT ON RECORD"), T.MONO_BOLD, 13, T.PAPER_MUTED)
+		_record_label = h
 		h.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		Stamp.make(top, "OPEN", T.STAMP_TEAL, -0.08, 14)
-		var chapter_name := T.wrapped(v, Game.LEVEL_NAMES.get(d.get("level_id", ""), "?"), T.TYPE_BOLD, 18, T.PAPER_INK)
+		_corner_level_id = str(d.get("level_id", ""))
+		var chapter_name := T.wrapped(v, Loc.tr(Game.LEVEL_NAMES.get(_corner_level_id, "?")), T.TYPE_BOLD, 18, T.PAPER_INK)
+		_chapter_label = chapter_name
 		_corner_labels.append(chapter_name)
 		_corner_sizes.append(18)
-		_clabel(v, "%s  ·  %d/18 found" % [["Story", "Standard", "Night Shift"][clampi(int(d.get("difficulty", 1)), 0, 2)], d.get("collectibles", []).size()], T.TYPE, 15, T.PAPER_INK)
+		_corner_diff = int(d.get("difficulty", 1))
+		_corner_count = d.get("collectibles", []).size()
+		_counts_label = _clabel(v, Loc.tr("%s  ·  %d/18 found") % [Loc.tr(["Story", "Standard", "Night Shift"][clampi(_corner_diff, 0, 2)]), _corner_count], T.TYPE, 15, T.PAPER_INK)
 		if d.has("saved_at"):
-			_clabel(v, "Logged " + str(d["saved_at"]).left(16), T.TYPE, 14, T.PAPER_MUTED)
-	var build := _clabel(box, "BUILD %s  ·  PUMP HALL CAMERA 3" % ProjectSettings.get_setting("application/config/version"), T.MONO, 12, T.MUTED)
+			_corner_logged = str(d["saved_at"]).left(16)
+			_logged_label = _clabel(v, Loc.tr("Logged ") + _corner_logged, T.TYPE, 14, T.PAPER_MUTED)
+	var build := _clabel(box, Loc.tr("BUILD %s  ·  PUMP HALL CAMERA 3") % ProjectSettings.get_setting("application/config/version"), T.MONO, 12, T.MUTED)
+	_build_label = build
 	build.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	return box

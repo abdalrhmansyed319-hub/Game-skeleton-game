@@ -13,22 +13,28 @@ var _re := RegEx.create_from_string("^(Hold )?\\[([^\\]]+)\\]\\s+(.*?)(\\s{2}(\\
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	Loc.language_changed.connect(_apply)
 
 func show_text(value: String) -> void:
 	if value == text:
 		return
 	text = value
-	if value != "":
-		var m := _re.search(value)
+	_apply()
+
+## Re-parses the stored raw prompt so a language switch re-renders it in place.
+## The key cap stays as-is; only the label follows the Arabic layer.
+func _apply() -> void:
+	if text != "":
+		var m := _re.search(text)
 		if m:
 			_hold = m.get_string(1) != ""
 			_key = m.get_string(2)
-			_label = m.get_string(3)
+			_label = Loc.tr(m.get_string(3))
 			_fill = m.get_string(5).length() / 16.0
 		else:
 			_hold = false
 			_key = ""
-			_label = value
+			_label = Loc.tr(text)
 			_fill = 0.0
 	queue_redraw()
 
@@ -61,7 +67,7 @@ func _draw() -> void:
 	draw_rect(plate, Color(T.BRASS, 0.55 * _k), false, 1.0)
 	var x := 18.0
 	if _hold:
-		draw_string(T.MONO, Vector2(x, 31), "HOLD", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(T.AMBER, _k))
+		draw_string(T.MONO, Vector2(x, 31), Loc.tr("HOLD"), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(T.AMBER, _k))
 		x += hw
 	if _key != "":
 		var cap := Rect2(x, 9, kw, 33)

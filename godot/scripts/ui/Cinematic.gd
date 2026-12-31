@@ -87,7 +87,8 @@ func _draw() -> void:
 	var f: Font = T.MEDIUM
 	var fs := int(Settings.get_v("subtitle_size")) + 4
 	var speaker: String = card.get("speaker", "")
-	var body_text := str(card.get("text", ""))
+	# Display follows the Arabic layer; _start_card still voices the English card text.
+	var body_text := Loc.tr(str(card.get("text", "")))
 	# Measure the card text first so the backing band always covers every line,
 	# then outline the text so it stays readable on bright scenes.
 	var tw := minf(maxf(w * 0.76, 200.0), 1100.0)
@@ -104,8 +105,9 @@ func _draw() -> void:
 	var x := (w - tw) * 0.5
 	var y := maxf(top, grad_top + 18.0)
 	if speaker != "":
-		draw_string_outline(T.HEADING, Vector2(x, y + T.HEADING.get_ascent(fs)), speaker.to_upper(), HORIZONTAL_ALIGNMENT_CENTER, tw, fs, 7, Color.BLACK)
-		draw_string(T.HEADING, Vector2(x, y + T.HEADING.get_ascent(fs)), speaker.to_upper(), HORIZONTAL_ALIGNMENT_CENTER, tw, fs, T.AMBER)
+		var who_shown := Loc.speaker_name(speaker).to_upper()
+		draw_string_outline(T.HEADING, Vector2(x, y + T.HEADING.get_ascent(fs)), who_shown, HORIZONTAL_ALIGNMENT_CENTER, tw, fs, 7, Color.BLACK)
+		draw_string(T.HEADING, Vector2(x, y + T.HEADING.get_ascent(fs)), who_shown, HORIZONTAL_ALIGNMENT_CENTER, tw, fs, T.AMBER)
 		y += fs + 8.0
 	draw_multiline_string_outline(f, Vector2(x, y + f.get_ascent(fs)), body_text, HORIZONTAL_ALIGNMENT_CENTER, tw, fs, 6, 7, Color.BLACK)
 	draw_multiline_string(f, Vector2(x, y + f.get_ascent(fs)), body_text, HORIZONTAL_ALIGNMENT_CENTER, tw, fs, 6, T.BONE)

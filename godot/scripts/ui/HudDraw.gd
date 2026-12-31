@@ -58,6 +58,7 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _text(pos: Vector2, s: String, size_ := 18, col := T.BONE, f: Font = T.MEDIUM, align := HORIZONTAL_ALIGNMENT_LEFT, width := -1.0) -> void:
+	s = Loc.tr(s)
 	draw_string_outline(f, pos, s, align, width, size_, 5, Color(T.INK, col.a * 0.9))
 	draw_string(f, pos, s, align, width, size_, col)
 
@@ -87,11 +88,11 @@ func _draw() -> void:
 		draw_polyline(pts, T.INK, 5.0, true)
 		draw_polyline(pts, T.AMBER, 2.0, true)
 		draw_circle(m, 2.5, T.AMBER)
-		_text(m + Vector2(-30, 29), "%d m" % int(marker_dist), 13, T.BONE, T.MONO_BOLD, HORIZONTAL_ALIGNMENT_CENTER, 60)
+		_text(m + Vector2(-30, 29), Loc.tr("%d m") % int(marker_dist), 13, T.BONE, T.MONO_BOLD, HORIZONTAL_ALIGNMENT_CENTER, 60)
 	if not tuner_bands.is_empty():
 		_draw_tuner()
 	if hand_mode:
-		var s := "HAND CONTROL     [%s] recall     [%s] use" % [Settings.key_label("hand"), Settings.key_label("interact")]
+		var s := Loc.tr("HAND CONTROL     [%s] recall     [%s] use") % [Settings.key_label("hand"), Settings.key_label("interact")]
 		var w := _width(s, T.MONO_BOLD, 16) + 44.0
 		var r := Rect2((size.x - w) / 2.0, 58, w, 36)
 		draw_rect(r, Color(T.INK, 0.85))
@@ -134,19 +135,19 @@ func _draw_condition() -> void:
 			draw_colored_polygon(shape, c)
 		shape.append(shape[0])
 		draw_polyline(shape, Color(T.INK, a) if on else c, 1.5, true)
-	_text(base + Vector2(-12, 36), "TAPE %d/%d  [%s]    BRASS %d" % [Game.tape, Game.max_tape(), Settings.key_label("heal"), Game.parts], 14, Color(T.BONE, a), T.MONO)
+	_text(base + Vector2(-12, 36), Loc.tr("TAPE %d/%d  [%s]    BRASS %d") % [Game.tape, Game.max_tape(), Settings.key_label("heal"), Game.parts], 14, Color(T.BONE, a), T.MONO)
 
 ## Bottom right: equipment tag for the tool in hand.
 func _draw_tool() -> void:
 	if Game.current_tool == "":
 		return
 	var a := clampf(_show_tool, 0.0, 1.0) * 0.55 + 0.45
-	var name_: String = Game.TOOL_NAMES[Game.current_tool].to_upper()
+	var name_: String = Loc.tr(Game.TOOL_NAMES[Game.current_tool]).to_upper()
 	var sub := "EQ-%02d" % (Game.TOOL_ORDER.find(Game.current_tool) + 1)
 	match Game.current_tool:
-		"sealant": sub += "  CHARGE %d/%d" % [Game.charges, Game.max_charges()]
+		"sealant": sub += Loc.tr("  CHARGE %d/%d") % [Game.charges, Game.max_charges()]
 		"can": sub += "  x%d" % Game.cans
-		"hose": sub += "  CONNECTED" if hose_attached else "  NEEDS BLUE OUTLET"
+		"hose": sub += Loc.tr("  CONNECTED") if hose_attached else Loc.tr("  NEEDS BLUE OUTLET")
 	var w := maxf(_width(name_, T.HEADING, 26), _width(sub, T.MONO, 13)) + 36.0
 	var r := Rect2(size.x - w - 30, size.y - 92, w, 62)
 	draw_rect(r, Color(T.INK, 0.72 * a))

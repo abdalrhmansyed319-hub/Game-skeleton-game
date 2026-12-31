@@ -215,7 +215,7 @@ func conflicts(action: String) -> String:
 			continue
 		var theirs: Array = bindings.get(other, [])
 		if not theirs.is_empty() and theirs[0][0] == mine[0][0] and int(theirs[0][1]) == int(mine[0][1]):
-			out.append(pair[1])
+			out.append(Loc.tr(pair[1]))
 	return ", ".join(out)
 
 func _event_from(b: Array) -> InputEvent:

@@ -143,7 +143,7 @@ func _fuse(flag: String, p: Vector3, where: String) -> void:
 		Sfx.play("pickup")
 		stage(flag, false)
 		main.checkpoint()
-		UI.toast("Fuse from %s. (%d/3)" % [where, _count()]), {"radius": 1.7, "hold": 0.8, "cond": func(): return not Game.has(flag)})
+		UI.toast(Loc.tr("Fuse from %s. (%d/3)") % [Loc.tr(where), _count()]), {"radius": 1.7, "hold": 0.8, "cond": func(): return not Game.has(flag)})
 
 ## The Listener learns a bell. The first ring carries across the street; the same cord
 ## again carries less far, and a third time barely at all - ring a different shop.
@@ -207,7 +207,7 @@ func _fuse_target() -> Vector3:
 func refresh() -> void:
 	for f in ["fuse_bakery", "fuse_chemist", "fuse_picture"]:
 		get_meta(f).get_meta("glow").visible = not Game.has(f)
-	objective("Find the 3 tram fuses (%d/3). It is blind but hears everything — stay quiet." % _count(), _fuse_target())
+	objective(Loc.tr("Find the 3 tram fuses (%d/3). It is blind but hears everything — stay quiet.") % _count(), _fuse_target())
 
 func intro() -> void:
 	UI.director.play(self, opening())

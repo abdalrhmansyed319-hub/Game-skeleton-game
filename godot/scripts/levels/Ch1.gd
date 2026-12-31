@@ -186,14 +186,14 @@ func _toggle(flag: String) -> void:
 		UI.say([["Morrow", "Clog's starved, spill's open, pump's fed. The pipe has stopped screaming."], ["", "Something squeaks from behind a grate in the pipe room, north of the junction."]])
 	else:
 		Sfx.play("gate", -12.0)
-		UI.toast("Water sloshes. The gauges settle: " + _gauge_text().replace("\n", "  "))
+		UI.toast(Loc.tr("Water sloshes. The gauges settle: ") + _gauge_text().replace("\n", "  "))
 	refresh()
 
 func _gauge_text() -> String:
-	return "A: %s -> blockage %s\nB: %s -> overflow %s    C: %s -> pump %s" % [
-		"CLOSED" if Game.has("a_closed") else "OPEN", "starved" if Game.has("a_closed") else "FEEDING",
-		"OPEN" if Game.has("b_open") else "CLOSED", "draining" if Game.has("b_open") else "dry",
-		"OPEN" if Game.has("c_open") else "CLOSED", "fed" if Game.has("c_open") else "starved"]
+	return Loc.tr("A: %s -> blockage %s\nB: %s -> overflow %s    C: %s -> pump %s") % [
+		Loc.tr("CLOSED" if Game.has("a_closed") else "OPEN"), Loc.tr("starved" if Game.has("a_closed") else "FEEDING"),
+		Loc.tr("OPEN" if Game.has("b_open") else "CLOSED"), Loc.tr("draining" if Game.has("b_open") else "dry"),
+		Loc.tr("OPEN" if Game.has("c_open") else "CLOSED"), Loc.tr("fed" if Game.has("c_open") else "starved")]
 
 func _inspect_pump() -> void:
 	if not Game.has("panel_open"):

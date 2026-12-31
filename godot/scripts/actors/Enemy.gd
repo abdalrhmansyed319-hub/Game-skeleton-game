@@ -278,7 +278,7 @@ func _deflect() -> void:
 		UI.toast("Not while the coats are up. Wait for them to drop.")
 	if not Game.has("openings_taught"):
 		Game.set_flag("openings_taught")
-		UI.toast("Its coats are up. Make an opening: [%s] clear as it strikes, or guard with [%s] - then hit." % [Settings.key_label("dodge"), Settings.key_label("aim")], 6.0)
+		UI.toast(Loc.tr("Its coats are up. Make an opening: [%s] clear as it strikes, or guard with [%s] - then hit.") % [Settings.key_label("dodge"), Settings.key_label("aim")], 6.0)
 
 func _impact(strong: bool) -> void:
 	var toward: Vector3 = Vector3.ZERO
@@ -649,9 +649,9 @@ func _windup(player) -> void:
 		# Guard/dodge are taught in the prologue but first needed much later; re-teach once, here.
 		Game.set_flag("combat_reminded")
 		if kind == "listener":
-			UI.toast("It draws breath — [%s] clear of the line. A guard won't stop it." % [Settings.key_label("dodge")], 4.5)
+			UI.toast(Loc.tr("It draws breath — [%s] clear of the line. A guard won't stop it.") % [Settings.key_label("dodge")], 4.5)
 		else:
-			UI.toast("It rears back — [%s] sideways, or hold [%s] to guard." % [Settings.key_label("dodge"), Settings.key_label("aim")], 4.5)
+			UI.toast(Loc.tr("It rears back — [%s] sideways, or hold [%s] to guard.") % [Settings.key_label("dodge"), Settings.key_label("aim")], 4.5)
 	else:
 		UI.caption({"knuckler": "clicking stops - it crouches", "listener": "every voice draws breath"}.get(kind, "coats heave up to strike"))
 	_turn(player.global_position - global_position, 1.0)

@@ -75,7 +75,7 @@ func _process(_delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if caught_time > 0:
 		caught_time -= delta
-		UI.prompt("Hand caught! It will wriggle free in %d..." % ceili(caught_time))
+		UI.prompt(Loc.tr("Hand caught! It will wriggle free in %d...") % ceili(caught_time))
 		rig.speed = 3.0
 		if caught_time <= 0:
 			owner_player.exit_hand()

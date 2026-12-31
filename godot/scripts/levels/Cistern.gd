@@ -176,7 +176,7 @@ func set_level(i: int) -> void:
 	Game.flags["i2_water"] = i
 	_target = LEVELS[i]
 	_rumble = 0.0
-	UI.toast("The sluice grinds. The water begins to move: %s." % NAMES[i])
+	UI.toast(Loc.tr("The sluice grinds. The water begins to move: %s.") % Loc.tr(NAMES[i]))
 	main.checkpoint()
 
 func refresh() -> void:

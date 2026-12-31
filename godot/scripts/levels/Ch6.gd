@@ -90,7 +90,7 @@ func build() -> void:
 	steams.back()["off_flag"] = "pressure"
 	valve("pressure", "pressure", "PRESSURE RELEASE\ntime it between jets", func():
 		stage("pressure")
-		UI.toast("Pressure released. (%d/3)" % _count()), func(): return Game.has("vale_safe") and not Game.has("pressure"))
+		UI.toast(Loc.tr("Pressure released. (%d/3)") % _count()), func(): return Game.has("vale_safe") and not Game.has("pressure"))
 	var rp := pos("relay")
 	Models.piece(self, "cabinet", rp + Vector3(0.6, 0, 0), PI / 2.0, Vector3(1.3, 0.75, 1.0))
 	sign_at(rp + Vector3(0, 2.2, 0), "SIGNAL RELAY", Color("ffc52f"), 34)
@@ -105,7 +105,7 @@ func build() -> void:
 	lever("barrier", pos("barrier"), "Raise the dry barrier", func():
 		if Game.has("barrier_crack1") and Game.has("barrier_crack2"):
 			stage("barrier")
-			UI.toast("Dry barrier up. (%d/3)" % _count())
+			UI.toast(Loc.tr("Dry barrier up. (%d/3)") % _count())
 		else:
 			Sfx.play("wrong")
 			UI.toast("The barrier won't hold until both cracks are sealed."), {"cond": func(): return Game.has("vale_safe") and not Game.has("barrier")})
@@ -125,7 +125,7 @@ func build() -> void:
 
 func _relay_done() -> void:
 	stage("relay")
-	UI.toast("Signal matched. (%d/3)" % _count())
+	UI.toast(Loc.tr("Signal matched. (%d/3)") % _count())
 	UI.caption("the relay steadies: the sweep slows")
 	_sweep_t = sweep_pause()
 	_sweep_warn = false
@@ -175,7 +175,7 @@ func refresh() -> void:
 		objective("Pull Vale clear.", "vale")
 	elif _count() < 3:
 		var t := "pressure" if not Game.has("pressure") else ("relay" if not Game.has("relay") else "crack1")
-		objective("Stabilise the reservoir in any order — Pressure, Signal, Barrier: %d/3 done." % _count(), t)
+		objective(Loc.tr("Stabilise the reservoir in any order — Pressure, Signal, Barrier: %d/3 done.") % _count(), t)
 	else:
 		objective("Go to the console.", "console")
 

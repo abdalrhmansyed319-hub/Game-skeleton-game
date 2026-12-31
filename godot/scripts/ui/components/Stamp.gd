@@ -8,10 +8,11 @@ var font_size := 17
 
 static func make(parent: Node, text_: String, color_: Color, tilt := -0.06, size_ := 17) -> Control:
 	var s: Control = load("res://scripts/ui/components/Stamp.gd").new()
-	s.text = text_
+	var shown := Loc.tr(text_)
+	s.text = shown
 	s.color = color_
 	s.font_size = size_
-	var w := T.DISPLAY.get_string_size(text_, HORIZONTAL_ALIGNMENT_LEFT, -1, size_).x + 22
+	var w := T.DISPLAY.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, size_).x + 22
 	s.custom_minimum_size = Vector2(w, size_ + 16)
 	s.pivot_offset = s.custom_minimum_size / 2.0
 	s.rotation = tilt

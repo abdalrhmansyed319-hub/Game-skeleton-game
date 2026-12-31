@@ -390,8 +390,8 @@ func backup_auto() -> void:
 func describe_save(slot: String) -> String:
 	var d := read_save(slot)
 	if d.is_empty():
-		return "Empty"
-	return "%s  -  %d/18 found" % [LEVEL_NAMES.get(d.get("level_id", ""), "?"), d.get("collectibles", []).size()]
+		return Loc.tr("Empty")
+	return Loc.tr("%s  -  %d/18 found") % [Loc.tr(LEVEL_NAMES.get(d.get("level_id", ""), "?")), d.get("collectibles", []).size()]
 
 ## Reload a save. keep_found preserves pickups made after the checkpoint.
 func load_from(slot: String, keep_found := false) -> bool:

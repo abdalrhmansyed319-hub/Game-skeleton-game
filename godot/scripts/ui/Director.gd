@@ -227,6 +227,8 @@ func _draw() -> void:
 	var s: Dictionary = shots[index]
 	var who: String = s.get("speaker", "")
 	var text: String = s.get("text", "")
+	# Shown text follows the Arabic layer; the shot's English line still drives the voice.
+	var shown := Loc.tr(text)
 	var show_speaker: bool = text != "" and who != "" and bool(Settings.get_v("speaker_names"))
 	# Measure first: the lower letterbox bar grows to fit the text instead of
 	# letting long lines (or large subtitle sizes) spill onto the scene.
@@ -234,7 +236,7 @@ func _draw() -> void:
 	tw = minf(tw, maxf(w - 24.0, 120.0))
 	var lines := Vector2.ZERO
 	if text != "":
-		lines = f.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, tw, fs)
+		lines = f.get_multiline_string_size(shown, HORIZONTAL_ALIGNMENT_CENTER, tw, fs)
 	var block_h := lines.y + (fs + 8.0 if show_speaker else 0.0)
 	var need := block_h + 28.0 if text != "" else h * 0.11
 	var bar := clampf(need, h * 0.11, h * 0.38) * _bars
@@ -245,10 +247,11 @@ func _draw() -> void:
 		var y := h - bar + 14.0
 		if show_speaker:
 			var col: Color = T.SPEAKERS.get(who, T.BONE)
-			draw_string_outline(T.HEADING, Vector2(x, y + T.HEADING.get_ascent(fs - 5)), who.to_upper(), HORIZONTAL_ALIGNMENT_CENTER, tw, fs - 5, 6, Color.BLACK)
-			draw_string(T.HEADING, Vector2(x, y + T.HEADING.get_ascent(fs - 5)), who.to_upper(), HORIZONTAL_ALIGNMENT_CENTER, tw, fs - 5, col)
+			var who_shown := Loc.speaker_name(who).to_upper()
+			draw_string_outline(T.HEADING, Vector2(x, y + T.HEADING.get_ascent(fs - 5)), who_shown, HORIZONTAL_ALIGNMENT_CENTER, tw, fs - 5, 6, Color.BLACK)
+			draw_string(T.HEADING, Vector2(x, y + T.HEADING.get_ascent(fs - 5)), who_shown, HORIZONTAL_ALIGNMENT_CENTER, tw, fs - 5, col)
 			y += fs + 8.0
-		draw_multiline_string_outline(f, Vector2(x, y + f.get_ascent(fs)), text, HORIZONTAL_ALIGNMENT_CENTER, tw, fs, 6, 7, Color.BLACK)
-		draw_multiline_string(f, Vector2(x, y + f.get_ascent(fs)), text, HORIZONTAL_ALIGNMENT_CENTER, tw, fs, 6, Color("eee9da"))
+		draw_multiline_string_outline(f, Vector2(x, y + f.get_ascent(fs)), shown, HORIZONTAL_ALIGNMENT_CENTER, tw, fs, 6, 7, Color.BLACK)
+		draw_multiline_string(f, Vector2(x, y + f.get_ascent(fs)), shown, HORIZONTAL_ALIGNMENT_CENTER, tw, fs, 6, Color("eee9da"))
 	var hw := minf(560.0, w - 24.0)
-	draw_string(T.MONO, Vector2(w - 12.0 - hw, h - 8), "[%s] next    [%s] skip scene    [%s] pause" % [Settings.key_label("skip"), Settings.key_label("journal"), Settings.key_label("pause")], HORIZONTAL_ALIGNMENT_RIGHT, hw, 13, Color(T.MUTED, _bars))
+	draw_string(T.MONO, Vector2(w - 12.0 - hw, h - 8), Loc.tr("[%s] next    [%s] skip scene    [%s] pause") % [Settings.key_label("skip"), Settings.key_label("journal"), Settings.key_label("pause")], HORIZONTAL_ALIGNMENT_RIGHT, hw, 13, Color(T.MUTED, _bars))

@@ -43,8 +43,8 @@ func _process(_d: float) -> void:
 	_line.queue_redraw()
 
 func _draw() -> void:
-	draw_string(T.DISPLAY, Vector2(0, 104), "LAST SHIFT", HORIZONTAL_ALIGNMENT_LEFT, -1, 118, T.BONE)
-	draw_string(T.DISPLAY, Vector2(0, 242), "BELOW", HORIZONTAL_ALIGNMENT_LEFT, -1, 148, T.BONE)
+	draw_string(T.DISPLAY, Vector2(0, 104), Loc.tr("LAST SHIFT"), HORIZONTAL_ALIGNMENT_LEFT, -1, 118, T.BONE)
+	draw_string(T.DISPLAY, Vector2(0, 242), Loc.tr("BELOW"), HORIZONTAL_ALIGNMENT_LEFT, -1, 148, T.BONE)
 
 func _draw_line() -> void:
 	var t := 0.0 if Settings.get_v("reduce_motion") else Time.get_ticks_msec() / 1000.0
@@ -54,6 +54,6 @@ func _draw_line() -> void:
 		var x := i * 8.0 - 6.0
 		pts.append(Vector2(x, y + sin(t * 1.8 + i * 0.55) * 1.6))
 	_line.draw_polyline(pts, Color(T.TEAL, 0.75), 1.5, true)
-	var w := T.DISPLAY.get_string_size("BELOW", HORIZONTAL_ALIGNMENT_LEFT, -1, 148).x
-	_line.draw_string(T.MONO, Vector2(w + 22, y - 6), "WATER LEVEL", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, T.TEAL)
+	var w := T.DISPLAY.get_string_size(Loc.tr("BELOW"), HORIZONTAL_ALIGNMENT_LEFT, -1, 148).x
+	_line.draw_string(T.MONO, Vector2(w + 22, y - 6), Loc.tr("WATER LEVEL"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, T.TEAL)
 	_line.draw_string(T.MONO, Vector2(w + 22, y + 14), "-38.6 m", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, T.MUTED)
