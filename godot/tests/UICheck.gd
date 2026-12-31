@@ -373,7 +373,7 @@ func _run() -> void:
 	await frames(2)
 	# Studio intro: enters tree, skips on input, then frees itself.
 	print("== studio intro")
-	var splash = ProjectSettings.get_setting("boot_splash/image", "<unset>")
+	var splash = ProjectSettings.get_setting("application/boot_splash/image", "<unset>")
 	check(str(splash) == "res://boot_splash.png", "boot splash is the studio poster, got %s" % splash)
 	var intro = load("res://addons/jamami_intro/jamami_intro.tscn").instantiate()
 	add_child(intro)
