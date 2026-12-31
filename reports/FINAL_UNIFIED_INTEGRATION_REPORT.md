@@ -157,3 +157,12 @@ monitors and 4K displays:
   Street fuses, Ch6 stabilise) were reworded into plain instructions. Recorded dialogue
   is untouched. Verified: integration run 52806094563 and audio run 52806094397, both
   success (UICheck 496 checks, 0 failures).
+- **Title screen overlap** (follow-up): commit `a6cae56` had changed the title column
+  from `VBoxContainer` to a plain `Control` while adding responsive scaling, so the
+  header, logo, tagline and nav all drew at the column origin on top of each other at
+  every resolution (the `fits` checks only verify on-screen, not overlap, so CI stayed
+  green). Restored `VBoxContainer`; the scaled lock-up then overflowed the column height
+  and pushed Quit off the bottom, so `_fit` now measures the column and shrinks the
+  scale until it fits. UICheck asserts the column children stack without overlap
+  (514 checks, 0 failures; integration run 52884698232, audio run 52884698151; the run
+  shows the known intermittent exit-leak warning in Systems only).
